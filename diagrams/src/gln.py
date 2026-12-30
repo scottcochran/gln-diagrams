@@ -35,6 +35,7 @@ CHECKED_COMMIT = "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474"   # the commit the p
 CHANGED_SINCE_CHECKED = ["README.md"]                         # git diff --name-only CHECKED_COMMIT GLN_COMMIT
 TREE_SHA256 = "0af39b04b60db23ccd843a39053fbd83f9539c67dcc3e7cf142ccef9bdece98d"
 PAGE_SHA256 = "8a6d4ec7d4f92d52b9a9a38dc02818f6ea41a9cc30a78933c66cf76722097277"
+USES_SHA256 = "a9e729232cf32812c530b0562cad5710f31e532e19a8710c0768c77cf018eea2"       # src/lean-uses.json, written by tools/lean-deps from the solution export
 
 ROOT = pathlib.Path(os.environ.get("GLN_CHECKOUT") or HERE.parents[2] / "gln").resolve()
 BLOB = f"https://github.com/{REPO}/blob/{GLN_COMMIT}/"
@@ -361,6 +362,27 @@ def load():
     lib.SOURCES.update({"page": g.page["url"], "procedure": g.page["procedure_url"]})
     _LOADED = g
     return g
+
+
+def load_uses(g):
+    """src/lean-uses.json, checked: its hash, the export it was read from against the page's, and its commits."""
+    raw = (HERE / "lean-uses.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != USES_SHA256:
+        raise ValueError("src/lean-uses.json does not hash to USES_SHA256: read what tools/lean-deps changed, "
+                         "re-read T1, and update the pin")
+    u = json.loads(raw)
+    ex = g.page["export"]
+    if (u["export"]["sha256"] != ex["sha256"] or u["export"]["counts"]["records"] != ex["declarations"]
+            or u["export"]["counts"]["lines"] != ex["lines"]):
+        raise ValueError("src/lean-uses.json was read from another export than the one the page describes: "
+                         "rebuild it (tools/lean-deps/README.md)")
+    if u["export"]["library_commit"] != CHECKED_COMMIT or u["declared_at"] != GLN_COMMIT:
+        raise ValueError(f"src/lean-uses.json is of the library at {short(u['export']['library_commit'])} with the "
+                         f"sources' names read at {short(u['declared_at'])}; the pins are {short(CHECKED_COMMIT)} "
+                         f"and {short(GLN_COMMIT)}: rebuild it")
+    if [t["name"] for t in u["theorems"]] != [t.name for t in g.theorems]:
+        raise ValueError("src/lean-uses.json lists other theorems than comparator.json")
+    return u
 
 
 def defined_at(g, name):

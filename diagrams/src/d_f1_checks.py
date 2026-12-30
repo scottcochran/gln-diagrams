@@ -113,6 +113,7 @@ def build():
     g = gln.load()
     rows = compare(g)
     check(g, rows)
+    gln.load_uses(g)        # stops unless the export T1 read has the page's checksums, lines and declarations
     p = g.page
     lb, ex, st, mc, bd, cr = p["library"], p["export"], p["status"], p["machines"], p["build"], p["con_ron"]
     c = Canvas(ID, f"How the library was checked: two machines, one export, {st['of']} checks, and the page against "
@@ -242,8 +243,10 @@ def build():
         "**How this checkout counts**: a file is a `.lean` file git tracks, `Challenge.lean` apart; a line is a "
         f"newline. The clause counts are by this poster's own rule, {gln.LEXICAL}.",
         f"**Not compared**: the page's Mathlib is the tag {lb['mathlib']}, the checkout's `lakefile.toml` pins the "
-        f"revision {gln.short(g.mathlib_rev)}, and nothing here says they are the same commit. The export, its "
-        "hashes and its size were not downloaded or measured. No check was run again.",
+        f"revision {gln.short(g.mathlib_rev)}, and nothing here says they are the same commit. No check was run "
+        "again.",
+        f"**The export**: downloaded and read for T1, not checked. Its two sha256 values, its {num(ex['lines'])} "
+        f"lines and its {num(ex['declarations'])} declarations are as the page states, or the build fails.",
     ], accent="amber", h=th, size=13.5)
     c.ymax = max(c.ymax, y + th)
     return c

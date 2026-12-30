@@ -103,5 +103,15 @@
   "links": 24,
   "links_out": 5,
   "links_ext": 0
+ },
+ "T1": {
+  "file": "T1-uses-2026.12.30.svg",
+  "title": "Which theorem uses which: what lies under each of the 29 theorems of `Results`",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 92,
+  "links_ext": 0
  }
 }

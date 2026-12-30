@@ -38,6 +38,8 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 | F1 | a verdict differs from `VERDICTS`; any of 16 quantities compares otherwise than `AGREEMENT` says; the line gap is not `LINES_GAP` or not the page's count of removed lines; con-ron's share is not `PERCENT` |
 | F2 | the names, their kinds, the number of first components or the largest twelve differ from `N_NAMES`, `COUNTS`, `N_ROOTS`, `TOP`; the declarations by keyword differ from `KINDS`; lines, `new_file`, `sorry` or the first line of `Results` differ from `TOTALS`; the file imports anything but Mathlib |
 | F3 | a directory's files differ from `COUNTS`; files, lines, imports, reach or depth differ from `TOTALS`; a directory is not wholly reached (`UNREACHED`); the files nothing imports differ from `TOPS`; the most imported differ from `TOP`; the largest cross-directory imports differ from `HEAVIEST` |
+| T1 | the export's counts differ from `COUNTS`; what lies under a theorem differs from `CLOSURE`; the theorems reached differ from `REACHES`, or from what R1 reads in the sources; a reached theorem is not mentioned by the proof itself; the theorems several proofs cite differ from `SHARED`; the axioms differ from `AXIOMS`, under any theorem, or from those `comparator.json` permits; the common body differs from `CORE`, `SMALL`; `N_UNREACHED` |
+| T1, F1 | `lean-uses.json` does not hash to `USES_SHA256`; its export's two sha256 values, lines or declaration records are not the page's; it was read at other commits than the pins |
 
 All posters fail on a pin or hash mismatch, on text that overlaps or leaves the canvas, on a character outside the
 embedded fonts, and on a link that is neither to an anchor the manifest lists, to the pinned commit, nor to one of
@@ -51,7 +53,11 @@ the two pages.
 - That the page's Mathlib tag `v4.34.1` is the revision `lakefile.toml` pins.
 - Why the page counts 5 more lines than the checkout. F1 notes that the page says 5 lines were removed, and marks
   the connection as its own inference.
-- Which declarations a proof uses. F3 is the file import graph.
+- Any proof. T1 reads which constants the export's terms mention (`tools/lean-deps`); it runs no kernel, and a
+  term can mention what it does not need. There is one reading of the export, with no second source to check it
+  against, apart from the reach among the 29 theorems, which the sources bear out.
+- Whose a declaration is. T1's split between the project and the library is a rule on names read as text
+  (`tools/lean-deps/uses.py`), guarded only against marking a library module's private declaration as the project's.
 
 ## Checks to run
 

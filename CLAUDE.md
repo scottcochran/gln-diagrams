@@ -7,12 +7,12 @@ what is decided and not done.
 ## Rules every change keeps
 
 1. Every fact drawn is read at build time from the gln checkout at `GLN_COMMIT` or from one of the two pinned
-   derived files (`diagrams/src/gln-tree.json`, `diagrams/src/sutherland.json`). A poster's own words are marked as
+   derived files (`diagrams/src/gln-tree.json`, `diagrams/src/sutherland.json`, `diagrams/src/lean-uses.json`). A poster's own words are marked as
    its own.
 2. Each poster records what it expects as module-level literals and the build compares both ways. A source change
    is a failing check, never a silent redraw.
 3. The pins are in `diagrams/src/gln.py`: `GLN_COMMIT`, `CHECKED_COMMIT`, `CHANGED_SINCE_CHECKED`, `TREE_SHA256`,
-   `PAGE_SHA256`. Moving one is deliberate.
+   `PAGE_SHA256`, `USES_SHA256`. Moving one is deliberate.
 4. The output is byte-deterministic.
 5. No Lean is built. What is read from Lean files is read as text by a rule written down in `gln.py` and
    `diagrams/README.md`, and the poster says so.
@@ -39,6 +39,6 @@ The method is the `proof-posters` plugin of riemann-diagrams (`.claude/settings.
 | `proof-posters:moving-pins` | gln has new commits, or a pin or hash fails |
 | `proof-posters:recording-expectations` | the method for any poster |
 | `proof-posters:linking-posters` | a link lands on nothing; `check-links.py` |
-| `proof-posters:extracting-lean-deps` | not used yet: needs the 99.7 GB export (PLAN.md) |
+| `proof-posters:extracting-lean-deps` | the method behind `tools/lean-deps` (its README is the runbook): rebuilding `lean-uses.json` from the 12.2 GB export |
 | `proof-posters:reading-tactics` | not used yet (PLAN.md) |
 | `drawing-posters` | a poster is added or reworked |

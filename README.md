@@ -2,7 +2,8 @@
 
 Generated SVG posters of the Lean proofs in [constantterm/gln](https://github.com/constantterm/gln) and of the
 independent check of them reported at <https://math.mit.edu/~drew/gln/> (Andrew V. Sutherland). The posters are read
-from the repository at a pinned commit and from a pinned reading of that page. The build fails when either no
+from the repository at a pinned commit, from a pinned reading of that page, and (T1) from the solution export
+that page publishes. The build fails when either no
 longer says what a poster draws.
 
 **No Lean was built or elaborated.** A poster says what a statement is, as text, and what the page reports; it
@@ -17,6 +18,7 @@ does not say that anything is proved.
 | [F1](diagrams/F1-checks-2026.12.30.svg) | The verification: build machine, export, check machine, the 8 checks (5 passed, 1 running, 2 no verdict at 2026-12-29 15:31 UTC), and 16 quantities the page states beside what the checkout gives |
 | [F2](diagrams/F2-challenge-2026.12.30.svg) | The challenge: the 3,858 names of `comparator.json` by kind and namespace; the 37,779 lines and 5,230 declarations of `Challenge.lean` |
 | [F3](diagrams/F3-library-2026.12.30.svg) | The library: 129,496 files and 18,164,368 lines in 15 directories, the matrix of 372,423 imports, and what `Results.All` reaches |
+| [T1](diagrams/T1-uses-2026.12.30.svg) | Which theorem uses which, read from the 99.7 GB solution export: the declarations under each of the 29 theorems, how much of that each pair shares, the theorems reached from others, the project's theorems several proofs cite, the axioms |
 
 Each adapts to a light or dark colour scheme and links its names to the source at the pinned commit.
 

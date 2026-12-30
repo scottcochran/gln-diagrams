@@ -7,7 +7,19 @@ R1 results, R2 clauses, F1 checks, F2 challenge, F3 library. The build checks 25
 names. `check-expectations.py`, `check-links.py` (435 links) and `determinism.py` (two rounds) pass. Nothing is
 committed or released.
 
+## Done (2026-12-30, later)
+
+T1, which theorem uses which. The 12.2 GB export was downloaded (both sha256 values, 1,714,615,667 lines and
+2,314,919 declaration records as the page states) and read by `tools/lean-deps` into `diagrams/src/lean-uses.json`,
+pinned by `USES_SHA256`. Six posters, 33 recorded expectations under 27 names, 528 links.
+
 ## Decided
+
+- **The export is read, not checked.** `tools/lean-deps/refs.c` records which constants each declaration's terms
+  mention; nothing is type-checked. The indexer summarises terms shared between declarations and keeps one word
+  per expression, or the pass does not fit in 24 GB of memory.
+- **Project or library, by rule.** A declaration is the project's if the sources declare its name or a prefix of
+  it, if it is private to a project module, or if it refers to one that is.
 
 - **Pins.** The checkout is at `9924a353b78b`, one commit after the `2e2c0bfdd88e` the page checks. The build
   requires that only `README.md` differs between them, so the posters read the tree the page built.
@@ -19,9 +31,12 @@ committed or released.
 
 ## Not done
 
-- **Which theorem uses which.** The posters have the file import graph only. The declaration graph needs the
-  solution export (12.2 GB compressed, 99.7 GB, 2,314,919 declarations) and `proof-posters:extracting-lean-deps`.
-  Until then no poster traces a proof.
+- **A trace of one proof.** T1 gives what lies under each theorem as counts. No poster yet follows one theorem
+  down through the project's lemmas, and none says which files or directories its declarations are in: the
+  index `tools/lean-deps` writes has what both need.
+- **A second reading of the export.** gln publishes no build cache, so T1 has nothing to be cross-checked
+  against, as `proof-posters:extracting-lean-deps` asks. The export's declaration records are counted as the
+  page counts them; the references are this repository's reading alone.
 - **Tactics.** `proof-posters:reading-tactics` over 18 million lines has not been run.
 - **The page's record.** The logs, timelines and scripts the page links were not read; F1 rests on the page alone.
   The companion procedure page is linked, not drawn.

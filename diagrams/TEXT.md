@@ -21,6 +21,11 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | F2 | `sorry` count and written names are close, not equal | a range check on the count |
 | F3 | the whole library is below the solution module; it is the only file nothing imports | `UNREACHED`, `TOPS`, `TOTALS` |
 | F3 | no directory stands alone; `ForMathlib` imports only itself | `N_SELF_CONTAINED`, a direct check |
+| T1 | 18 theorems rest on one common body of the project; six stand apart | `CORE`, `SMALL`, bounds on the closures; marked as the poster's reading |
+| T1 | the export and the sources agree on which theorem reaches which | `REACHES` compared with R1's reading |
+| T1 | every theorem reached is mentioned by the proof itself, by no statement | a direct check |
+| T1 | the axioms are the three `comparator.json` permits, under every theorem, none the project's | `AXIOMS` |
+| F1, band 3 | the export read for T1 is the one the page describes | `gln.load_uses` |
 
 ## Inferred relations
 

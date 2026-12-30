@@ -16,13 +16,14 @@ shared rules are in `CLAUDE.md`.
   `diagrams/src/d_<id lowercase>_<slug>.py`; the output is `<ID>-<slug>-<date>.svg`.
 - Start from the nearest module: cards and arrows `d_r1_results.py`; a column layout of quoted rows
   `d_r2_clauses.py`; stages, check cards and a comparison table `d_f1_checks.py`; bars and tables
-  `d_f2_challenge.py`; a matrix `d_f3_library.py`.
+  `d_f2_challenge.py`; a matrix `d_f3_library.py`; rows with bars beside a matrix, from the export, `d_t1_uses.py`.
 
 ## The module
 
 - Expose `ID`, `SLUG`, `build() -> Canvas`. The generator finds it.
 - Get everything from `gln.load()`: `g.theorems` (name, file, lines, statement, clauses, heads, parts, cites),
-  `g.challenge`, `g.names`, `g.comparator`, `g.tree`, `g.page`.
+  `g.challenge`, `g.names`, `g.comparator`, `g.tree`, `g.page`; and `gln.load_uses(g)` for what the export says
+  (closures, reach, shared citations, axioms).
 - A new way of reading Lean text is a rule: write it in `gln.py` with its limits, add it to
   `diagrams/README.md`, and say on the poster that it is text, not Lean.
 - Record expectations as module-level literals under a name in `[build].expected_names` of
