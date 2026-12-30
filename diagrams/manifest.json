@@ -461,5 +461,15 @@
   "links": 2,
   "links_out": 37,
   "links_ext": 0
+ },
+ "T31": {
+  "file": "T31-traces-2026.12.30.svg",
+  "title": "The traces side by side: the 29 theorems of `Results`, each followed down",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 109,
+  "links_ext": 0
  }
 }

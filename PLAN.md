@@ -25,6 +25,12 @@ A trace of every theorem of `Results`: `tools/lean-deps/trace.py` now traces all
 `comparator.json`'s order) drawn by `diagrams/src/tracing.py` from a module that records what its trace says.
 35 posters.
 
+## Done (2026-12-30, T31)
+
+T31, the traces side by side: one row per theorem and the six chains of gates, each drawn once. 23 theorems end
+in the same nine gates; `arthurForm` and `genericTempered` share 23; four chains belong to one theorem each.
+36 posters.
+
 ## Decided
 
 - **One module per trace, written by a tool.** `tools/lean-deps/record-traces.py` writes the 29 modules from
@@ -49,9 +55,6 @@ A trace of every theorem of `Results`: `tools/lean-deps/trace.py` now traces all
 
 ## Not done
 
-- **The traces side by side.** T2 to T30 each draw one theorem. No poster compares them: the 22 chains through
-  `ArtinAllFields.EF.heads` are nearly the same chain, and the six theorems off the common body each have
-  their own.
 - **What is behind the gates.** The traces name `ArtinAllFields.EF.heads` and the chain below it and stop: no
   poster reads those statements.
 - **A second reading of the export.** gln publishes no build cache, so T1 has nothing to be cross-checked

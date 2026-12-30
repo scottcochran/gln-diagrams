@@ -29,6 +29,8 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T2 to T30 | a gate is where a part of the proof is concentrated; marked as the poster's reading | `CHAIN`, `GATES`, `LEVELS` |
 | T2 to T30 | the first gate 22 theorems share, with `ramanujan`, marks the theorems on T1's common body | `FIRST_GATE`, compared with T1's closures |
 | T2 to T30 | how many theorems the proof cites, and how many of them have nine tenths of everything beneath | `CITED` |
+| T31 | the shared chain is one part of the library that 23 theorems rest on; marked as the poster's reading | `CHAINS`, compared with T1's closures |
+| T31 | the strips are nearly the same where what lies under the theorems is nearly the same | drawn from the levels; the exceptions are computed from `DEPTHS` |
 | T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |
 
 ## Inferred relations

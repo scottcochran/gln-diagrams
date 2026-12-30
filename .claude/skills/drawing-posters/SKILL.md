@@ -17,7 +17,8 @@ shared rules are in `CLAUDE.md`.
 - Start from the nearest module: cards and arrows `d_r1_results.py`; a column layout of quoted rows
   `d_r2_clauses.py`; stages, check cards and a comparison table `d_f1_checks.py`; bars and tables
   `d_f2_challenge.py`; a matrix `d_f3_library.py`; rows with bars beside a matrix, from the export, `d_t1_uses.py`; a chain of boxes and a bar chart,
-  `tracing.py` (shared by the 29 trace posters; change it there, not in their modules).
+  `tracing.py` (shared by the 29 trace posters; change it there, not in their modules); aligned rows with strips and a matrix, then columns of
+  boxes, `d_t31_traces.py`.
 
 ## The module
 
