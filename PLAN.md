@@ -13,7 +13,15 @@ T1, which theorem uses which. The 12.2 GB export was downloaded (both sha256 val
 2,314,919 declaration records as the page states) and read by `tools/lean-deps` into `diagrams/src/lean-uses.json`,
 pinned by `USES_SHA256`. Six posters, 33 recorded expectations under 27 names, 528 links.
 
+## Done (2026-12-30, T2)
+
+T2, one proof traced: `ramanujan_selberg` through the 1,796,313 declarations under it, from
+`diagrams/src/lean-trace.json` (`tools/lean-deps/trace.py` and `dom.c`), pinned by `TRACE_SHA256`. Seven posters.
+
 ## Decided
+
+- **A trace is by gates.** With 1.5 million declarations under a theorem, the trace follows dominators of the
+  reference graph: the declarations every chain of references must pass through.
 
 - **The export is read, not checked.** `tools/lean-deps/refs.c` records which constants each declaration's terms
   mention; nothing is type-checked. The indexer summarises terms shared between declarations and keeps one word
@@ -31,9 +39,11 @@ pinned by `USES_SHA256`. Six posters, 33 recorded expectations under 27 names, 5
 
 ## Not done
 
-- **A trace of one proof.** T1 gives what lies under each theorem as counts. No poster yet follows one theorem
-  down through the project's lemmas, and none says which files or directories its declarations are in: the
-  index `tools/lean-deps` writes has what both need.
+- **Traces of the other theorems.** T2 traces `ramanujan_selberg`. `TRACE_THEOREM=<name>` in
+  `tools/lean-deps/run.sh` traces another; the poster reads whichever the file holds, with its expectations
+  recorded anew. The six theorems off the common body would each give a different picture.
+- **What is behind the gates.** T2 names `ArtinAllFields.EF.heads` and the chain below it and stops: no poster
+  reads those statements.
 - **A second reading of the export.** gln publishes no build cache, so T1 has nothing to be cross-checked
   against, as `proof-posters:extracting-lean-deps` asks. The export's declaration records are counted as the
   page counts them; the references are this repository's reading alone.

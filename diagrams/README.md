@@ -40,6 +40,7 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 | F3 | a directory's files differ from `COUNTS`; files, lines, imports, reach or depth differ from `TOTALS`; a directory is not wholly reached (`UNREACHED`); the files nothing imports differ from `TOPS`; the most imported differ from `TOP`; the largest cross-directory imports differ from `HEAVIEST` |
 | T1 | the export's counts differ from `COUNTS`; what lies under a theorem differs from `CLOSURE`; the theorems reached differ from `REACHES`, or from what R1 reads in the sources; a reached theorem is not mentioned by the proof itself; the theorems several proofs cite differ from `SHARED`; the axioms differ from `AXIOMS`, under any theorem, or from those `comparator.json` permits; the common body differs from `CORE`, `SMALL`; `N_UNREACHED` |
 | T1, F1 | `lean-uses.json` does not hash to `USES_SHA256`; its export's two sha256 values, lines or declaration records are not the page's; it was read at other commits than the pins |
+| T2 | the theorem or what lies under it differs from `THEOREM`, `UNDER`, or from T1's file; its own references differ from `DIRECT`, `CITED`; the route or the chain of gates differs from `ROUTE`, `CHAIN`, or the route is not a shortest way to the chain's head; the largest gates differ from `GATES`; the levels differ from `LEVELS`, `MIDDLE`; the directories differ from `DIRECTORIES` or do not add up; the placement check differs from `PLACED`; the first gates differ from `FIRST_GATE`, or are not shared by exactly the theorems of T1's common body; `lean-trace.json` does not hash to `TRACE_SHA256` or is of another export or commit |
 
 All posters fail on a pin or hash mismatch, on text that overlaps or leaves the canvas, on a character outside the
 embedded fonts, and on a link that is neither to an anchor the manifest lists, to the pinned commit, nor to one of
@@ -56,6 +57,10 @@ the two pages.
 - Any proof. T1 reads which constants the export's terms mention (`tools/lean-deps`); it runs no kernel, and a
   term can mention what it does not need. There is one reading of the export, with no second source to check it
   against, apart from the reach among the 29 theorems, which the sources bear out.
+- What a proof needs. T2's gates (dominators of the reference graph, `tools/lean-deps/dom.c`) say through which
+  declarations every chain of references passes, not what the argument uses.
+- Where a declaration is. T2 finds a declaration's file from its name (`tools/lean-deps/trace.py`); the rule is
+  tested only on private declarations, whose names carry their module, and its score is recorded (`PLACED`).
 - Whose a declaration is. T1's split between the project and the library is a rule on names read as text
   (`tools/lean-deps/uses.py`), guarded only against marking a library module's private declaration as the project's.
 

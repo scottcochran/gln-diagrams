@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Write the names the gln sources declare, read as text: one per line, sorted.
 
-    python3 tools/lean-deps/declared.py CHECKOUT OUT.txt
+    python3 tools/lean-deps/declared.py CHECKOUT OUT.txt [WHERE.tsv]
+
+With WHERE.tsv it also writes, for each name, the files that declare it (name, then the files, tab-separated), for
+trace.py to say where a declaration is.
 
 The rule is gln.read_challenge's, applied to every Lean file git tracks, the challenge file apart: a line at column
 0 that starts, after attributes and modifiers, with a declaration keyword declares the next word, prefixed by the
@@ -41,17 +44,24 @@ def names_of(data):
     return out
 
 
-def main(root, dest):
+def main(root, dest, where=None):
     root = pathlib.Path(root)
     files = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "*.lean"], capture_output=True, check=True)
     commit = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, check=True)
-    names = set()
+    names, at = set(), {}
     for f in sorted(files.stdout.split(b"\0")):
         if f and f != b"Challenge.lean":
-            names |= names_of((root / f.decode()).read_bytes())
+            found = names_of((root / f.decode()).read_bytes())
+            names |= found
+            if where:
+                for nm in found:
+                    at.setdefault(nm, []).append(f)
+    if where:
+        pathlib.Path(where).write_bytes(b"# " + commit.stdout
+                                        + b"".join(nm + b"\t" + b"\t".join(at[nm]) + b"\n" for nm in sorted(at)))
     pathlib.Path(dest).write_bytes(b"# " + commit.stdout + b"\n".join(sorted(names)) + b"\n")
     print(f"declared: {len(names)} names at {commit.stdout.decode().strip()}")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

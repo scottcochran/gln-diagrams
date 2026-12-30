@@ -113,5 +113,15 @@
   "links": 0,
   "links_out": 92,
   "links_ext": 0
+ },
+ "T2": {
+  "file": "T2-trace-2026.12.30.svg",
+  "title": "One proof traced: `ramanujan_selberg`, down through the 1,796,313 declarations under it",
+  "cards": 0,
+  "arrows": 14,
+  "anchors": [],
+  "links": 0,
+  "links_out": 10,
+  "links_ext": 0
  }
 }

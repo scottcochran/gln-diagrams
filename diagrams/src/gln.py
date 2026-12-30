@@ -36,6 +36,7 @@ CHANGED_SINCE_CHECKED = ["README.md"]                         # git diff --name-
 TREE_SHA256 = "0af39b04b60db23ccd843a39053fbd83f9539c67dcc3e7cf142ccef9bdece98d"
 PAGE_SHA256 = "8a6d4ec7d4f92d52b9a9a38dc02818f6ea41a9cc30a78933c66cf76722097277"
 USES_SHA256 = "a9e729232cf32812c530b0562cad5710f31e532e19a8710c0768c77cf018eea2"       # src/lean-uses.json, written by tools/lean-deps from the solution export
+TRACE_SHA256 = "a0aac3589c7d4a475cb6b4abf9f15331dc9a241e35c0763e84163cf8f9d98a7e"      # src/lean-trace.json, written by tools/lean-deps/trace.py
 
 ROOT = pathlib.Path(os.environ.get("GLN_CHECKOUT") or HERE.parents[2] / "gln").resolve()
 BLOB = f"https://github.com/{REPO}/blob/{GLN_COMMIT}/"
@@ -383,6 +384,23 @@ def load_uses(g):
     if [t["name"] for t in u["theorems"]] != [t.name for t in g.theorems]:
         raise ValueError("src/lean-uses.json lists other theorems than comparator.json")
     return u
+
+
+def load_trace(g):
+    """src/lean-trace.json, checked as load_uses checks lean-uses.json: its hash, its export, its commits."""
+    raw = (HERE / "lean-trace.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != TRACE_SHA256:
+        raise ValueError("src/lean-trace.json does not hash to TRACE_SHA256: read what tools/lean-deps changed, "
+                         "re-read T2, and update the pin")
+    t = json.loads(raw)
+    ex = g.page["export"]
+    if (t["export"]["sha256"] != ex["sha256"] or t["export"]["counts"]["records"] != ex["declarations"]
+            or t["export"]["counts"]["lines"] != ex["lines"]):
+        raise ValueError("src/lean-trace.json was read from another export than the one the page describes: "
+                         "rebuild it (tools/lean-deps/README.md)")
+    if t["export"]["library_commit"] != CHECKED_COMMIT or t["declared_at"] != GLN_COMMIT:
+        raise ValueError("src/lean-trace.json was read at other commits than the pins: rebuild it")
+    return t
 
 
 def defined_at(g, name):

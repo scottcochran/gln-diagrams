@@ -26,9 +26,10 @@ modules = "diagrams/src/d_*.py"       # one per poster; each records what it exp
 expected_names = ["EXPECTED", "CITES", "COUNTS", "VERDICTS", "AGREEMENT", "ABSENT", "KINDS", "TOTALS", "TOP", "TOPS",
                   "HEAVIEST", "UNREACHED", "N_THEOREMS", "N_CLAUSES", "N_DECLARED", "N_NAMES", "N_ROOTS",
                   "N_SELF_CONTAINED", "LINES_GAP", "PERCENT", "AXIOMS", "CLOSURE", "REACHES", "SHARED", "CORE", "SMALL",
-                  "N_UNREACHED"]
+                  "N_UNREACHED", "THEOREM", "UNDER", "DIRECT", "ROUTE", "CHAIN", "GATES", "LEVELS", "DIRECTORIES", "PLACED", "CITED", "MIDDLE",
+                  "FIRST_GATE"]
 # A change to these makes a release MINOR: the arrows of R1, and the verdicts of the checks.
-minor_names = ["EXPECTED", "CITES", "VERDICTS", "REACHES", "SHARED"]
+minor_names = ["EXPECTED", "CITES", "VERDICTS", "REACHES", "SHARED", "ROUTE", "CHAIN"]
 
 [pins]
 file = "diagrams/src/gln.py"
@@ -65,6 +66,12 @@ name = "USES_SHA256"
 file = "diagrams/src/lean-uses.json"
 meta = "diagrams/src/lean-uses.json"  # it records the export's checksums, the library's commit and the sources' commit
 refresh = "bash tools/lean-deps/run.sh DATA_DIR ../gln   # needs the 12.2 GB export: tools/lean-deps/README.md"
+
+[[pins.derived]]
+name = "TRACE_SHA256"
+file = "diagrams/src/lean-trace.json"
+meta = "diagrams/src/lean-trace.json" # as lean-uses.json; it also names the theorem traced
+refresh = "bash tools/lean-deps/run.sh DATA_DIR ../gln   # the same run; TRACE_THEOREM chooses the theorem"
 
 [links]
 require_targets = true

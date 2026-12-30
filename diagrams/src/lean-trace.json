@@ -1,0 +1,1251 @@
+{
+ "chain_min": 200,
+ "declared_at": "9924a353b78b2920c20fdf585ae0e302d6206451",
+ "direct": {
+  "proof": {
+   "library": 23,
+   "project": [
+    {
+     "distance": 1,
+     "gates": 25541,
+     "gates_project": 24859,
+     "kind": "thm",
+     "name": "MainClauses.ArithmeticGeometry.Congruence.result",
+     "nearest_gate_of": 675,
+     "project": true,
+     "under": 1796183,
+     "under_project": 1558681,
+     "where": "Results/AllFields/ClassicalForms/Main.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 120,
+     "gates_project": 120,
+     "kind": "thm",
+     "name": "MainClauses.ArithmeticGeometry.Eigen.result",
+     "nearest_gate_of": 16,
+     "project": true,
+     "under": 1768763,
+     "under_project": 1531956,
+     "where": "Results/Clauses/AutomorphicForms/Eigenforms/Main.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 142,
+     "gates_project": 132,
+     "kind": "thm",
+     "name": "MainClauses.ArithmeticGeometry.Infinity.result",
+     "nearest_gate_of": 28,
+     "project": true,
+     "under": 1700606,
+     "under_project": 1466184,
+     "where": "Results/AllFields/ArchimedeanComponents/Main.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 55,
+     "gates_project": 55,
+     "kind": "thm",
+     "name": "MainClauses.ArithmeticGeometry.models",
+     "nearest_gate_of": 18,
+     "project": true,
+     "under": 1698497,
+     "under_project": 1464114,
+     "where": "Results/Clauses/NumberFields/ReciprocityModels/Main.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Model.AutomorphicFormDictionary",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 73295,
+     "under_project": 651,
+     "where": "Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Words",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 72946,
+     "under_project": 528,
+     "where": "Results/Clauses/Statements/Definitions/ChosenObjects.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Congruence.Conductor",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 61823,
+     "under_project": 32,
+     "where": "Results/AllFields/EigenvalueQuarter/LevelStatement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Model.Extensions",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 50114,
+     "under_project": 331,
+     "where": "Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Model.OverEveryField",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 48077,
+     "under_project": 238,
+     "where": "Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Model.StrongArtin",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 47904,
+     "under_project": 184,
+     "where": "Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Model.GrandRiemann",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 47730,
+     "under_project": 187,
+     "where": "Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Model.Transfers",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 47434,
+     "under_project": 139,
+     "where": "Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Model.MultiplicityOne",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 47347,
+     "under_project": 122,
+     "where": "Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Model.Ramanujan",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 46683,
+     "under_project": 119,
+     "where": "Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Infinity.Result",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 45246,
+     "under_project": 46,
+     "where": "Results/AllFields/ArchimedeanComponents/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "LocalCorrespondence.LLC",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 43556,
+     "under_project": 102,
+     "where": "Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 6,
+     "gates_project": 6,
+     "kind": "thm",
+     "name": "SectionsAndComplements.Close.SpecialLinearHaarMeasure.result",
+     "nearest_gate_of": 2,
+     "project": true,
+     "under": 41966,
+     "under_project": 31,
+     "where": "Results/AllFields/HaarMeasure/Main.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "LocalCorrespondence.IsLocalLanglandsData",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 34895,
+     "under_project": 31,
+     "where": "Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "SectionsAndComplements.Close.SpecialLinearHaarMeasure.Result",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 34484,
+     "under_project": 3,
+     "where": "Results/AllFields/HaarMeasure/Main.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "LocalCorrespondence.EpsilonFactorFunction",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 33969,
+     "under_project": 16,
+     "where": "Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "CompletedLFunctionResults.CompletedLDataExist",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 32006,
+     "under_project": 37,
+     "where": "Functoriality/Statements/Statements/CompletedLFunctions/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "LocalCorrespondence.ArtinMapFamily",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 31290,
+     "under_project": 17,
+     "where": "Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "GeneralLinearForms.Main.Hecke",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 24820,
+     "under_project": 19,
+     "where": "AutomorphicForms/GeneralLinear/EveryPlace/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "GeneralLinearForms.Main.Laplace",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 23009,
+     "under_project": 15,
+     "where": "AutomorphicForms/GeneralLinear/EveryPlace/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Congruence.SelbergBoundClassicalForms",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 19477,
+     "under_project": 11,
+     "where": "Results/AllFields/ClassicalForms/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "inductive",
+     "name": "MainClauses.ArithmeticGeometry.Eigen.OverField",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 15447,
+     "under_project": 3,
+     "where": "Results/Clauses/AutomorphicForms/Eigenforms/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "CharactersWithLocalConditions.Fld",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 15246,
+     "under_project": 2,
+     "where": "Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "CharactersWithLocalConditions.Qb",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 15056,
+     "under_project": 1,
+     "where": "Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Congruence.EigenvalueOneQuarterClassicalForms",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 22,
+     "under_project": 6,
+     "where": "Results/AllFields/ClassicalForms/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "LocalCorrespondence.Rec",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 5,
+     "under_project": 4,
+     "where": "Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean"
+    }
+   ]
+  },
+  "statement": {
+   "library": 20,
+   "project": [
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Model.Ramanujan",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 46683,
+     "under_project": 119,
+     "where": "Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Infinity.Result",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 45246,
+     "under_project": 46,
+     "where": "Results/AllFields/ArchimedeanComponents/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "LocalCorrespondence.IsLocalLanglandsData",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 34895,
+     "under_project": 31,
+     "where": "Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "SectionsAndComplements.Close.SpecialLinearHaarMeasure.Result",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 34484,
+     "under_project": 3,
+     "where": "Results/AllFields/HaarMeasure/Main.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "LocalCorrespondence.EpsilonFactorFunction",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 33969,
+     "under_project": 16,
+     "where": "Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "LocalCorrespondence.ArtinMapFamily",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 31290,
+     "under_project": 17,
+     "where": "Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "GeneralLinearForms.Main.Laplace",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 23009,
+     "under_project": 15,
+     "where": "AutomorphicForms/GeneralLinear/EveryPlace/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "MainClauses.ArithmeticGeometry.Congruence.SelbergBoundClassicalForms",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 19477,
+     "under_project": 11,
+     "where": "Results/AllFields/ClassicalForms/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "inductive",
+     "name": "MainClauses.ArithmeticGeometry.Eigen.OverField",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 15447,
+     "under_project": 3,
+     "where": "Results/Clauses/AutomorphicForms/Eigenforms/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "CharactersWithLocalConditions.Fld",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 15246,
+     "under_project": 2,
+     "where": "Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "CharactersWithLocalConditions.Qb",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 15056,
+     "under_project": 1,
+     "where": "Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/Statement.lean"
+    },
+    {
+     "distance": 1,
+     "gates": 1,
+     "gates_project": 1,
+     "kind": "def",
+     "name": "LocalCorrespondence.Rec",
+     "nearest_gate_of": 0,
+     "project": true,
+     "under": 5,
+     "under_project": 4,
+     "where": "Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean"
+    }
+   ]
+  }
+ },
+ "export": {
+  "counts": {
+   "declarations": 2375809,
+   "expressions": 1691763039,
+   "expressions_walked": 4391810808,
+   "lines": 1714615667,
+   "names": 20514150,
+   "records": 2314919,
+   "references": 247990667,
+   "summaries": 26321504
+  },
+  "library_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "page_updated": "2026-12-29 15:31 UTC",
+  "sha256": {
+   "compressed": "257599ce1ff67123c6f83d8e811325f8a4a8e78fc0b979e37ea6f631adcb9594",
+   "uncompressed": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7"
+  },
+  "url": "https://math.mit.edu/~drew/gln/exports/Results-solution.ndjson.zst"
+ },
+ "first_gate": {
+  "arithmetic_representations_de_rham": {
+   "gates": 636783,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1793072
+  },
+  "arthurForm": {
+   "gates": 123769,
+   "name": "ArthurParameters.ramanujan_conjecture_arthur_form",
+   "under": 201001
+  },
+  "artin_type_implies_artin": {
+   "gates": 636826,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1791703
+  },
+  "automorphic_to_galois": {
+   "gates": 636157,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1790104
+  },
+  "automorphyOfMotives": {
+   "gates": 636050,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1799173
+  },
+  "base_change_induction_strong_artin": {
+   "gates": 636813,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1792136
+  },
+  "cusp_forms_are_covers": {
+   "gates": 637697,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1769771
+  },
+  "cusp_forms_equiv_irreducible_representations": {
+   "gates": 636807,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1781017
+  },
+  "eigenvalueOneQuarter": {
+   "gates": 636143,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1797407
+  },
+  "eigenvalue_one_quarter_implies_artin": {
+   "gates": 636182,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1797044
+  },
+  "functoriality_all_representations": {
+   "gates": 636896,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1783069
+  },
+  "galois_to_automorphic": {
+   "gates": 636297,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1781347
+  },
+  "genericTempered": {
+   "gates": 157715,
+   "name": "ArthurParameters.generic_tempered_of_iwahori_fixed",
+   "under": 200818
+  },
+  "grandRiemann": {
+   "gates": 636770,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1795809
+  },
+  "hasse_weil_smooth_proper": {
+   "gates": 636782,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1794503
+  },
+  "p_curvature_theorem": {
+   "gates": 148155,
+   "name": "PCurvatureTheory.grothendieck",
+   "under": 218462
+  },
+  "periodRings": {
+   "gates": 7203,
+   "name": "MainClauses.ArithmeticGeometry.Ring.monodromy",
+   "under": 68723
+  },
+  "points_are_zeros_definition": {
+   "gates": 125981,
+   "name": "GaussianFoundations.Points.main",
+   "under": 166683
+  },
+  "purity_and_riemann_hypothesis": {
+   "gates": 636938,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1778592
+  },
+  "ramanujan": {
+   "gates": 1749020,
+   "name": "Results.ramanujan_selberg",
+   "under": 1796314
+  },
+  "ramanujan_selberg": {
+   "gates": 636193,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1796313
+  },
+  "riemannForMotives": {
+   "gates": 635962,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1801041
+  },
+  "riemann_hypothesis_automorphic_and_sato_tate": {
+   "gates": 636916,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1782125
+  },
+  "riemann_hypothesis_standard_and_pairs": {
+   "gates": 636813,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1792136
+  },
+  "section_conjecture_theorem": {
+   "gates": 633894,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 2244514
+  },
+  "shtukas_definition": {
+   "gates": 147430,
+   "name": "AbelianMotives.shtukas",
+   "under": 226619
+  },
+  "weight_monodromy_theorem": {
+   "gates": 636851,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1792859
+  },
+  "weights_zero_one_iff_abelian_varieties": {
+   "gates": 636311,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1873972
+  },
+  "words": {
+   "gates": 636175,
+   "name": "ArtinAllFields.EF.heads",
+   "under": 1794039
+  }
+ },
+ "gates": {
+  "chain": [
+   {
+    "distance": 6,
+    "gates": 636193,
+    "gates_project": 622477,
+    "kind": "thm",
+    "name": "ArtinAllFields.EF.heads",
+    "nearest_gate_of": 38713,
+    "next": [
+     79217,
+     31820
+    ],
+    "project": true,
+    "where": "ArtinConjecture/AllFields/EveryField/Main.lean"
+   },
+   {
+    "distance": 7,
+    "gates": 386382,
+    "gates_project": 383395,
+    "kind": "thm",
+    "name": "ArtinAllFields.EF.main_theorems_of_automorphyLifting_input",
+    "nearest_gate_of": 41903,
+    "next": [
+     86559,
+     39976
+    ],
+    "project": true,
+    "where": "ArtinConjecture/AllFields/EveryField/Assembly.lean"
+   },
+   {
+    "distance": 9,
+    "gates": 46405,
+    "gates_project": 45928,
+    "kind": "thm",
+    "name": "ArtinSoluble.L.middleAt",
+    "nearest_gate_of": 4846,
+    "next": [
+     38837,
+     20878
+    ],
+    "project": true,
+    "where": "ArtinConjecture/SolubleLayers/Complements/LinearMethod/Assembly.lean"
+   },
+   {
+    "distance": 19,
+    "gates": 9649,
+    "gates_project": 9546,
+    "kind": "thm",
+    "name": "ArtinSoluble.L.Multivectors.exists_local",
+    "nearest_gate_of": 81,
+    "next": [
+     8775,
+     5071
+    ],
+    "project": true,
+    "where": "ArtinConjecture/SolubleLayers/LinearMethod/Multivectors/Construction/LocalCompatibility.lean"
+   },
+   {
+    "distance": 20,
+    "gates": 9391,
+    "gates_project": 9290,
+    "kind": "thm",
+    "name": "ArtinSoluble.L.BerkovichSpaces.exists_multivector",
+    "nearest_gate_of": 2055,
+    "next": [
+     72,
+     56
+    ],
+    "project": true,
+    "where": "ArtinConjecture/SolubleLayers/LinearMethod/PerfectoidPolydiscs/MultivectorExistence.lean"
+   },
+   {
+    "distance": 21,
+    "gates": 1562,
+    "gates_project": 1544,
+    "kind": "thm",
+    "name": "ArtinSoluble.L.BerkovichSpaces.exists_frame_interpolates",
+    "nearest_gate_of": 189,
+    "next": [
+     931,
+     802
+    ],
+    "project": true,
+    "where": "ArtinConjecture/SolubleLayers/LinearMethod/PerfectoidPolydiscs/DistinctLegs.lean"
+   },
+   {
+    "distance": 22,
+    "gates": 1279,
+    "gates_project": 1267,
+    "kind": "thm",
+    "name": "ArtinSoluble.L.BerkovichSpaces.IteratedIntegrals.exists_hasVectors",
+    "nearest_gate_of": 175,
+    "next": [
+     19,
+     18
+    ],
+    "project": true,
+    "where": "ArtinConjecture/SolubleLayers/LinearMethod/PerfectoidPolydiscs/IteratedIntegrals/Main.lean"
+   },
+   {
+    "distance": 23,
+    "gates": 585,
+    "gates_project": 579,
+    "kind": "thm",
+    "name": "ArtinSoluble.L.BerkovichSpaces.IteratedIntegrals.IsIntegral.hasVectors",
+    "nearest_gate_of": 123,
+    "next": [
+     441,
+     14
+    ],
+    "project": true,
+    "where": "ArtinConjecture/SolubleLayers/LinearMethod/PerfectoidPolydiscs/IteratedIntegrals/HolomorphicVectors.lean"
+   },
+   {
+    "distance": 24,
+    "gates": 361,
+    "gates_project": 356,
+    "kind": "thm",
+    "name": "ArtinSoluble.L.BerkovichSpaces.IteratedIntegrals.exists_integrand_blocks",
+    "nearest_gate_of": 103,
+    "next": [
+     37,
+     15
+    ],
+    "project": true,
+    "where": "ArtinConjecture/SolubleLayers/LinearMethod/PerfectoidPolydiscs/IteratedIntegrals/Blocks.lean"
+   }
+  ],
+  "largest": [
+   {
+    "distance": 6,
+    "gates": 636193,
+    "gates_project": 622477,
+    "kind": "thm",
+    "name": "ArtinAllFields.EF.heads",
+    "nearest_gate_of": 38713,
+    "project": true,
+    "where": "ArtinConjecture/AllFields/EveryField/Main.lean"
+   },
+   {
+    "distance": 10,
+    "gates": 79217,
+    "gates_project": 78826,
+    "kind": "thm",
+    "name": "RankTwoForms.geometry",
+    "nearest_gate_of": 17652,
+    "project": true,
+    "where": "GaussianModel/RankTwo/Geometry.lean"
+   },
+   {
+    "distance": 9,
+    "gates": 31820,
+    "gates_project": 31712,
+    "kind": "thm",
+    "name": "FormsAsCovers.Summit.Main.pieces",
+    "nearest_gate_of": 2443,
+    "project": true,
+    "where": "GaussianModel/FormsAsCovers/MainTheorem/MainTheorem/Pieces.lean"
+   },
+   {
+    "distance": 1,
+    "gates": 25541,
+    "gates_project": 24859,
+    "kind": "thm",
+    "name": "MainClauses.ArithmeticGeometry.Congruence.result",
+    "nearest_gate_of": 675,
+    "project": true,
+    "where": "Results/AllFields/ClassicalForms/Main.lean"
+   },
+   {
+    "distance": 7,
+    "gates": 21083,
+    "gates_project": 20641,
+    "kind": "thm",
+    "name": "RamanujanBound.Main.ramanujan",
+    "nearest_gate_of": 33,
+    "project": true,
+    "where": "GaussianModel/Ramanujan/Main.lean"
+   },
+   {
+    "distance": 8,
+    "gates": 12881,
+    "gates_project": 12671,
+    "kind": "thm",
+    "name": "FormsAsCovers.Summit.Main.exists_choices_le",
+    "nearest_gate_of": 451,
+    "project": true,
+    "where": "GaussianModel/FormsAsCovers/MainTheorem/MainTheorem/ChoicesExist.lean"
+   },
+   {
+    "distance": 3,
+    "gates": 11762,
+    "gates_project": 10573,
+    "kind": "thm",
+    "name": "GeneralLinearForms.MainStatements₂.theorem_and_complements_of_transfers",
+    "nearest_gate_of": 1192,
+    "project": true,
+    "where": "AutomorphicForms/GeneralLinear/NumberFields/Statements/Complements/Theorem.lean"
+   },
+   {
+    "distance": 6,
+    "gates": 10942,
+    "gates_project": 10770,
+    "kind": "thm",
+    "name": "UnramifiedPlaces.PotentialAutomorphy.automorphy",
+    "nearest_gate_of": 103,
+    "project": true,
+    "where": "AutomorphicForms/UnramifiedPlaces/PotentialAutomorphy/Assembly/FromLatticeTheorem.lean"
+   }
+  ],
+  "nearest_gate_is_the_theorem": 318184,
+  "tree_depth": 37
+ },
+ "levels": [
+  {
+   "library": 0,
+   "project": 1
+  },
+  {
+   "library": 23,
+   "project": 30
+  },
+  {
+   "library": 383,
+   "project": 220
+  },
+  {
+   "library": 3017,
+   "project": 1603
+  },
+  {
+   "library": 7276,
+   "project": 2507
+  },
+  {
+   "library": 10290,
+   "project": 4371
+  },
+  {
+   "library": 12679,
+   "project": 8553
+  },
+  {
+   "library": 14427,
+   "project": 16032
+  },
+  {
+   "library": 15304,
+   "project": 26529
+  },
+  {
+   "library": 16564,
+   "project": 36681
+  },
+  {
+   "library": 17849,
+   "project": 50440
+  },
+  {
+   "library": 18411,
+   "project": 69535
+  },
+  {
+   "library": 17658,
+   "project": 96069
+  },
+  {
+   "library": 16664,
+   "project": 115724
+  },
+  {
+   "library": 15064,
+   "project": 125538
+  },
+  {
+   "library": 13357,
+   "project": 126033
+  },
+  {
+   "library": 11378,
+   "project": 121694
+  },
+  {
+   "library": 9362,
+   "project": 108964
+  },
+  {
+   "library": 7773,
+   "project": 94671
+  },
+  {
+   "library": 5751,
+   "project": 84819
+  },
+  {
+   "library": 4560,
+   "project": 79271
+  },
+  {
+   "library": 3700,
+   "project": 73208
+  },
+  {
+   "library": 3164,
+   "project": 66099
+  },
+  {
+   "library": 2588,
+   "project": 56173
+  },
+  {
+   "library": 2120,
+   "project": 42365
+  },
+  {
+   "library": 1568,
+   "project": 31768
+  },
+  {
+   "library": 1264,
+   "project": 23517
+  },
+  {
+   "library": 985,
+   "project": 18932
+  },
+  {
+   "library": 849,
+   "project": 15183
+  },
+  {
+   "library": 644,
+   "project": 13297
+  },
+  {
+   "library": 494,
+   "project": 11279
+  },
+  {
+   "library": 341,
+   "project": 8987
+  },
+  {
+   "library": 215,
+   "project": 6521
+  },
+  {
+   "library": 176,
+   "project": 4781
+  },
+  {
+   "library": 174,
+   "project": 3282
+  },
+  {
+   "library": 197,
+   "project": 2623
+  },
+  {
+   "library": 140,
+   "project": 2211
+  },
+  {
+   "library": 125,
+   "project": 1687
+  },
+  {
+   "library": 110,
+   "project": 1285
+  },
+  {
+   "library": 99,
+   "project": 1025
+  },
+  {
+   "library": 85,
+   "project": 874
+  },
+  {
+   "library": 94,
+   "project": 724
+  },
+  {
+   "library": 70,
+   "project": 793
+  },
+  {
+   "library": 63,
+   "project": 703
+  },
+  {
+   "library": 85,
+   "project": 550
+  },
+  {
+   "library": 83,
+   "project": 476
+  },
+  {
+   "library": 60,
+   "project": 356
+  },
+  {
+   "library": 57,
+   "project": 240
+  },
+  {
+   "library": 39,
+   "project": 199
+  },
+  {
+   "library": 29,
+   "project": 120
+  },
+  {
+   "library": 26,
+   "project": 87
+  },
+  {
+   "library": 20,
+   "project": 43
+  },
+  {
+   "library": 6,
+   "project": 30
+  },
+  {
+   "library": 10,
+   "project": 18
+  },
+  {
+   "library": 7,
+   "project": 21
+  },
+  {
+   "library": 21,
+   "project": 39
+  },
+  {
+   "library": 4,
+   "project": 20
+  },
+  {
+   "library": 0,
+   "project": 7
+  },
+  {
+   "library": 0,
+   "project": 1
+  },
+  {
+   "library": 0,
+   "project": 2
+  }
+ ],
+ "placement_check": {
+  "in_their_module": 33598,
+  "private_tested": 33741
+ },
+ "route": [
+  {
+   "kind": "thm",
+   "name": "Results.ramanujan_selberg",
+   "where": "Results/Main.lean"
+  },
+  {
+   "kind": "thm",
+   "name": "MainClauses.ArithmeticGeometry.Eigen.result",
+   "where": "Results/Clauses/AutomorphicForms/Eigenforms/Main.lean"
+  },
+  {
+   "kind": "thm",
+   "name": "MainClauses.ArithmeticGeometry.Eigen.glue",
+   "where": "Results/Clauses/AutomorphicForms/Eigenforms/Assembly.lean"
+  },
+  {
+   "kind": "thm",
+   "name": "Collection.Top.transfers",
+   "where": "GaussianModel/RankTwo/CombinedTheorems.lean"
+  },
+  {
+   "kind": "thm",
+   "name": "ReciprocityAllWeights.transfers",
+   "where": "Reciprocity/AllWeights/AutomorphicForms/Transfers/Main.lean"
+  },
+  {
+   "kind": "thm",
+   "name": "ReciprocityAllWeights.exact",
+   "where": "Reciprocity/AllWeights/AutomorphicForms/Transfers/Exact.lean"
+  },
+  {
+   "kind": "thm",
+   "name": "ArtinAllFields.EF.heads",
+   "where": "ArtinConjecture/AllFields/EveryField/Main.lean"
+  }
+ ],
+ "theorem": "ramanujan_selberg",
+ "under": {
+  "all": 1796313,
+  "library": 237502,
+  "project": 1558811,
+  "references": 184385576
+ },
+ "where": {
+  "directories": {
+   "AbcConjecture": 35,
+   "AbelianVarieties": 387,
+   "AlgebraicGeometry": 65746,
+   "ArtinConjecture": 385342,
+   "AutomorphicForms": 81092,
+   "ForMathlib": 8468,
+   "Functoriality": 278872,
+   "GaussianModel": 487378,
+   "Motives": 1195,
+   "PadicHodgeTheory": 4029,
+   "Reciprocity": 214492,
+   "Results": 9115,
+   "several": 143,
+   "unplaced": 22517
+  },
+  "files": 61902,
+  "largest_files": [
+   [
+    "AutomorphicForms/GeneralLinear/EveryPlace/Assembly.lean",
+    2455
+   ],
+   [
+    "Reciprocity/RegularWeight/HeckeAlgebras/IwahoriHecke/RelationsAndIntertwiners.lean",
+    797
+   ],
+   [
+    "Functoriality/SmallRank/LFunctions/LocalRankinSelberg/TwoBlockParabolic.lean",
+    675
+   ],
+   [
+    "Functoriality/SmallRank/PadicHodgeTheory/PerfectRings/Defs.lean",
+    667
+   ],
+   [
+    "Reciprocity/RegularWeight/HeckeAlgebras/OrdinaryCount/LeviReduction.lean",
+    632
+   ],
+   [
+    "Functoriality/SmallRank/PadicGroups/SphericalCriterion/BruhatIwahoriDecomposition.lean",
+    625
+   ],
+   [
+    "Functoriality/SmallRank/LFunctions/LocalRankinSelberg/QuotientIntegral.lean",
+    570
+   ],
+   [
+    "Reciprocity/RegularWeight/EtaleCohomology/NearbyCycleOperators/ModelsAndPoints.lean",
+    570
+   ],
+   [
+    "Reciprocity/RegularWeight/Families/Patching/FiniteSlopeFunctor.lean",
+    559
+   ],
+   [
+    "Reciprocity/RegularWeight/HeckeAlgebras/OrdinaryCount/ParahoricCosets.lean",
+    548
+   ]
+  ]
+ }
+}

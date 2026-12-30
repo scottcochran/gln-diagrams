@@ -19,6 +19,7 @@ does not say that anything is proved.
 | [F2](diagrams/F2-challenge-2026.12.30.svg) | The challenge: the 3,858 names of `comparator.json` by kind and namespace; the 37,779 lines and 5,230 declarations of `Challenge.lean` |
 | [F3](diagrams/F3-library-2026.12.30.svg) | The library: 129,496 files and 18,164,368 lines in 15 directories, the matrix of 372,423 imports, and what `Results.All` reaches |
 | [T1](diagrams/T1-uses-2026.12.30.svg) | Which theorem uses which, read from the 99.7 GB solution export: the declarations under each of the 29 theorems, how much of that each pair shares, the theorems reached from others, the project's theorems several proofs cite, the axioms |
+| [T2](diagrams/T2-trace-2026.12.30.svg) | One proof traced, `ramanujan_selberg`: what it mentions, a shortest route of references to its largest gate, the chain of nine gates below, the declarations by distance (0 to 59), the directories they are declared in, and the first gate under each of the 29 theorems |
 
 Each adapts to a light or dark colour scheme and links its names to the source at the pinned commit.
 

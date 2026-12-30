@@ -98,7 +98,8 @@ def closure(seeds, off, adj, n):
     return seen
 
 
-def main(index, declared, checkout, meta):
+def graph(index, declared, checkout, classify_only=False):
+    """The export's reference graph and the project's declarations: what main and trace.py both start from."""
     npre, noff, blob, dname, dkind, nt, nv, size, refs = load(index)
     n = len(dname)
     names = full_names(dname, npre, noff, blob)
@@ -157,10 +158,20 @@ def main(index, declared, checkout, meta):
         sys.exit(f"uses: {bad.size} declarations private to a library module come out as the project's, "
                  f"e.g. {[names[i] for i in bad[:5]]}: a declared name is the library's")
 
-    if "--classify-only" in sys.argv:                       # for a run on a prefix of the export
+    if classify_only:                                       # for a run on a prefix of the export
         print(json.dumps({"declarations": n, "project": int(project.sum()), "by_rule": by_rule,
                           "references": int(len(adj))}))
+        return None
+    return dict(n=n, names=names, dkind=dkind, nt=nt, size=size, adj=adj, off=off, is_type=is_type, roff=roff,
+                radj=radj, project=project, by_rule=by_rule, commit=commit, dirs=dirs)
+
+
+def main(index, declared, checkout, meta):
+    G = graph(index, declared, checkout, "--classify-only" in sys.argv)
+    if G is None:
         return
+    n, names, dkind, nt, size, adj, off = (G[k] for k in ("n", "names", "dkind", "nt", "size", "adj", "off"))
+    is_type, project, by_rule, commit, dirs = (G[k] for k in ("is_type", "project", "by_rule", "commit", "dirs"))
     # --- the theorems
     comparator = json.loads((pathlib.Path(checkout) / "comparator.json").read_text(encoding="utf-8"))
     idx = {nm: i for i, nm in enumerate(names)}
