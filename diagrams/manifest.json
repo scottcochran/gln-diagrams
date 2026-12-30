@@ -601,5 +601,15 @@
   "links": 0,
   "links_out": 11,
   "links_ext": 0
+ },
+ "T45": {
+  "file": "T45-interpreted-2026.12.30.svg",
+  "title": "One statement interpreted: `PCurvatureTheory.Grothendieck`, read clause by clause",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 3,
+  "links_ext": 0
  }
 }

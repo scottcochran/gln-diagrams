@@ -74,7 +74,17 @@ mentions in its own type (`GATES_SHA256` moved; what T33 to T43 read is unchange
 instance lines T43 finds and finds the 41st; of 269 generated proofs, 77 mention the library alone, 31 only what
 their owner's text names, 161 more than that. 49 posters.
 
+## Done (2026-12-30, T45)
+
+T45, one statement interpreted: each line of the three declarations `PCurvatureTheory.Grothendieck` is stated in,
+beside the poster's own reading; what `higher` computes; the statement beside the conjecture it is named for.
+50 posters.
+
 ## Decided
+
+- **A reading is the poster's, tied to its text.** An interpretation of Lean text is written by hand in the
+  module (`READING`), marked as the poster's own, and guarded by the lines it reads, the Lean it quotes and the
+  hash of the text: it cannot outlive the text, and the build does not say it is true.
 
 - **What only Lean can say is asked of the export.** No Lean is built (rule 5), so a question the text cannot
   settle is put to the export's references, and the poster says that this is consistent with, not proof of.
@@ -104,9 +114,11 @@ their owner's text names, 161 more than that. 49 posters.
 
 ## Not done
 
-- **The definitions interpreted.** T36 to T42 quote the text a first gate is stated in and say nothing of what
-  it means: no poster sets a definition beside the mathematics it is named for. The library's part is counted by
-  the first part of each name; Mathlib's sources are not read, and the export does not say which file a name is in.
+- **The other six statements interpreted.** T45 reads one statement, `PCurvatureTheory.Grothendieck`, by
+  hand: 3 declarations. The other first gates are stated in 29 to 143 declarations each and are not read; nor is
+  T45's reading checked by anyone who knows the mathematics.
+- **Mathlib read.** The library's part of a statement is counted by the first part of each name; Mathlib's
+  sources are not read, and the export does not say which file a name is in.
 - **Lean built.** T44 reads the export a second way and stops there: that a line is an instance, and which
   words of an owner's text a `_proof_n` comes from, only Lean elaborating the sources can say. Rule 5 keeps that
   out of this repository.

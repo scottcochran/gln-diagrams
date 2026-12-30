@@ -77,6 +77,7 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 | T36 to T42 | each against its own module (`reading.py` draws them): what it takes to state the gate differs from `UNDER`; the declarations a file declares under their own name, or all of them, from `PLACED`; a declaration quoted differs from `STATEMENTS` in file, line, length or hash, or the declarations or their order are others; the library's part by first name part differs from `TOPS`, what the project refers to directly from `CITED`; a declaration is longer than the poster quotes |
 | T43 | for a first gate, the declarations with no line of their own under each kind differ from `COUNTS`; the totals (all, on a line, instances Lean named, instances found) from `TOTALS`; a declaration's kind, owner, file or line from the hash in `GATES`; the `instance` line found for an instance, or whether it spells the name exactly or in order, from `DIRECT` |
 | T44 | how the instances' lines are found (exactly, in order, by the export) differs from `COUNTS`; the line found by the export alone from `DIRECT`; the lines found and those the export bears out from `CITED`, or a line found has a word the export does not say the instance's type mentions; the generated proofs by what their statements mention from `TOTALS`; a proof's mentions, or which of them its owner's text names, from the hash in `GATES` |
+| T45 | a declaration read differs from `STATEMENTS` in file, line, length or hash (then every reading in `READING` is re-read before the new text is recorded); a reading quotes a piece of Lean that is not in the lines it reads, or the readings do not cover each line once in order; the gate no longer states `Grothendieck` alone; the theorem's clauses or the statement's place among them differ from `CITED`; the declarations and lines quoted for the first gates differ from `COUNTS` |
 
 All posters fail on a pin or hash mismatch, on text that overlaps or leaves the canvas, on a character outside the
 embedded fonts, and on a link that is neither to an anchor the manifest lists, to the pinned commit, nor to one of
@@ -95,7 +96,7 @@ the two pages.
   against, apart from the reach among the 29 theorems, which the sources bear out.
 - What a gate's statement means. T32 and T34 quote statements; T33 opens the names of fifteen of them one step
   and counts what it takes to state each; T35 names every declaration of the project under seven of them and T36 to T42 quote them. T43 puts the ones with no line of their own under what makes them, by name, and T44 sets the export beside
-  that; which words of an owner's text a `_proof_n` comes from is not read by anything here. No poster says what
+  that; which words of an owner's text a `_proof_n` comes from is not read by anything here. T45 says what three definitions mean, in the poster's own words, checked by no one. No other poster says what
   a definition means; the library's part is counted by name, not read; the variables and notation a statement
   uses are not shown.
 - What a proof needs. T2's gates (dominators of the reference graph, `tools/lean-deps/dom.c`) say through which

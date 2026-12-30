@@ -43,6 +43,9 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T43 | a name takes in arguments the text leaves implicit, which is why an instance line may spell it only in order; a reading, said as such, and the match is marked `in order:` | `TOTALS` records how many are exact, in order and not found; `DIRECT` each line |
 | T44 | the export bears out every instance line found | checked for each line; `CITED` |
 | T44 | a `_proof_n` is a fact Lean needed while elaborating its owner; what a statement mentions beyond the text is fields, instances, earlier proofs; marked as readings, with the limit that mentions are not a place in the text | the counts are computed; `TOTALS` |
+| T45 | every sentence on the right of band 1 (`READING`): a paraphrase of the Lean lines beside it | the lines it reads by number, the pieces of Lean it quotes (each must be in those lines), the hash of each declaration in `STATEMENTS` |
+| T45 | `higher q A n` is qⁿ times the matrix of the n-th derivative on solutions; `ZeroCurvature` at a prime is the vanishing of the p-curvature: the poster's own derivation, said to be so | the three terms of the recurrence are quoted pieces of line 3 of `higher`; nothing checks the algebra |
+| T45 | the usual statement of Grothendieck's p-curvature conjecture, from no source read at build time, and where the text has its shape and where it is specific; the poster says it does not claim equivalence | `STATEMENTS` (a change of text stops the build) |
 | T34 | every gate a proof's text names is one reference below by the export | checked for each step; `CALLS` |
 | T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |
 
