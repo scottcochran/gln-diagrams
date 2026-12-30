@@ -41,6 +41,8 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T36 to T42 | the first part of a library name is a namespace or a type, not a file of Mathlib; said on the poster as a limit | the counts are computed; `TOPS` |
 | T43 | Lean makes a `_proof_n` or auxiliary from its owner's text as it elaborates; marked as the poster's reading of the names | the counts are computed; `COUNTS` |
 | T43 | a name takes in arguments the text leaves implicit, which is why an instance line may spell it only in order; a reading, said as such, and the match is marked `in order:` | `TOTALS` records how many are exact, in order and not found; `DIRECT` each line |
+| T44 | the export bears out every instance line found | checked for each line; `CITED` |
+| T44 | a `_proof_n` is a fact Lean needed while elaborating its owner; what a statement mentions beyond the text is fields, instances, earlier proofs; marked as readings, with the limit that mentions are not a place in the text | the counts are computed; `TOTALS` |
 | T34 | every gate a proof's text names is one reference below by the export | checked for each step; `CALLS` |
 | T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |
 

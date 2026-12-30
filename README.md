@@ -33,6 +33,7 @@ does not say that anything is proved.
 | [T41](diagrams/T41-read-main-2026.12.30.svg) | The definitions read: every declaration of the project `GaussianFoundations.Points.main` is stated in that a file declares under its own name, quoted in full in the order of T35's outline; what the library's part is made of |
 | [T42](diagrams/T42-read-shtukas-2026.12.30.svg) | The definitions read: every declaration of the project `AbelianMotives.shtukas` is stated in that a file declares under its own name, quoted in full in the order of T35's outline; what the library's part is made of |
 | [T43](diagrams/T43-made-2026.12.30.svg) | The declarations with no line of their own: each of the 643 under the first gates put under what makes it (a field or constructor on its line, a generated proof under its declaration, an instance Lean named on the `instance` line that spells its name), counted by kind and gate |
+| [T44](diagrams/T44-export-2026.12.30.svg) | What the export says of them: each of the 41 instances Lean named with its line and whether the export bears the line out (the one the text rules miss is found by it), and what the statement of each of 269 generated proofs mentions beside what its owner's text names |
 
 Each adapts to a light or dark colour scheme and links its names to the source at the pinned commit.
 

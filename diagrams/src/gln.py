@@ -37,7 +37,7 @@ TREE_SHA256 = "0af39b04b60db23ccd843a39053fbd83f9539c67dcc3e7cf142ccef9bdece98d"
 PAGE_SHA256 = "8a6d4ec7d4f92d52b9a9a38dc02818f6ea41a9cc30a78933c66cf76722097277"
 USES_SHA256 = "a9e729232cf32812c530b0562cad5710f31e532e19a8710c0768c77cf018eea2"       # src/lean-uses.json, written by tools/lean-deps from the solution export
 TRACE_SHA256 = "504a07c7d2a3d31673dbd7882623a5925fd500eec921eb14e61cba63258ecb83"      # src/lean-traces.json, written by tools/lean-deps/trace.py
-GATES_SHA256 = "70ec948d660bd9681e30f9d510af651d254f4b6531ba51455216239fdfda04e1"      # src/lean-gates.json, written by tools/lean-deps/gates.py
+GATES_SHA256 = "d405dab779b8723a8c354f513798dc7209022cbb9f78e543df6e70e9e5652532"      # src/lean-gates.json, written by tools/lean-deps/gates.py
 
 ROOT = pathlib.Path(os.environ.get("GLN_CHECKOUT") or HERE.parents[2] / "gln").resolve()
 BLOB = f"https://github.com/{REPO}/blob/{GLN_COMMIT}/"
@@ -395,7 +395,7 @@ def load_gates(g, traces):
     raw = (HERE / "lean-gates.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != GATES_SHA256:
         raise ValueError("src/lean-gates.json does not hash to GATES_SHA256: read what tools/lean-deps changed, "
-                         "re-read T33 to T42, and update the pin")
+                         "re-read T33 to T44, and update the pin")
     a = json.loads(raw)
     if a["export"] != traces["export"] or a["declared_at"] != GLN_COMMIT:
         raise ValueError("src/lean-gates.json was read from another export or at another commit than "
@@ -591,9 +591,9 @@ def _unnamed_in(path):
     return _UNNAMED_IN[path]
 
 
-def find_instance(name):
-    """The unnamed instance lines of the checkout that spell `name` in its namespace: ("exactly" or "in order",
-    [(path, line, text)]); (None, []) if no line does."""
+def instance_lines(name):
+    """The unnamed instance lines of the checkout in the namespace of `name` whose first word follows `inst` in
+    it: [(path, line, text, words)]."""
     global _UNNAMED_LINES
     if _UNNAMED_LINES is None:
         _UNNAMED_LINES = {}
@@ -607,8 +607,15 @@ def find_instance(name):
     space, _, last = name.rpartition(".")
     rest = last[4:]
     paths = sorted({p for k, ps in _UNNAMED_LINES.items() if rest.startswith(k) for p in ps})
-    lines = [(path, i, ln, instance_words(ln, ns)) for path in paths for i, ns, ln in _unnamed_in(path)
-             if ns == space]
+    return [(path, i, ln, instance_words(ln, ns)) for path in paths for i, ns, ln in _unnamed_in(path)
+            if ns == space]
+
+
+def find_instance(name):
+    """The unnamed instance lines of the checkout that spell `name` in its namespace: ("exactly" or "in order",
+    [(path, line, text)]); (None, []) if no line does."""
+    rest = name.rpartition(".")[2][4:]
+    lines = instance_lines(name)
     exact = [(path, i, ln) for path, i, ln, words in lines if _spells(words, rest)]
     if exact:
         return "exactly", exact

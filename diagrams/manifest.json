@@ -591,5 +591,15 @@
   "links": 0,
   "links_out": 14,
   "links_ext": 0
+ },
+ "T44": {
+  "file": "T44-export-2026.12.30.svg",
+  "title": "What the export says of them: the 41 instances Lean named and the 269 generated proofs of T43, read a second way",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 11,
+  "links_ext": 0
  }
 }

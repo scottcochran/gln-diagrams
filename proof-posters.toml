@@ -77,7 +77,7 @@ refresh = "bash tools/lean-deps/run.sh DATA_DIR ../gln   # the same run; then to
 name = "GATES_SHA256"
 file = "diagrams/src/lean-gates.json"
 meta = "diagrams/src/lean-gates.json"  # as lean-uses.json
-refresh = "bash tools/lean-deps/run.sh DATA_DIR ../gln   # the same run; then re-read T33, T34 and T35, and tools/lean-deps/record-readings.py for T36 to T42 (read its diff)"
+refresh = "bash tools/lean-deps/run.sh DATA_DIR ../gln   # the same run; then re-read T33, T34, T35, T43 and T44, and tools/lean-deps/record-readings.py for T36 to T42 (read its diff)"
 
 [links]
 require_targets = true

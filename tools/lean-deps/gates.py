@@ -21,7 +21,8 @@ and trace.py's):
               the declarations one step nearer that refer to it, the one that comes first in the export; the gate
               itself at step 1), `users` (how many of the declarations needed, the gate included, refer to it) and
               `needs` (how many declarations of the project it takes to state it, by the same rule: for a theorem
-              its type, for anything else its type and value).
+              its type, for anything else its type and value) and `mentions` (every declaration its type refers
+              to, the library's included: what its own statement is written in).
   library     for the same gates, the library's declarations needed to state the gate: `by_root`, how many by the
               first part of their name (a private name counts under `_private`); `direct`, how many of them the
               gate or a declaration of the project needed to state it refers to (by a reference that counts), and
@@ -114,7 +115,8 @@ def main(index, declared, where, checkout, traces):
             d2[j] = -1
             rows.append({"name": names[j], "kind": uses.KINDS[dkind[j]], "where": place(j), "step": int(dist[j]),
                          "from": names[int(near.min())], "users": int(users.size),
-                         "needs": int(((d2 > 0) & project).sum())})
+                         "needs": int(((d2 > 0) & project).sum()),
+                         "mentions": sorted(names[int(x)] for x in np.unique(adj[off[j]:off[j] + nt[j]]))})
         rows.sort(key=lambda r: (r["step"], r["name"]))
         lib = np.flatnonzero(inside & ~project)
         roots = collections.Counter(names[int(j)].split(".")[0] for j in lib)
