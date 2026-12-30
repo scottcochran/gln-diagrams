@@ -16,6 +16,12 @@ and trace.py's):
               the way counts by its statement alone: its proof is not needed to say what it states. A itself is
               not counted.
   depth       the least number of such steps from the gate to a declaration needed to state it.
+  tree        for the first gate of each theorem's chain (the theorem's own restatement in `Results` passed over):
+              every declaration of the project needed to state it, with its step (that least number), `from` (of
+              the declarations one step nearer that refer to it, the one that comes first in the export; the gate
+              itself at step 1), `users` (how many of the declarations needed, the gate included, refer to it) and
+              `needs` (how many declarations of the project it takes to state it, by the same rule: for a theorem
+              its type, for anything else its type and value).
 
 It is not a kernel and proves nothing; it reads which constants the export's terms mention.
 """
@@ -34,7 +40,7 @@ THM = uses.KINDS.index("thm")
 def main(index, declared, where, checkout, traces):
     G = uses.graph(index, declared, checkout)
     n, names, dkind, nt, adj, off = (G[k] for k in ("n", "names", "dkind", "nt", "adj", "off"))
-    project, is_type = G["project"], G["is_type"]
+    project, is_type, roff, radj = G["project"], G["is_type"], G["roff"], G["radj"]
     idx = {nm: i for i, nm in enumerate(names)}
     T = json.loads(pathlib.Path(traces).read_text(encoding="utf-8"))
     if T["declared_at"] != G["commit"]:
@@ -72,8 +78,7 @@ def main(index, declared, where, checkout, traces):
     soff = np.concatenate([[0], np.cumsum(np.bincount(np.repeat(np.arange(n), np.diff(off))[keep], minlength=n))])
     del keep
 
-    def to_state(i):
-        seeds = np.unique(adj[off[i]:off[i] + nt[i]])
+    def spread(seeds):
         dist = np.full(n, -1, dtype=np.int64)
         dist[seeds] = 1
         frontier, d, levels = seeds, 1, []
@@ -84,6 +89,31 @@ def main(index, declared, where, checkout, traces):
             d += 1
             dist[nxt] = d
             frontier = nxt
+        return dist, levels
+
+    def tree(i):
+        dist, _ = spread(np.unique(adj[off[i]:off[i] + nt[i]]))
+        mine = np.flatnonzero((dist > 0) & project)
+        inside = dist > 0
+        rows = []
+        for j in mine:
+            j = int(j)
+            users = np.unique(radj[roff[j]:roff[j + 1]])
+            # of those, the ones whose reference to j is one needed to state them
+            users = np.array([u for u in users if (inside[u] or u == i) and
+                              j in (adj[off[u]:off[u] + nt[u]] if u == i else sadj[soff[u]:soff[u + 1]])],
+                             dtype=np.int64)
+            near = users[(dist[users] == dist[j] - 1) & (users != i)] if dist[j] > 1 else np.array([i])
+            d2, _ = spread(np.unique(sadj[soff[j]:soff[j + 1]]))
+            d2[j] = -1
+            rows.append({"name": names[j], "kind": uses.KINDS[dkind[j]], "where": place(j), "step": int(dist[j]),
+                         "from": names[int(near.min())], "users": int(users.size),
+                         "needs": int(((d2 > 0) & project).sum())})
+        rows.sort(key=lambda r: (r["step"], r["name"]))
+        return rows
+
+    def to_state(i):
+        dist, levels = spread(np.unique(adj[off[i]:off[i] + nt[i]]))
         c = dist > 0
         cp = c & project
         return {"all": int(c.sum()), "project": int(cp.sum()), "library": int((c & ~project).sum()),
@@ -108,7 +138,16 @@ def main(index, declared, where, checkout, traces):
                          "to_state": to_state(i)}
         print(f"gates: {t}", file=sys.stderr)
 
-    out = {"export": T["export"], "declared_at": G["commit"], "order": order, "gates": gates}
+    firsts = []
+    for t, tr in T["traces"].items():
+        ch = [c["name"] for c in tr["gates"]["chain"] if not c["name"].startswith(uses.NS + ".")]
+        if ch[0] not in firsts:
+            firsts.append(ch[0])
+    for nm in firsts:
+        gates[nm]["tree"] = tree(idx[nm])
+        print(f"gates: tree of {nm}", file=sys.stderr)
+
+    out = {"export": T["export"], "declared_at": G["commit"], "order": order, "first_gates": firsts, "gates": gates}
     sys.stdout.write(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
 
 

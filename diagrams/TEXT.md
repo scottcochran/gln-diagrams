@@ -36,6 +36,8 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T33 | "to state" a gate: a count by the poster's own definition, said to be so on the poster | `UNDER` |
 | T33 | for the gates of band 1 the statement's text names every declaration the export says it mentions | checked for each; `STATEMENTS` |
 | T33 | the mentions not found under their own name are fields, constructors, instances, generated proofs; marked as the poster's reading of their names | the counts are computed |
+| T35 | the declarations no file declares under their own name are fields, constructors, instances, generated proofs; marked as the poster's reading of their names | the counts are computed; `PLACED` |
+| T35 | the project's part of a statement ends within ten steps, the library alone below | computed from `LEVELS` and the depth in `lean-gates.json` |
 | T34 | every gate a proof's text names is one reference below by the export | checked for each step; `CALLS` |
 | T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |
 

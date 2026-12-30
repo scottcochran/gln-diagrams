@@ -42,6 +42,12 @@ T33, what the gates are written in, and T34, the other five chains gate by gate.
 `diagrams/src/lean-gates.json` (`tools/lean-deps/gates.py`, pinned by `GATES_SHA256`): what each gate's statement
 mentions and what it takes to state it. The fonts were rebuilt with five more characters. 39 posters.
 
+## Done (2026-12-30, T35)
+
+T35, below the first step: the 1,098 declarations of the project needed to state the seven first gates, as
+outlines from a `tree` added to `lean-gates.json` (`GATES_SHA256` moved; what T33 and T34 read is unchanged).
+40 posters.
+
 ## Decided
 
 - **To state is not to prove.** What it takes to state a gate follows types everywhere and values except those
@@ -69,9 +75,9 @@ mentions and what it takes to state it. The fonts were rebuilt with five more ch
 
 ## Not done
 
-- **Below the first step.** T33 opens the names in fifteen gate statements one step. The definitions it quotes
-  are written in further names (`AutomorphicRepresentation.StrongArtin`, `ZeroCurvature`, `HasBasis`, …); stating
-  a gate takes up to 1,198 declarations of the project, and no poster draws that tree.
+- **The definitions read.** T35 names every declaration of the project it takes to state a first gate and
+  quotes none of them; T33 quotes the first step only. No poster reads what `StrongArtin`, `ZeroCurvature` or
+  `HasBasis` say, and the library's part of a statement (about 2,000 to 10,000 declarations) is counted, not drawn.
 - **A second reading of the export.** gln publishes no build cache, so T1 has nothing to be cross-checked
   against, as `proof-posters:extracting-lean-deps` asks. The export's declaration records are counted as the
   page counts them; the references are this repository's reading alone.

@@ -25,7 +25,7 @@ bash tools/lean-deps/run.sh $D ../gln
 | 4 | `meta.py` | stops unless both sha256 values, the line count and the count of declaration records are the ones the page states |
 | 5 | `uses.py` | closures, the reach between the theorems of `Results`, what they share, the axioms under each |
 | 6 | `dom.c`, `trace.py` | each theorem of `Results` followed down: distances, gates (dominators), a route, the files; writes `diagrams/src/lean-traces.json` (about eight minutes) |
-| 7 | `gates.py` | for each gate of the chains: what its statement mentions, and what it takes to state it; writes `diagrams/src/lean-gates.json` (under a minute) |
+| 7 | `gates.py` | for each gate of the chains: what its statement mentions, and what it takes to state it; for the first gates, every declaration of the project that takes; writes `diagrams/src/lean-gates.json` (under a minute) |
 
 Then set `USES_SHA256`, `TRACE_SHA256` and `GATES_SHA256` in `diagrams/src/gln.py` to the hashes `run.sh` prints and regenerate.
 

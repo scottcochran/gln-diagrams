@@ -37,7 +37,7 @@ TREE_SHA256 = "0af39b04b60db23ccd843a39053fbd83f9539c67dcc3e7cf142ccef9bdece98d"
 PAGE_SHA256 = "8a6d4ec7d4f92d52b9a9a38dc02818f6ea41a9cc30a78933c66cf76722097277"
 USES_SHA256 = "a9e729232cf32812c530b0562cad5710f31e532e19a8710c0768c77cf018eea2"       # src/lean-uses.json, written by tools/lean-deps from the solution export
 TRACE_SHA256 = "504a07c7d2a3d31673dbd7882623a5925fd500eec921eb14e61cba63258ecb83"      # src/lean-traces.json, written by tools/lean-deps/trace.py
-GATES_SHA256 = "a9291561faea5bea156bbfcbbb3a6394d82a5d574f2c190d09a56a48089b6cae"      # src/lean-gates.json, written by tools/lean-deps/gates.py
+GATES_SHA256 = "08349a43b65fd7678b5344d1ec09300ba33b0b50d08ab07d162db5c0806cf85a"      # src/lean-gates.json, written by tools/lean-deps/gates.py
 
 ROOT = pathlib.Path(os.environ.get("GLN_CHECKOUT") or HERE.parents[2] / "gln").resolve()
 BLOB = f"https://github.com/{REPO}/blob/{GLN_COMMIT}/"
@@ -395,7 +395,7 @@ def load_gates(g, traces):
     raw = (HERE / "lean-gates.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != GATES_SHA256:
         raise ValueError("src/lean-gates.json does not hash to GATES_SHA256: read what tools/lean-deps changed, "
-                         "re-read T33 and T34, and update the pin")
+                         "re-read T33, T34 and T35, and update the pin")
     a = json.loads(raw)
     if a["export"] != traces["export"] or a["declared_at"] != GLN_COMMIT:
         raise ValueError("src/lean-gates.json was read from another export or at another commit than "

@@ -501,5 +501,15 @@
   "links": 0,
   "links_out": 13,
   "links_ext": 0
+ },
+ "T35": {
+  "file": "T35-stated-2026.12.30.svg",
+  "title": "Below the first step: the 1,098 declarations of the project it takes to state the 7 first gates",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 12,
+  "links_ext": 0
  }
 }

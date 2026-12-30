@@ -32,6 +32,8 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 - **A statement mentions; to state.** From the export, not the text (`tools/lean-deps/gates.py`): a statement
   mentions the declarations its type refers to. To state a declaration counts those and, from each, what is
   needed to state it and, unless it is a theorem, what its value refers to. The definition is this repository's.
+  T35's outline hangs each declaration under one declaration a step nearer the gate that refers to it (the first
+  in the export): a spanning tree, not every reference.
 - **A named instance.** `instance name : …` is found like any declaration when a gate or a mention is looked up;
   it is not among the names a file declares for F2 and F3.
 - **A proof names a declaration.** A word of the proof's text equal to the last part of the declaration's name.
@@ -55,6 +57,7 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 | T32 | a gate's file, line, number of statement lines or the hash of its statement differs from `STATEMENTS`, or the gates drawn are others; the line of a proof that names the next gate differs from `CALLS`; the shared chain is not `N_SHARED` gates; a gate is not declared with `theorem`; the text (the proof names the next gate) and the export (the next gate is one reference below) disagree |
 | T33 | what a gate's statement mentions (the project's, the library's, those found in a file under their own name, those the statement's text names, the hash of the rows drawn) differs from `STATEMENTS`; what it takes to state it differs from `UNDER`; a declaration quoted differs from `DIRECT` in file, line, length or hash; for a gate of band 1, the text of the statement does not name every declaration the export says it mentions |
 | T34 | the chains are not those of `CHAIN`; a gate's file, line, statement length or hash differs from `STATEMENTS`; the library's gates differ from `ABSENT`; what it takes to state a gate differs from `UNDER`; the line naming the next gate differs from `CALLS`; a gate the text names is not one reference below by the export |
+| T35 | for a first gate, the number of declarations needed to state it or the steps they reach differ from `UNDER`, the count at each step from `LEVELS`, the outline (step, name, the declaration it hangs under, file, what it needs) from the hash in `GATES`, the number a file declares under their own name from `PLACED`, the references the text names from `CITED`; the outline does not hang together from the gate, or disagrees with the count T33 draws |
 
 All posters fail on a pin or hash mismatch, on text that overlaps or leaves the canvas, on a character outside the
 embedded fonts, and on a link that is neither to an anchor the manifest lists, to the pinned commit, nor to one of
@@ -72,8 +75,8 @@ the two pages.
   term can mention what it does not need. There is one reading of the export, with no second source to check it
   against, apart from the reach among the 29 theorems, which the sources bear out.
 - What a gate's statement means. T32 and T34 quote statements; T33 opens the names of fifteen of them one step
-  and counts what it takes to state each. No poster reads the definitions further down, or the variables and
-  notation a statement uses.
+  and counts what it takes to state each; T35 names every declaration of the project under seven of them. No
+  poster reads those definitions, the library's part, or the variables and notation a statement uses.
 - What a proof needs. T2's gates (dominators of the reference graph, `tools/lean-deps/dom.c`) say through which
   declarations every chain of references passes, not what the argument uses.
 - Where a declaration is. T2 finds a declaration's file from its name (`tools/lean-deps/trace.py`); the rule is

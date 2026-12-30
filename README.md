@@ -24,6 +24,7 @@ does not say that anything is proved.
 | [T32](diagrams/T32-gates-2026.12.30.svg) | What the gates say: the statements of the nine gates 23 theorems share, quoted from their files with the line of each proof that names the next gate, and the statements of the six other first gates |
 | [T33](diagrams/T33-written-2026.12.30.svg) | What the gates are written in: the declarations each of T32's fifteen gate statements mentions, by the export; the definitions quoted for the eight gates that state little but a name, a list with first lines for the other seven; how many declarations it takes to state each |
 | [T34](diagrams/T34-chains-2026.12.30.svg) | The other chains, gate by gate: the 73 gates below the first under six theorems, each statement quoted from its file, with what it takes to state it and the line of its proof that names the next gate |
+| [T35](diagrams/T35-stated-2026.12.30.svg) | Below the first step: the 1,098 declarations of the project it takes to state the seven first gates, each gate's as an outline by step, with what it takes to state each declaration in turn |
 
 Each adapts to a light or dark colour scheme and links its names to the source at the pinned commit.
 
