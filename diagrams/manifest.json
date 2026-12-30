@@ -481,5 +481,25 @@
   "links": 0,
   "links_out": 12,
   "links_ext": 0
+ },
+ "T33": {
+  "file": "T33-written-2026.12.30.svg",
+  "title": "What the gates are written in: the declarations the 15 gate statements of T32 mention, opened one step",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 0,
+  "links_ext": 0
+ },
+ "T34": {
+  "file": "T34-chains-2026.12.30.svg",
+  "title": "The other chains, gate by gate: the 73 gates below the first under 6 theorems, as their files state them",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 13,
+  "links_ext": 0
  }
 }

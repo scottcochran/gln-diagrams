@@ -73,6 +73,12 @@ file = "diagrams/src/lean-traces.json"
 meta = "diagrams/src/lean-traces.json" # as lean-uses.json
 refresh = "bash tools/lean-deps/run.sh DATA_DIR ../gln   # the same run; then tools/lean-deps/record-traces.py, and read its diff"
 
+[[pins.derived]]
+name = "GATES_SHA256"
+file = "diagrams/src/lean-gates.json"
+meta = "diagrams/src/lean-gates.json"  # as lean-uses.json
+refresh = "bash tools/lean-deps/run.sh DATA_DIR ../gln   # the same run; then re-read T33 and T34"
+
 [links]
 require_targets = true
 frame_classes = ["rd-target"]

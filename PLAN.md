@@ -36,7 +36,16 @@ in the same nine gates; `arthurForm` and `genericTempered` share 23; four chains
 T32, what the gates say: the nine shared gates and the six other first gates, quoted from their files at the pin
 by a new rule for reading a declaration's statement. 37 posters.
 
+## Done (2026-12-30, T33 and T34)
+
+T33, what the gates are written in, and T34, the other five chains gate by gate. Both rest on a new derived file,
+`diagrams/src/lean-gates.json` (`tools/lean-deps/gates.py`, pinned by `GATES_SHA256`): what each gate's statement
+mentions and what it takes to state it. The fonts were rebuilt with five more characters. 39 posters.
+
 ## Decided
+
+- **To state is not to prove.** What it takes to state a gate follows types everywhere and values except those
+  of theorems. The count is this repository's definition and the posters say so.
 
 - **One module per trace, written by a tool.** `tools/lean-deps/record-traces.py` writes the 29 modules from
   the derived file. It is run only when that file is rebuilt on purpose, and its diff is read.
@@ -60,9 +69,9 @@ by a new rule for reading a declaration's statement. 37 posters.
 
 ## Not done
 
-- **What the gates' statements mean.** T32 quotes the statements of the shared chain's nine gates and of the
-  other first gates. It does not open the names they are written in (`ArtinGalois.Head.Main`, `EF.Head`,
-  `HasVectors`, …), nor the gates of the other five chains below their first.
+- **Below the first step.** T33 opens the names in fifteen gate statements one step. The definitions it quotes
+  are written in further names (`AutomorphicRepresentation.StrongArtin`, `ZeroCurvature`, `HasBasis`, …); stating
+  a gate takes up to 1,198 declarations of the project, and no poster draws that tree.
 - **A second reading of the export.** gln publishes no build cache, so T1 has nothing to be cross-checked
   against, as `proof-posters:extracting-lean-deps` asks. The export's declaration records are counted as the
   page counts them; the references are this repository's reading alone.

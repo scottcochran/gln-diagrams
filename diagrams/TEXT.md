@@ -4,7 +4,7 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 
 | Kind | Here | How to tell |
 |---|---|---|
-| Quoted | theorem names, clause text (R2), the five lines of `new_file` (F2), two tool messages (`declined: …`, F1), the statements of 15 gates and the proof lines that name the next gate (T32) | in the code face, linked to the file at the pinned commit; cut with ` …` |
+| Quoted | theorem names, clause text (R2), the five lines of `new_file` (F2), two tool messages (`declined: …`, F1), the statements of 15 gates and the proof lines that name the next gate (T32), the declarations 8 gate statements mention (T33), the statements of 69 further gates (T34) | in the code face, linked to the file at the pinned commit; cut with ` …` |
 | Computed | every count, line number, hash, time, verdict, size | a template filled from the sources at build time |
 | Framing | titles, legends, how-to-read notes, the caveat that no Lean was built | the poster's voice |
 | Interpretation | see below | the poster's voice, in a grey or amber card, guarded |
@@ -33,6 +33,10 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T31 | the strips are nearly the same where what lies under the theorems is nearly the same | drawn from the levels; the exceptions are computed from `DEPTHS` |
 | T32 | a gate whose statement is only names is where a headline statement is put together; marked as the poster's reading | the count is computed from the quoted text |
 | T32 | text and export agree on which gates refer to the next directly | `CALLS`, compared with the distances of `lean-traces.json` |
+| T33 | "to state" a gate: a count by the poster's own definition, said to be so on the poster | `UNDER` |
+| T33 | for the gates of band 1 the statement's text names every declaration the export says it mentions | checked for each; `STATEMENTS` |
+| T33 | the mentions not found under their own name are fields, constructors, instances, generated proofs; marked as the poster's reading of their names | the counts are computed |
+| T34 | every gate a proof's text names is one reference below by the export | checked for each step; `CALLS` |
 | T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |
 
 ## Inferred relations

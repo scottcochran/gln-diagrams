@@ -37,6 +37,7 @@ TREE_SHA256 = "0af39b04b60db23ccd843a39053fbd83f9539c67dcc3e7cf142ccef9bdece98d"
 PAGE_SHA256 = "8a6d4ec7d4f92d52b9a9a38dc02818f6ea41a9cc30a78933c66cf76722097277"
 USES_SHA256 = "a9e729232cf32812c530b0562cad5710f31e532e19a8710c0768c77cf018eea2"       # src/lean-uses.json, written by tools/lean-deps from the solution export
 TRACE_SHA256 = "504a07c7d2a3d31673dbd7882623a5925fd500eec921eb14e61cba63258ecb83"      # src/lean-traces.json, written by tools/lean-deps/trace.py
+GATES_SHA256 = "a9291561faea5bea156bbfcbbb3a6394d82a5d574f2c190d09a56a48089b6cae"      # src/lean-gates.json, written by tools/lean-deps/gates.py
 
 ROOT = pathlib.Path(os.environ.get("GLN_CHECKOUT") or HERE.parents[2] / "gln").resolve()
 BLOB = f"https://github.com/{REPO}/blob/{GLN_COMMIT}/"
@@ -231,7 +232,7 @@ def read_challenge(text):
     lines = text.split("\n")
     if lines and lines[-1] == "":
         lines.pop()
-    scopes, decls, kinds = [], {}, collections.Counter()
+    scopes, decls, kinds, instances = [], {}, collections.Counter(), {}
     new_files, by_root = [], collections.Counter()
     for i, ln in enumerate(lines, 1):
         m = re.match(r"namespace (\S+)", ln)
@@ -256,9 +257,11 @@ def read_challenge(text):
                 name = m.group(2).rstrip(":")
                 full = name[7:] if name.startswith("_root_.") else (f"{space}.{name}" if space else name)
                 decls.setdefault(full, (i, m.group(1)))
+            elif m.group(2) and re.fullmatch(_IDENT, m.group(2)):       # an instance with a name of its own
+                instances.setdefault(f"{space}.{m.group(2)}" if space else m.group(2), (i, "instance"))
             by_root[space.split(".")[0] if space else ""] += 1
     return types.SimpleNamespace(
-        n_lines=len(lines), lines=lines, decls=decls, kinds=dict(kinds), new_files=new_files, by_root=dict(by_root),
+        n_lines=len(lines), lines=lines, decls=decls, instances=instances, kinds=dict(kinds), new_files=new_files, by_root=dict(by_root),
         sorries=sum(len(re.findall(r"\bsorry\b", ln)) for ln in lines),
         imports=[ln.split()[1] for ln in lines if ln.startswith("import ")])
 
@@ -386,6 +389,27 @@ def load_uses(g):
     return u
 
 
+def load_gates(g, traces):
+    """src/lean-gates.json, checked: its hash, its export and commits, and that its gates are the chains of
+    lean-traces.json, each once, in the order the theorems first reach them."""
+    raw = (HERE / "lean-gates.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != GATES_SHA256:
+        raise ValueError("src/lean-gates.json does not hash to GATES_SHA256: read what tools/lean-deps changed, "
+                         "re-read T33 and T34, and update the pin")
+    a = json.loads(raw)
+    if a["export"] != traces["export"] or a["declared_at"] != GLN_COMMIT:
+        raise ValueError("src/lean-gates.json was read from another export or at another commit than "
+                         "src/lean-traces.json: rebuild it (tools/lean-deps/README.md)")
+    order = []
+    for tr in traces["traces"].values():
+        for c in tr["gates"]["chain"]:
+            if c["name"] not in order:
+                order.append(c["name"])
+    if a["order"] != order or set(a["gates"]) != set(order):
+        raise ValueError("src/lean-gates.json lists other gates than the chains of src/lean-traces.json: rebuild it")
+    return a
+
+
 def load_traces(g):
     """src/lean-traces.json, checked as load_uses checks lean-uses.json: its hash, its export, its commits."""
     raw = (HERE / "lean-traces.json").read_bytes()
@@ -408,7 +432,8 @@ def load_traces(g):
 #
 # The rule: the file is read at GLN_COMMIT from git, not from the working tree. The declaration is found by
 # read_challenge's rule (a keyword at column 0, its name prefixed by the namespaces open there). It runs from
-# that line through the indented lines that follow. Its statement is the text before the first `:=` outside
+# that line through the indented lines that follow. An `instance` with a name of its own is found the same way
+# (read_challenge keeps those apart: it does not count them among the names a file declares). Its statement is the text before the first `:=` outside
 # brackets that does not belong to a `let` (a `:=` with a `let` since the previous one, or since the start, is the
 # let's own); the rest is its proof. Variables the statement uses (`variable` lines above it) and the notation in
 # force are not part of the text, so a statement quoted this way is the author's line, not a closed proposition.
@@ -423,11 +448,11 @@ def source(path):
     return _SOURCES[path]
 
 
-def read_decl(path, name):
-    """The declaration `name` of the file `path`: its line, its last line, its kind, the lines of its statement
-    and the lines of its proof (the first of which is what follows `:=` on the statement's last line)."""
+def read_block(path, name):
+    """The declaration `name` of the file `path` as lines: where it starts and ends, its keyword, its text."""
     text = source(path)
-    found = read_challenge(text).decls.get(name)
+    r = read_challenge(text)
+    found = r.decls.get(name) or r.instances.get(name)
     if not found:
         raise ValueError(f"{path} does not declare {name} by the rule for declarations")
     lines = text.split("\n")
@@ -435,16 +460,29 @@ def read_decl(path, name):
     j = i + 1
     while j < len(lines) and lines[j].startswith(" "):
         j += 1
-    parts = split_top("\n".join(lines[i:j]), ":=")
+    return types.SimpleNamespace(path=path, line=found[0], end=j, kind=found[1], lines=lines[i:j])
+
+
+def declares(path, name):
+    """Whether the file declares that name by the rule."""
+    r = read_challenge(source(path))
+    return name in r.decls or name in r.instances
+
+
+def read_decl(path, name):
+    """The declaration `name` of the file `path`: its line, its last line, its kind, the lines of its statement
+    and the lines of its proof (the first of which is what follows `:=` on the statement's last line)."""
+    b = read_block(path, name)
+    parts = split_top("\n".join(b.lines), ":=")
     k = 1
     while k < len(parts) and re.search(r"(?<![\w'])let(?![\w'])", parts[k - 1]):
         k += 1                                              # that `:=` is a let's
     if k >= len(parts):
-        raise ValueError(f"{path}:{found[0]}: {name} has no `:=` that ends its statement")
+        raise ValueError(f"{path}:{b.line}: {name} has no `:=` that ends its statement")
     statement = ":=".join(parts[:k]).rstrip().split("\n")
     proof = ":=".join(parts[k:]).split("\n")
-    return types.SimpleNamespace(path=path, line=found[0], end=j, kind=found[1], statement=statement,
-                                 proof=proof, proof_line=found[0] + len(statement) - 1)
+    return types.SimpleNamespace(path=path, line=b.line, end=b.end, kind=b.kind, statement=statement,
+                                 proof=proof, proof_line=b.line + len(statement) - 1)
 
 
 def defined_at(g, name):
