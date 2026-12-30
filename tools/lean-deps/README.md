@@ -24,9 +24,13 @@ bash tools/lean-deps/run.sh $D ../gln
 | 3 | `declared.py` | the names the gln sources declare, read as text, to tell the project's declarations from the library's |
 | 4 | `meta.py` | stops unless both sha256 values, the line count and the count of declaration records are the ones the page states |
 | 5 | `uses.py` | closures, the reach between the theorems of `Results`, what they share, the axioms under each |
-| 6 | `dom.c`, `trace.py` | one theorem (`TRACE_THEOREM`, by default `ramanujan_selberg`) followed down: distances, gates (dominators), a route, the files; writes `diagrams/src/lean-trace.json` |
+| 6 | `dom.c`, `trace.py` | each theorem of `Results` followed down: distances, gates (dominators), a route, the files; writes `diagrams/src/lean-traces.json` (about eight minutes) |
 
 Then set `USES_SHA256` and `TRACE_SHA256` in `diagrams/src/gln.py` to the hashes `run.sh` prints and regenerate.
+
+The trace posters will then fail wherever a trace changed. `uv run python tools/lean-deps/record-traces.py`
+rewrites their 29 modules to what the file now says; read the diff it makes, which is the list of what changed
+under each theorem, before committing it.
 
 The definitions (reference, closure, project, own) are in `uses.py`'s docstring; distance, gate, chain, route
 and where in `trace.py`'s. They are what the legends and checks of T1 and T2

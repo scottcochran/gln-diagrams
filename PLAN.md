@@ -18,7 +18,17 @@ pinned by `USES_SHA256`. Six posters, 33 recorded expectations under 27 names, 5
 T2, one proof traced: `ramanujan_selberg` through the 1,796,313 declarations under it, from
 `diagrams/src/lean-trace.json` (`tools/lean-deps/trace.py` and `dom.c`), pinned by `TRACE_SHA256`. Seven posters.
 
+## Done (2026-12-30, T3 to T30)
+
+A trace of every theorem of `Results`: `tools/lean-deps/trace.py` now traces all 29 into
+`diagrams/src/lean-traces.json`, and each theorem has a poster (T2 stays `ramanujan_selberg`; T3 to T30 follow
+`comparator.json`'s order) drawn by `diagrams/src/tracing.py` from a module that records what its trace says.
+35 posters.
+
 ## Decided
+
+- **One module per trace, written by a tool.** `tools/lean-deps/record-traces.py` writes the 29 modules from
+  the derived file. It is run only when that file is rebuilt on purpose, and its diff is read.
 
 - **A trace is by gates.** With 1.5 million declarations under a theorem, the trace follows dominators of the
   reference graph: the declarations every chain of references must pass through.
@@ -39,11 +49,11 @@ T2, one proof traced: `ramanujan_selberg` through the 1,796,313 declarations und
 
 ## Not done
 
-- **Traces of the other theorems.** T2 traces `ramanujan_selberg`. `TRACE_THEOREM=<name>` in
-  `tools/lean-deps/run.sh` traces another; the poster reads whichever the file holds, with its expectations
-  recorded anew. The six theorems off the common body would each give a different picture.
-- **What is behind the gates.** T2 names `ArtinAllFields.EF.heads` and the chain below it and stops: no poster
-  reads those statements.
+- **The traces side by side.** T2 to T30 each draw one theorem. No poster compares them: the 22 chains through
+  `ArtinAllFields.EF.heads` are nearly the same chain, and the six theorems off the common body each have
+  their own.
+- **What is behind the gates.** The traces name `ArtinAllFields.EF.heads` and the chain below it and stop: no
+  poster reads those statements.
 - **A second reading of the export.** gln publishes no build cache, so T1 has nothing to be cross-checked
   against, as `proof-posters:extracting-lean-deps` asks. The export's declaration records are counted as the
   page counts them; the references are this repository's reading alone.

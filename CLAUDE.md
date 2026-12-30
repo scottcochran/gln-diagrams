@@ -8,7 +8,7 @@ what is decided and not done.
 
 1. Every fact drawn is read at build time from the gln checkout at `GLN_COMMIT` or from one of the two pinned
    derived files (`diagrams/src/gln-tree.json`, `diagrams/src/sutherland.json`, `diagrams/src/lean-uses.json`,
-   `diagrams/src/lean-trace.json`). A poster's own words are marked as
+   `diagrams/src/lean-traces.json`). A poster's own words are marked as
    its own.
 2. Each poster records what it expects as module-level literals and the build compares both ways. A source change
    is a failing check, never a silent redraw.
@@ -43,3 +43,6 @@ The method is the `proof-posters` plugin of riemann-diagrams (`.claude/settings.
 | `proof-posters:extracting-lean-deps` | the method behind `tools/lean-deps` (its README is the runbook): rebuilding `lean-uses.json` from the 12.2 GB export |
 | `proof-posters:reading-tactics` | not used yet (PLAN.md) |
 | `drawing-posters` | a poster is added or reworked |
+
+The trace posters T2 to T30 share `diagrams/src/tracing.py`; each has a module of recorded expectations written
+by `tools/lean-deps/record-traces.py`, which is run only after `lean-traces.json` is rebuilt on purpose.

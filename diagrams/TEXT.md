@@ -26,9 +26,10 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T1 | every theorem reached is mentioned by the proof itself, by no statement | a direct check |
 | T1 | the axioms are the three `comparator.json` permits, under every theorem, none the project's | `AXIOMS` |
 | F1, band 3 | the export read for T1 is the one the page describes | `gln.load_uses` |
-| T2 | a gate is where a part of the proof is concentrated; marked as the poster's reading | `CHAIN`, `GATES`, `LEVELS` |
-| T2 | the first gate of this trace is the first gate of the theorems on T1's common body | `FIRST_GATE` compared with T1's closures |
-| T2 | four of the five theorems the proof cites have nine tenths of everything under them | `CITED` |
+| T2 to T30 | a gate is where a part of the proof is concentrated; marked as the poster's reading | `CHAIN`, `GATES`, `LEVELS` |
+| T2 to T30 | the first gate 22 theorems share, with `ramanujan`, marks the theorems on T1's common body | `FIRST_GATE`, compared with T1's closures |
+| T2 to T30 | how many theorems the proof cites, and how many of them have nine tenths of everything beneath | `CITED` |
+| T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |
 
 ## Inferred relations
 

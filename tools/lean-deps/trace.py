@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Write diagrams/src/lean-trace.json: one theorem of `Results` followed down through what lies under it.
+"""Write diagrams/src/lean-traces.json: each theorem of `Results` followed down through what lies under it.
 
     uv run --no-project --python 3.12 --with numpy python tools/lean-deps/trace.py \\
-        INDEX DECLARED WHERE CHECKOUT META DOM THEOREM > OUT
+        INDEX DECLARED WHERE CHECKOUT META DOM > OUT
 
 INDEX, DECLARED, CHECKOUT and META are uses.py's; WHERE is declared.py's list of the files that declare each name;
-DOM is the compiled dom.c; THEOREM a theorem of `Results`, without the namespace.
+DOM is the compiled dom.c. The output has one trace per theorem under `traces`, in comparator.json's order.
 
 Definitions, kept stable because the poster's checks rest on them (reference, closure and project are uses.py's):
 
@@ -68,16 +68,13 @@ def dominators(dom, index, root):
         return np.fromfile(out, dtype=np.uint32).astype(np.int64), json.loads(r.stdout)
 
 
-def main(index, declared, where, checkout, meta, dom, theorem):
+def main(index, declared, where, checkout, meta, dom):
     G = uses.graph(index, declared, checkout)
     n, names, dkind, nt, adj, off = (G[k] for k in ("n", "names", "dkind", "nt", "adj", "off"))
     project, roff, radj = G["project"], G["roff"], G["radj"]
     idx = {nm: i for i, nm in enumerate(names)}
     comparator = json.loads((pathlib.Path(checkout) / "comparator.json").read_text(encoding="utf-8"))
     ths = [t for t in comparator["theorem_names"] if t.startswith(uses.NS + ".")]
-    if uses.NS + "." + theorem not in ths:
-        sys.exit(f"trace: {theorem} is not a theorem of {uses.NS} in comparator.json")
-    root = idx[uses.NS + "." + theorem]
 
     # --- where a declaration is
     lines = pathlib.Path(where).read_text(encoding="utf-8").split("\n")
@@ -113,85 +110,113 @@ def main(index, declared, where, checkout, meta, dom, theorem):
             return module_of(nm)[0] or "unplaced"
         return by_name(nm) or "unplaced"
 
-    # --- under the theorem: distance, the gates
-    dist = np.full(n, -1, dtype=np.int64)
-    dist[root] = 0
-    frontier = np.array([root], dtype=np.int64)
-    levels = []
-    while frontier.size:
-        levels.append({"project": int(project[frontier].sum()), "library": int((~project[frontier]).sum())})
-        nxt = np.unique(adj[uses.expand(off[frontier], off[frontier + 1] - off[frontier])])
-        nxt = nxt[dist[nxt] < 0]
-        dist[nxt] = len(levels)
-        frontier = nxt
-    under = dist >= 0
-    idom, stats = dominators(dom, index, root)
-    if stats["reached"] != int(under.sum()) or not ((idom != NONE) == under).all():
-        sys.exit("trace: the dominator tree and the closure reach different declarations")
-    sub, depth, tree_depth = subtree_sizes(idom, root, np.ones(n, dtype=np.int64))
-    subp = subtree_sizes(idom, root, project)[0]
-    kids_order = np.argsort(idom, kind="stable")            # the declarations by their nearest gate
-    kstart = np.searchsorted(idom[kids_order], np.arange(n))
-    kend = np.searchsorted(idom[kids_order], np.arange(n), side="right")
+    memo = {}
 
-    def kids(i):
-        k = kids_order[kstart[i]:kend[i]]
-        k = k[k != i]
-        return k[np.lexsort((k, -sub[k]))]                  # the most gated first, then the export's order
-
-    def card(i):
-        i = int(i)
-        return {"name": names[i], "kind": uses.KINDS[dkind[i]], "project": bool(project[i]),
-                "where": place(i) if project[i] else None, "gates": int(sub[i]), "gates_project": int(subp[i]),
-                "distance": int(dist[i]), "nearest_gate_of": int(kend[i] - kstart[i] - (1 if i == root else 0))}
-
-    top = kids(root)
-    chain = []
-    cur = root
-    while True:
-        k = kids(cur)
-        if not k.size or sub[k[0]] < CHAIN_MIN:
-            break
-        cur = int(k[0])
-        c = card(cur)
-        c["next"] = [int(sub[x]) for x in k[1:3]]           # what the two runners-up gate
-        chain.append(c)
-
-    # --- a shortest route to the first declaration of the chain
-    route = []
-    if chain:
-        cur = idx[chain[0]["name"]]
-        route = [cur]
-        while cur != root:
-            users = radj[roff[cur]:roff[cur + 1]]
-            users = users[dist[users] == dist[cur] - 1]
-            cur = int(users.min())
-            route.append(cur)
-        route = [{"name": names[i], "kind": uses.KINDS[dkind[i]], "where": place(i) if project[i] else None}
-                 for i in reversed(route)]
-
-    # --- the theorem's own references, with what lies under each
     def under_of(i):
-        c = uses.closure([i], off, adj, n)
-        return int(c.sum()), int((c & project).sum())
+        if i not in memo:
+            c = uses.closure([i], off, adj, n)
+            memo[i] = (int(c.sum()), int((c & project).sum()))
+        return memo[i]
 
-    mine = adj[off[root]:off[root + 1]]
-    direct = {}
-    for label, part in (("statement", mine[:nt[root]]), ("proof", mine[nt[root]:])):
-        rows = []
-        for i in part[project[part]]:
-            a, p = under_of(int(i))
-            rows.append({**card(i), "under": a, "under_project": p})
-        rows.sort(key=lambda r: (-r["under"], r["name"]))
-        direct[label] = {"project": rows, "library": int((~project[part]).sum())}
+    ones = np.ones(n, dtype=np.int64)
 
-    # --- where what lies under it is
-    up = np.flatnonzero(under & project)
-    files = collections.Counter(place(int(i)) for i in up)
-    dirs = collections.Counter()
-    for f, c in files.items():
-        dirs[f.split("/")[0] if "/" in f else f] += c
-    real = [(f, c) for f, c in files.items() if f not in ("several", "unplaced")]
+    def trace(root):
+        # --- under the theorem: distance, the gates
+        dist = np.full(n, -1, dtype=np.int64)
+        dist[root] = 0
+        frontier = np.array([root], dtype=np.int64)
+        levels = []
+        while frontier.size:
+            levels.append({"project": int(project[frontier].sum()), "library": int((~project[frontier]).sum())})
+            nxt = np.unique(adj[uses.expand(off[frontier], off[frontier + 1] - off[frontier])])
+            nxt = nxt[dist[nxt] < 0]
+            dist[nxt] = len(levels)
+            frontier = nxt
+        under = dist >= 0
+        idom, stats = dominators(dom, index, root)
+        if stats["reached"] != int(under.sum()) or not ((idom != NONE) == under).all():
+            sys.exit("trace: the dominator tree and the closure reach different declarations")
+        sub, depth, tree_depth = subtree_sizes(idom, root, ones)
+        subp = subtree_sizes(idom, root, project)[0]
+        kids_order = np.argsort(idom, kind="stable")        # the declarations by their nearest gate
+        kstart = np.searchsorted(idom[kids_order], np.arange(n))
+        kend = np.searchsorted(idom[kids_order], np.arange(n), side="right")
+
+        def kids(i):
+            k = kids_order[kstart[i]:kend[i]]
+            k = k[k != i]
+            return k[np.lexsort((k, -sub[k]))]              # the most gated first, then the export's order
+
+        def card(i):
+            i = int(i)
+            return {"name": names[i], "kind": uses.KINDS[dkind[i]], "project": bool(project[i]),
+                    "where": place(i) if project[i] else None, "gates": int(sub[i]), "gates_project": int(subp[i]),
+                    "distance": int(dist[i]), "nearest_gate_of": int(kend[i] - kstart[i] - (1 if i == root else 0))}
+
+        top = kids(root)
+        chain = []
+        cur = root
+        while True:
+            k = kids(cur)
+            if not k.size or sub[k[0]] < CHAIN_MIN:
+                break
+            cur = int(k[0])
+            c = card(cur)
+            c["next"] = [int(sub[x]) for x in k[1:3]]       # what the two runners-up gate
+            chain.append(c)
+
+        # --- a shortest route to the first declaration of the chain
+        route = []
+        if chain:
+            cur = idx[chain[0]["name"]]
+            route = [cur]
+            while cur != root:
+                users = radj[roff[cur]:roff[cur + 1]]
+                users = users[dist[users] == dist[cur] - 1]
+                cur = int(users.min())
+                route.append(cur)
+            route = [{"name": names[i], "kind": uses.KINDS[dkind[i]], "project": bool(project[i]),
+                      "where": place(i) if project[i] else None} for i in reversed(route)]
+
+        # --- the theorem's own references, with what lies under each
+        mine = adj[off[root]:off[root + 1]]
+        direct = {}
+        for label, part in (("statement", mine[:nt[root]]), ("proof", mine[nt[root]:])):
+            rows = []
+            for i in part[project[part]]:
+                a, p = under_of(int(i))
+                rows.append({**card(i), "under": a, "under_project": p})
+            rows.sort(key=lambda r: (-r["under"], r["name"]))
+            direct[label] = {"project": rows, "library": int((~project[part]).sum())}
+
+        # --- where what lies under it is
+        up = np.flatnonzero(under & project)
+        files = collections.Counter(place(int(i)) for i in up)
+        dirs = collections.Counter()
+        for f, c in files.items():
+            dirs[f.split("/")[0] if "/" in f else f] += c
+        real = [(f, c) for f, c in files.items() if f not in ("several", "unplaced")]
+        first = None
+        if top.size:
+            first = {"name": names[int(top[0])], "gates": int(sub[top[0]]), "under": int(under.sum())}
+        return first, {
+            "under": {"all": int(under.sum()), "project": int(up.size), "library": int((under & ~project).sum()),
+                      "references": int(stats["edges"])},
+            "levels": levels,
+            "direct": direct,
+            "gates": {"tree_depth": tree_depth, "nearest_gate_is_the_theorem": int(top.size),
+                      "largest": [card(i) for i in top[:N_GATES]], "chain": chain},
+            "route": route,
+            "where": {"directories": dict(sorted(dirs.items())), "files": len(real),
+                      "largest_files": [[f, c] for f, c in sorted(real, key=lambda e: (-e[1], e[0]))[:10]]},
+        }
+
+    traces, first = {}, {}
+    for t in ths:
+        short = t[len(uses.NS) + 1:]
+        first[short], traces[short] = trace(idx[t])
+        print(f"trace: {short}", file=sys.stderr)
+
     # the placement check, over every private declaration of the project in the export
     tested = agree = 0
     for i in np.flatnonzero(project):
@@ -203,38 +228,12 @@ def main(index, declared, where, checkout, meta, dom, theorem):
                 tested += 1
                 agree += got == f
 
-    # --- the first gate under each theorem of Results
-    first = {}
-    for t in ths:
-        r = idx[t]
-        if r == root:
-            k = int(top[0])
-            first[t[len(uses.NS) + 1:]] = {"name": names[k], "gates": int(sub[k]), "under": int(under.sum())}
-            continue
-        idom_t, st = dominators(dom, index, r)
-        s = subtree_sizes(idom_t, r, np.ones(n, dtype=np.int64))[0]
-        cand = np.flatnonzero(idom_t == r)
-        cand = cand[cand != r]
-        k = int(cand[np.lexsort((cand, -s[cand]))][0])
-        first[t[len(uses.NS) + 1:]] = {"name": names[k], "gates": int(s[k]), "under": int(st["reached"])}
-
     m = json.loads(pathlib.Path(meta).read_text(encoding="utf-8"))
-    out = {
-        "export": m, "declared_at": G["commit"], "theorem": theorem, "chain_min": CHAIN_MIN,
-        "under": {"all": int(under.sum()), "project": int(up.size), "library": int((under & ~project).sum()),
-                  "references": int(stats["edges"])},
-        "levels": levels,
-        "direct": direct,
-        "gates": {"tree_depth": tree_depth, "nearest_gate_is_the_theorem": int(top.size),
-                  "largest": [card(i) for i in top[:N_GATES]], "chain": chain},
-        "route": route,
-        "where": {"directories": dict(sorted(dirs.items())), "files": len(real),
-                  "largest_files": [[f, c] for f, c in sorted(real, key=lambda e: (-e[1], e[0]))[:10]]},
-        "placement_check": {"private_tested": tested, "in_their_module": int(agree)},
-        "first_gate": first,
-    }
+    out = {"export": m, "declared_at": G["commit"], "chain_min": CHAIN_MIN,
+           "placement_check": {"private_tested": tested, "in_their_module": int(agree)},
+           "first_gate": first, "traces": traces}
     sys.stdout.write(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:8])
+    main(*sys.argv[1:7])

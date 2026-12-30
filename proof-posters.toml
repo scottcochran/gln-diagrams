@@ -69,9 +69,9 @@ refresh = "bash tools/lean-deps/run.sh DATA_DIR ../gln   # needs the 12.2 GB exp
 
 [[pins.derived]]
 name = "TRACE_SHA256"
-file = "diagrams/src/lean-trace.json"
-meta = "diagrams/src/lean-trace.json" # as lean-uses.json; it also names the theorem traced
-refresh = "bash tools/lean-deps/run.sh DATA_DIR ../gln   # the same run; TRACE_THEOREM chooses the theorem"
+file = "diagrams/src/lean-traces.json"
+meta = "diagrams/src/lean-traces.json" # as lean-uses.json
+refresh = "bash tools/lean-deps/run.sh DATA_DIR ../gln   # the same run; then tools/lean-deps/record-traces.py, and read its diff"
 
 [links]
 require_targets = true

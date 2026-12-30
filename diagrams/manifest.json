@@ -115,13 +115,351 @@
   "links_ext": 0
  },
  "T2": {
-  "file": "T2-trace-2026.12.30.svg",
+  "file": "T2-trace-ramanujan-selberg-2026.12.30.svg",
   "title": "One proof traced: `ramanujan_selberg`, down through the 1,796,313 declarations under it",
-  "cards": 0,
+  "cards": 1,
   "arrows": 14,
-  "anchors": [],
-  "links": 0,
-  "links_out": 10,
+  "anchors": [
+   "T2"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T3": {
+  "file": "T3-trace-words-2026.12.30.svg",
+  "title": "One proof traced: `words`, down through the 1,794,039 declarations under it",
+  "cards": 1,
+  "arrows": 13,
+  "anchors": [
+   "T3"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T4": {
+  "file": "T4-trace-cusp-forms-are-covers-2026.12.30.svg",
+  "title": "One proof traced: `cusp_forms_are_covers`, down through the 1,769,771 declarations under it",
+  "cards": 1,
+  "arrows": 12,
+  "anchors": [
+   "T4"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T5": {
+  "file": "T5-trace-riemann-hypothesis-standard-and-pairs-2026.12.30.svg",
+  "title": "One proof traced: `riemann_hypothesis_standard_and_pairs`, down through the 1,792,136 declarations under it",
+  "cards": 1,
+  "arrows": 14,
+  "anchors": [
+   "T5"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T6": {
+  "file": "T6-trace-base-change-induction-strong-artin-2026.12.30.svg",
+  "title": "One proof traced: `base_change_induction_strong_artin`, down through the 1,792,136 declarations under it",
+  "cards": 1,
+  "arrows": 14,
+  "anchors": [
+   "T6"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T7": {
+  "file": "T7-trace-purity-and-riemann-hypothesis-2026.12.30.svg",
+  "title": "One proof traced: `purity_and_riemann_hypothesis`, down through the 1,778,592 declarations under it",
+  "cards": 1,
+  "arrows": 13,
+  "anchors": [
+   "T7"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T8": {
+  "file": "T8-trace-eigenvalue-one-quarter-implies-artin-2026.12.30.svg",
+  "title": "One proof traced: `eigenvalue_one_quarter_implies_artin`, down through the 1,797,044 declarations under it",
+  "cards": 1,
+  "arrows": 13,
+  "anchors": [
+   "T8"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T9": {
+  "file": "T9-trace-cusp-forms-equiv-irreducible-representations-2026.12.30.svg",
+  "title": "One proof traced: `cusp_forms_equiv_irreducible_representations`, down through the 1,781,017 declarations under it",
+  "cards": 1,
+  "arrows": 12,
+  "anchors": [
+   "T9"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T10": {
+  "file": "T10-trace-functoriality-all-representations-2026.12.30.svg",
+  "title": "One proof traced: `functoriality_all_representations`, down through the 1,783,069 declarations under it",
+  "cards": 1,
+  "arrows": 14,
+  "anchors": [
+   "T10"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T11": {
+  "file": "T11-trace-galois-to-automorphic-2026.12.30.svg",
+  "title": "One proof traced: `galois_to_automorphic`, down through the 1,781,347 declarations under it",
+  "cards": 1,
+  "arrows": 15,
+  "anchors": [
+   "T11"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T12": {
+  "file": "T12-trace-riemann-hypothesis-automorphic-and-sato-tate-2026.12.30.svg",
+  "title": "One proof traced: `riemann_hypothesis_automorphic_and_sato_tate`, down through the 1,782,125 declarations under it",
+  "cards": 1,
+  "arrows": 13,
+  "anchors": [
+   "T12"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T13": {
+  "file": "T13-trace-automorphic-to-galois-2026.12.30.svg",
+  "title": "One proof traced: `automorphic_to_galois`, down through the 1,790,104 declarations under it",
+  "cards": 1,
+  "arrows": 12,
+  "anchors": [
+   "T13"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T14": {
+  "file": "T14-trace-arithmetic-representations-de-rham-2026.12.30.svg",
+  "title": "One proof traced: `arithmetic_representations_de_rham`, down through the 1,793,072 declarations under it",
+  "cards": 1,
+  "arrows": 14,
+  "anchors": [
+   "T14"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T15": {
+  "file": "T15-trace-weight-monodromy-theorem-2026.12.30.svg",
+  "title": "One proof traced: `weight_monodromy_theorem`, down through the 1,792,859 declarations under it",
+  "cards": 1,
+  "arrows": 15,
+  "anchors": [
+   "T15"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T16": {
+  "file": "T16-trace-artin-type-implies-artin-2026.12.30.svg",
+  "title": "One proof traced: `artin_type_implies_artin`, down through the 1,791,703 declarations under it",
+  "cards": 1,
+  "arrows": 14,
+  "anchors": [
+   "T16"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T17": {
+  "file": "T17-trace-weights-zero-one-iff-abelian-varieties-2026.12.30.svg",
+  "title": "One proof traced: `weights_zero_one_iff_abelian_varieties`, down through the 1,873,972 declarations under it",
+  "cards": 1,
+  "arrows": 14,
+  "anchors": [
+   "T17"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T18": {
+  "file": "T18-trace-hasse-weil-smooth-proper-2026.12.30.svg",
+  "title": "One proof traced: `hasse_weil_smooth_proper`, down through the 1,794,503 declarations under it",
+  "cards": 1,
+  "arrows": 13,
+  "anchors": [
+   "T18"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T19": {
+  "file": "T19-trace-section-conjecture-theorem-2026.12.30.svg",
+  "title": "One proof traced: `section_conjecture_theorem`, down through the 2,244,514 declarations under it",
+  "cards": 1,
+  "arrows": 16,
+  "anchors": [
+   "T19"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T20": {
+  "file": "T20-trace-p-curvature-theorem-2026.12.30.svg",
+  "title": "One proof traced: `p_curvature_theorem`, down through the 218,462 declarations under it",
+  "cards": 1,
+  "arrows": 11,
+  "anchors": [
+   "T20"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T21": {
+  "file": "T21-trace-ramanujan-2026.12.30.svg",
+  "title": "One proof traced: `ramanujan`, down through the 1,796,314 declarations under it",
+  "cards": 1,
+  "arrows": 10,
+  "anchors": [
+   "T21"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T22": {
+  "file": "T22-trace-riemannForMotives-2026.12.30.svg",
+  "title": "One proof traced: `riemannForMotives`, down through the 1,801,041 declarations under it",
+  "cards": 1,
+  "arrows": 14,
+  "anchors": [
+   "T22"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T23": {
+  "file": "T23-trace-automorphyOfMotives-2026.12.30.svg",
+  "title": "One proof traced: `automorphyOfMotives`, down through the 1,799,173 declarations under it",
+  "cards": 1,
+  "arrows": 14,
+  "anchors": [
+   "T23"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T24": {
+  "file": "T24-trace-grandRiemann-2026.12.30.svg",
+  "title": "One proof traced: `grandRiemann`, down through the 1,795,809 declarations under it",
+  "cards": 1,
+  "arrows": 14,
+  "anchors": [
+   "T24"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T25": {
+  "file": "T25-trace-eigenvalueOneQuarter-2026.12.30.svg",
+  "title": "One proof traced: `eigenvalueOneQuarter`, down through the 1,797,407 declarations under it",
+  "cards": 1,
+  "arrows": 14,
+  "anchors": [
+   "T25"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T26": {
+  "file": "T26-trace-points-are-zeros-definition-2026.12.30.svg",
+  "title": "One proof traced: `points_are_zeros_definition`, down through the 166,683 declarations under it",
+  "cards": 1,
+  "arrows": 11,
+  "anchors": [
+   "T26"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T27": {
+  "file": "T27-trace-shtukas-definition-2026.12.30.svg",
+  "title": "One proof traced: `shtukas_definition`, down through the 226,619 declarations under it",
+  "cards": 1,
+  "arrows": 17,
+  "anchors": [
+   "T27"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T28": {
+  "file": "T28-trace-periodRings-2026.12.30.svg",
+  "title": "One proof traced: `periodRings`, down through the 68,723 declarations under it",
+  "cards": 1,
+  "arrows": 16,
+  "anchors": [
+   "T28"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T29": {
+  "file": "T29-trace-arthurForm-2026.12.30.svg",
+  "title": "One proof traced: `arthurForm`, down through the 201,001 declarations under it",
+  "cards": 1,
+  "arrows": 24,
+  "anchors": [
+   "T29"
+  ],
+  "links": 2,
+  "links_out": 37,
+  "links_ext": 0
+ },
+ "T30": {
+  "file": "T30-trace-genericTempered-2026.12.30.svg",
+  "title": "One proof traced: `genericTempered`, down through the 200,818 declarations under it",
+  "cards": 1,
+  "arrows": 24,
+  "anchors": [
+   "T30"
+  ],
+  "links": 2,
+  "links_out": 37,
   "links_ext": 0
  }
 }
