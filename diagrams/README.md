@@ -36,6 +36,14 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
   in the export): a spanning tree, not every reference.
 - **A named instance.** `instance name : …` is found like any declaration when a gate or a mention is looked up;
   it is not among the names a file declares for F2 and F3.
+- **What makes a declaration with no line of its own** (T43; the comment above `field_line` in `gln.py`). Its
+  owner is the longest prefix of its name that its file declares. Under a `structure`, `class` or `inductive` it is
+  a field or constructor if a line of the owner's text has its last name among the words before the first `:`;
+  `mk` is the constructor; `toX` is the way to a parent the `extends` clause names. `_proof_n` under any other
+  owner is a proof, anything else an auxiliary. A name with a part `inst…` and no declared owner above it is an
+  instance Lean named: it is found on an `instance` line with no name, anywhere in the checkout and in the
+  namespace the name gives, whose type spells the name (the last part of each dotted or capitalised word, one-letter
+  words left out, a last word equal to the namespace optional). These are readings of names and text.
 - **A proof names a declaration.** A word of the proof's text equal to the last part of the declaration's name.
 - **Generated proof.** A name of `comparator.json` ending `._proof_N`.
 - **File, line.** A `.lean` file git tracks, `Challenge.lean` apart; a newline.
@@ -59,6 +67,7 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 | T34 | the chains are not those of `CHAIN`; a gate's file, line, statement length or hash differs from `STATEMENTS`; the library's gates differ from `ABSENT`; what it takes to state a gate differs from `UNDER`; the line naming the next gate differs from `CALLS`; a gate the text names is not one reference below by the export |
 | T35 | for a first gate, the number of declarations needed to state it or the steps they reach differ from `UNDER`, the count at each step from `LEVELS`, the outline (step, name, the declaration it hangs under, file, what it needs) from the hash in `GATES`, the number a file declares under their own name from `PLACED`, the references the text names from `CITED`; the outline does not hang together from the gate, or disagrees with the count T33 draws |
 | T36 to T42 | each against its own module (`reading.py` draws them): what it takes to state the gate differs from `UNDER`; the declarations a file declares under their own name, or all of them, from `PLACED`; a declaration quoted differs from `STATEMENTS` in file, line, length or hash, or the declarations or their order are others; the library's part by first name part differs from `TOPS`, what the project refers to directly from `CITED`; a declaration is longer than the poster quotes |
+| T43 | for a first gate, the declarations with no line of their own under each kind differ from `COUNTS`; the totals (all, on a line, instances Lean named, instances found) from `TOTALS`; a declaration's kind, owner, file or line from the hash in `GATES`; the `instance` line found for an instance from `DIRECT` |
 
 All posters fail on a pin or hash mismatch, on text that overlaps or leaves the canvas, on a character outside the
 embedded fonts, and on a link that is neither to an anchor the manifest lists, to the pinned commit, nor to one of
@@ -76,7 +85,7 @@ the two pages.
   term can mention what it does not need. There is one reading of the export, with no second source to check it
   against, apart from the reach among the 29 theorems, which the sources bear out.
 - What a gate's statement means. T32 and T34 quote statements; T33 opens the names of fifteen of them one step
-  and counts what it takes to state each; T35 names every declaration of the project under seven of them and T36 to T42 quote them. No poster says what
+  and counts what it takes to state each; T35 names every declaration of the project under seven of them and T36 to T42 quote them. T43 puts the ones with no line of their own under what makes them, by name. No poster says what
   a definition means; the library's part is counted by name, not read; the variables and notation a statement
   uses are not shown.
 - What a proof needs. T2's gates (dominators of the reference graph, `tools/lean-deps/dom.c`) say through which

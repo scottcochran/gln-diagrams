@@ -20,7 +20,8 @@ shared rules are in `CLAUDE.md`.
   `tracing.py` (shared by the 29 trace posters; change it there, not in their modules); aligned rows with strips and a matrix, then columns of
   boxes, `d_t31_traces.py`; statements quoted from library files (`gln.read_decl`), `d_t32_gates.py`; declarations opened and what a
   statement mentions (`gln.load_gates`, `gln.read_block`, `gating.py`), `d_t33_written.py`, `d_t34_chains.py`; an outline in columns, `d_t35_stated.py`; whole declarations quoted in two columns,
-  `reading.py` (shared by T36 to T42; change it there, and rewrite their modules only with
+  a count matrix and owners with what
+  each makes (`gln.field_line`, `gln.find_instance`), `d_t43_made.py`; `reading.py` (shared by T36 to T42; change it there, and rewrite their modules only with
   `tools/lean-deps/record-readings.py` after a deliberate rebuild).
 - A character the embedded fonts lack is a WARNING: add it to `WANT` in `tools/build-fonts.py` and rebuild
   (its docstring says how); every poster's bytes change.

@@ -32,6 +32,7 @@ does not say that anything is proved.
 | [T40](diagrams/T40-read-monodromy-2026.12.30.svg) | The definitions read: every declaration of the project `MainClauses.ArithmeticGeometry.Ring.monodromy` is stated in that a file declares under its own name, quoted in full in the order of T35's outline; what the library's part is made of |
 | [T41](diagrams/T41-read-main-2026.12.30.svg) | The definitions read: every declaration of the project `GaussianFoundations.Points.main` is stated in that a file declares under its own name, quoted in full in the order of T35's outline; what the library's part is made of |
 | [T42](diagrams/T42-read-shtukas-2026.12.30.svg) | The definitions read: every declaration of the project `AbelianMotives.shtukas` is stated in that a file declares under its own name, quoted in full in the order of T35's outline; what the library's part is made of |
+| [T43](diagrams/T43-made-2026.12.30.svg) | The declarations with no line of their own: each of the 643 under the first gates put under what makes it (a field or constructor on its line, a generated proof under its declaration, an instance Lean named on the `instance` line that spells its name), counted by kind and gate |
 
 Each adapts to a light or dark colour scheme and links its names to the source at the pinned commit.
 

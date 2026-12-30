@@ -581,5 +581,15 @@
   "links": 0,
   "links_out": 1,
   "links_ext": 0
+ },
+ "T43": {
+  "file": "T43-made-2026.12.30.svg",
+  "title": "The declarations with no line of their own: what makes each of the 643",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 14,
+  "links_ext": 0
  }
 }

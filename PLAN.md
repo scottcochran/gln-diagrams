@@ -56,6 +56,12 @@ modules `tools/lean-deps/record-readings.py` writes; `lean-gates.json` gained th
 gates (`GATES_SHA256` moved; what T33 to T35 read is unchanged). The fonts gained thirteen more characters.
 47 posters.
 
+## Done (2026-12-30, T43)
+
+T43, the declarations with no line of their own: all 643 under the first gates put under what makes them by
+rules on names and text (126 fields and constructors and 15 ways to a parent on a line, 269 proofs and 20
+auxiliaries under a declaration, 208 instances Lean named and what is under them, 5 made for a type). 48 posters.
+
 ## Decided
 
 - **To state is not to prove.** What it takes to state a gate follows types everywhere and values except those
@@ -86,8 +92,9 @@ gates (`GATES_SHA256` moved; what T33 to T35 read is unchanged). The fonts gaine
 - **The definitions interpreted.** T36 to T42 quote the text a first gate is stated in and say nothing of what
   it means: no poster sets a definition beside the mathematics it is named for. The library's part is counted by
   the first part of each name; Mathlib's sources are not read, and the export does not say which file a name is in.
-- **The declarations with no line of their own.** 643 of the 1,098 declarations under the first gates (fields,
-  constructors, instances, generated proofs by their names) are listed in T35 and quoted nowhere.
+- **The instances not found.** T43 finds the line of 25 of the 41 instances Lean named under the first gates;
+  the other 16 are written with notation or take in implicit arguments, and no rule reads those. Which part of an
+  owner's text a `_proof_n` is, only Lean can say: nothing is built here.
 - **A second reading of the export.** gln publishes no build cache, so T1 has nothing to be cross-checked
   against, as `proof-posters:extracting-lean-deps` asks. The export's declaration records are counted as the
   page counts them; the references are this repository's reading alone.

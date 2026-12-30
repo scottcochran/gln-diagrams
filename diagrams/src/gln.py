@@ -485,6 +485,88 @@ def read_decl(path, name):
                                  proof=proof, proof_line=b.line + len(statement) - 1)
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Where a declaration with no line of its own comes from, as text (T43).
+#
+# The export has names no file declares: Lean makes them from a declaration a file does have. The rules, each a
+# reading of the name and of the text, none of them Lean's own elaboration:
+#   field      `Owner.x` where Owner is a `structure`, `class` or `inductive` and a line of its text introduces `x`:
+#              `x` among the words before the first `:` (after an opening bracket or `|`, if any).
+#   instance   a name whose part `inst…` follows no declared owner: an `instance` line with no name of its own,
+#              in the namespace the name gives, whose type spells the name: `inst` followed by the last part of
+#              each dotted word of the type, capitalised, leaving out undotted words that begin in lower case
+#              or are one letter (variables); a last word equal to the last part of the namespace may be left out, as Lean leaves
+#              it out. A type written with notation, or one whose name takes in arguments the text leaves
+#              implicit, does not spell its name and is not found.
+
+_FIELD_WORD = re.compile(r"[^\s:(){}\[\],|⟨⟩]+")
+_UNNAMED = re.compile(r"(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|scoped|local)\s+)*instance\b"
+                      r"\s*(?:\(priority[^)]*\)\s*)?(?=[:(\[{])(.*)")
+
+
+def field_line(lines, name):
+    """The index of the line of a structure's, class's or inductive type's text that introduces `name`, or None."""
+    for k, ln in enumerate(lines):
+        segs = ln.split("|")[1:] if (k == 0 or ln.lstrip().startswith("|")) else [ln]
+        for seg in segs:
+            head = re.split(r"[:]", seg.strip().lstrip("([{⦃"), maxsplit=1)[0]
+            head = re.split(r"[({\[]", head, maxsplit=1)[0] if not _FIELD_WORD.findall(head) else head
+            if name in _FIELD_WORD.findall(re.split(r"[({\[]", head, maxsplit=1)[0]):
+                return k
+    return None
+
+
+def instance_spelling(line, space=""):
+    """The names the type of an unnamed `instance` line may spell in the namespace `space`, by the rule above."""
+    head = re.split(r":=|(?<![\w'])where(?![\w'])", _UNNAMED.match(line).group(1), maxsplit=1)[0]
+    ty = split_top(head, ":")[-1]
+    words = re.findall(_IDENT, ty)
+    keep = [w.split(".")[-1] for w in words if "." in w or not (w[0].islower() or len(w) == 1)]
+    out = ["inst" + "".join(w[:1].upper() + w[1:] for w in keep)]
+    if len(keep) > 1 and (space == "*" or keep[-1] == space.rpartition(".")[2]):
+        out.append("inst" + "".join(w[:1].upper() + w[1:] for w in keep[:-1]))
+    return out
+
+
+_UNNAMED_LINES = None
+_UNNAMED_IN = {}
+
+
+def _unnamed_in(path):
+    """The unnamed instance lines of a file: (line number, namespace, text)."""
+    if path not in _UNNAMED_IN:
+        out, scopes = [], []
+        for i, ln in enumerate(source(path).split("\n"), 1):
+            m = re.match(r"namespace (\S+)", ln)
+            if m:
+                scopes.append(m.group(1))
+            elif re.match(r"(noncomputable )?section\b", ln):
+                scopes.append(None)
+            elif re.match(r"end\b", ln):
+                if scopes:
+                    scopes.pop()
+            elif _UNNAMED.match(ln):
+                out.append((i, ".".join(x for x in scopes if x), ln))
+        _UNNAMED_IN[path] = out
+    return _UNNAMED_IN[path]
+
+
+def find_instance(name):
+    """The unnamed instance lines of the checkout that spell `name` in its namespace: [(path, line, text)]."""
+    global _UNNAMED_LINES
+    if _UNNAMED_LINES is None:
+        _UNNAMED_LINES = {}
+        pat = r"^(@\[[^]]*\] *)*((noncomputable|scoped|local|private|protected) +)*instance( *\(priority[^)]*\))? *[:(\[{]"
+        for row in _git("grep", "-n", "-E", pat, GLN_COMMIT, "--", "*.lean").split("\n"):
+            if row:
+                _, path, _, text = row.split(":", 3)
+                for sp in instance_spelling(text, "*"):
+                    _UNNAMED_LINES.setdefault(sp, set()).add(path)
+    space, last = name.rpartition(".")[0], name.rpartition(".")[2]
+    return [(path, i, ln) for path in sorted(_UNNAMED_LINES.get(last, ()))
+            for i, ns, ln in _unnamed_in(path) if ns == space and last in instance_spelling(ln, ns)]
+
+
 def defined_at(g, name):
     """The line of Challenge.lean where a qualified name is declared, by read_challenge's rule, or None."""
     d = g.challenge.decls.get(name)
