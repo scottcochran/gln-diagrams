@@ -22,9 +22,14 @@ and trace.py's):
               itself at step 1), `users` (how many of the declarations needed, the gate included, refer to it) and
               `needs` (how many declarations of the project it takes to state it, by the same rule: for a theorem
               its type, for anything else its type and value).
+  library     for the same gates, the library's declarations needed to state the gate: `by_root`, how many by the
+              first part of their name (a private name counts under `_private`); `direct`, how many of them the
+              gate or a declaration of the project needed to state it refers to (by a reference that counts), and
+              `most_used`, the LIBRARY_TOP of those that the most of them refer to, then by name.
 
 It is not a kernel and proves nothing; it reads which constants the export's terms mention.
 """
+import collections
 import json
 import pathlib
 import subprocess
@@ -35,6 +40,7 @@ import numpy as np
 import uses
 
 THM = uses.KINDS.index("thm")
+LIBRARY_TOP = 24
 
 
 def main(index, declared, where, checkout, traces):
@@ -110,7 +116,15 @@ def main(index, declared, where, checkout, traces):
                          "from": names[int(near.min())], "users": int(users.size),
                          "needs": int(((d2 > 0) & project).sum())})
         rows.sort(key=lambda r: (r["step"], r["name"]))
-        return rows
+        lib = np.flatnonzero(inside & ~project)
+        roots = collections.Counter(names[int(j)].split(".")[0] for j in lib)
+        seen = collections.Counter()
+        for u in [i] + [int(j) for j in mine]:
+            refs = np.unique(adj[off[u]:off[u] + nt[u]] if u == i else sadj[soff[u]:soff[u + 1]])
+            seen.update(int(j) for j in refs[~project[refs]])
+        top = sorted(seen.items(), key=lambda e: (-e[1], names[e[0]]))[:LIBRARY_TOP]
+        return rows, {"all": int(lib.size), "by_root": dict(sorted(roots.items(), key=lambda e: (-e[1], e[0]))),
+                      "direct": len(seen), "most_used": [{"name": names[j], "users": c} for j, c in top]}
 
     def to_state(i):
         dist, levels = spread(np.unique(adj[off[i]:off[i] + nt[i]]))
@@ -144,7 +158,7 @@ def main(index, declared, where, checkout, traces):
         if ch[0] not in firsts:
             firsts.append(ch[0])
     for nm in firsts:
-        gates[nm]["tree"] = tree(idx[nm])
+        gates[nm]["tree"], gates[nm]["library"] = tree(idx[nm])
         print(f"gates: tree of {nm}", file=sys.stderr)
 
     out = {"export": T["export"], "declared_at": G["commit"], "order": order, "first_gates": firsts, "gates": gates}

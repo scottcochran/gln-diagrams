@@ -25,13 +25,16 @@ bash tools/lean-deps/run.sh $D ../gln
 | 4 | `meta.py` | stops unless both sha256 values, the line count and the count of declaration records are the ones the page states |
 | 5 | `uses.py` | closures, the reach between the theorems of `Results`, what they share, the axioms under each |
 | 6 | `dom.c`, `trace.py` | each theorem of `Results` followed down: distances, gates (dominators), a route, the files; writes `diagrams/src/lean-traces.json` (about eight minutes) |
-| 7 | `gates.py` | for each gate of the chains: what its statement mentions, and what it takes to state it; for the first gates, every declaration of the project that takes; writes `diagrams/src/lean-gates.json` (under a minute) |
+| 7 | `gates.py` | for each gate of the chains: what its statement mentions, and what it takes to state it; for the first gates, every declaration of the project that takes, and the library's part by name; writes `diagrams/src/lean-gates.json` (under a minute) |
 
 Then set `USES_SHA256`, `TRACE_SHA256` and `GATES_SHA256` in `diagrams/src/gln.py` to the hashes `run.sh` prints and regenerate.
 
 The trace posters will then fail wherever a trace changed. `uv run python tools/lean-deps/record-traces.py`
 rewrites their 29 modules to what the file now says; read the diff it makes, which is the list of what changed
 under each theorem, before committing it.
+
+T36 to T42 fail in the same way when a first gate's declarations or their text change;
+`uv run python tools/lean-deps/record-readings.py` rewrites their seven modules, and its diff is read likewise.
 
 The definitions (reference, closure, project, own) are in `uses.py`'s docstring; distance, gate, chain, route
 and where in `trace.py`'s. They are what the legends and checks of T1 and T2

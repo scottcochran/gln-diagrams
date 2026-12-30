@@ -4,7 +4,7 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 
 | Kind | Here | How to tell |
 |---|---|---|
-| Quoted | theorem names, clause text (R2), the five lines of `new_file` (F2), two tool messages (`declined: …`, F1), the statements of 15 gates and the proof lines that name the next gate (T32), the declarations 8 gate statements mention (T33), the statements of 69 further gates (T34) | in the code face, linked to the file at the pinned commit; cut with ` …` |
+| Quoted | theorem names, clause text (R2), the five lines of `new_file` (F2), two tool messages (`declined: …`, F1), the statements of 15 gates and the proof lines that name the next gate (T32), the declarations 8 gate statements mention (T33), the statements of 69 further gates (T34), the declarations the first gates are stated in, 424 different ones (T36 to T42) | in the code face, linked to the file at the pinned commit; cut with ` …` |
 | Computed | every count, line number, hash, time, verdict, size | a template filled from the sources at build time |
 | Framing | titles, legends, how-to-read notes, the caveat that no Lean was built | the poster's voice |
 | Interpretation | see below | the poster's voice, in a grey or amber card, guarded |
@@ -38,6 +38,7 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T33 | the mentions not found under their own name are fields, constructors, instances, generated proofs; marked as the poster's reading of their names | the counts are computed |
 | T35 | the declarations no file declares under their own name are fields, constructors, instances, generated proofs; marked as the poster's reading of their names | the counts are computed; `PLACED` |
 | T35 | the project's part of a statement ends within ten steps, the library alone below | computed from `LEVELS` and the depth in `lean-gates.json` |
+| T36 to T42 | the first part of a library name is a namespace or a type, not a file of Mathlib; said on the poster as a limit | the counts are computed; `TOPS` |
 | T34 | every gate a proof's text names is one reference below by the export | checked for each step; `CALLS` |
 | T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |
 

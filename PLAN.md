@@ -48,6 +48,14 @@ T35, below the first step: the 1,098 declarations of the project needed to state
 outlines from a `tree` added to `lean-gates.json` (`GATES_SHA256` moved; what T33 and T34 read is unchanged).
 40 posters.
 
+## Done (2026-12-30, T36 to T42)
+
+The definitions read: one poster for each first gate, quoting in full the declarations of the project it is
+stated in (455 quoted over the seven, 424 different ones, 1,660 lines) and counting the library's part by name. `reading.py` draws them from
+modules `tools/lean-deps/record-readings.py` writes; `lean-gates.json` gained the library's part for the first
+gates (`GATES_SHA256` moved; what T33 to T35 read is unchanged). The fonts gained thirteen more characters.
+47 posters.
+
 ## Decided
 
 - **To state is not to prove.** What it takes to state a gate follows types everywhere and values except those
@@ -75,9 +83,11 @@ outlines from a `tree` added to `lean-gates.json` (`GATES_SHA256` moved; what T3
 
 ## Not done
 
-- **The definitions read.** T35 names every declaration of the project it takes to state a first gate and
-  quotes none of them; T33 quotes the first step only. No poster reads what `StrongArtin`, `ZeroCurvature` or
-  `HasBasis` say, and the library's part of a statement (about 2,000 to 10,000 declarations) is counted, not drawn.
+- **The definitions interpreted.** T36 to T42 quote the text a first gate is stated in and say nothing of what
+  it means: no poster sets a definition beside the mathematics it is named for. The library's part is counted by
+  the first part of each name; Mathlib's sources are not read, and the export does not say which file a name is in.
+- **The declarations with no line of their own.** 643 of the 1,098 declarations under the first gates (fields,
+  constructors, instances, generated proofs by their names) are listed in T35 and quoted nowhere.
 - **A second reading of the export.** gln publishes no build cache, so T1 has nothing to be cross-checked
   against, as `proof-posters:extracting-lean-deps` asks. The export's declaration records are counted as the
   page counts them; the references are this repository's reading alone.

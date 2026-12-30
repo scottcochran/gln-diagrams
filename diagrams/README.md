@@ -58,6 +58,7 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 | T33 | what a gate's statement mentions (the project's, the library's, those found in a file under their own name, those the statement's text names, the hash of the rows drawn) differs from `STATEMENTS`; what it takes to state it differs from `UNDER`; a declaration quoted differs from `DIRECT` in file, line, length or hash; for a gate of band 1, the text of the statement does not name every declaration the export says it mentions |
 | T34 | the chains are not those of `CHAIN`; a gate's file, line, statement length or hash differs from `STATEMENTS`; the library's gates differ from `ABSENT`; what it takes to state a gate differs from `UNDER`; the line naming the next gate differs from `CALLS`; a gate the text names is not one reference below by the export |
 | T35 | for a first gate, the number of declarations needed to state it or the steps they reach differ from `UNDER`, the count at each step from `LEVELS`, the outline (step, name, the declaration it hangs under, file, what it needs) from the hash in `GATES`, the number a file declares under their own name from `PLACED`, the references the text names from `CITED`; the outline does not hang together from the gate, or disagrees with the count T33 draws |
+| T36 to T42 | each against its own module (`reading.py` draws them): what it takes to state the gate differs from `UNDER`; the declarations a file declares under their own name, or all of them, from `PLACED`; a declaration quoted differs from `STATEMENTS` in file, line, length or hash, or the declarations or their order are others; the library's part by first name part differs from `TOPS`, what the project refers to directly from `CITED`; a declaration is longer than the poster quotes |
 
 All posters fail on a pin or hash mismatch, on text that overlaps or leaves the canvas, on a character outside the
 embedded fonts, and on a link that is neither to an anchor the manifest lists, to the pinned commit, nor to one of
@@ -75,8 +76,9 @@ the two pages.
   term can mention what it does not need. There is one reading of the export, with no second source to check it
   against, apart from the reach among the 29 theorems, which the sources bear out.
 - What a gate's statement means. T32 and T34 quote statements; T33 opens the names of fifteen of them one step
-  and counts what it takes to state each; T35 names every declaration of the project under seven of them. No
-  poster reads those definitions, the library's part, or the variables and notation a statement uses.
+  and counts what it takes to state each; T35 names every declaration of the project under seven of them and T36 to T42 quote them. No poster says what
+  a definition means; the library's part is counted by name, not read; the variables and notation a statement
+  uses are not shown.
 - What a proof needs. T2's gates (dominators of the reference graph, `tools/lean-deps/dom.c`) say through which
   declarations every chain of references passes, not what the argument uses.
 - Where a declaration is. T2 finds a declaration's file from its name (`tools/lean-deps/trace.py`); the rule is
@@ -102,8 +104,9 @@ python3 tools/scan-tree.py        # does the tree file still hold?
 |---|---|
 | `gen-diagrams.py` | the generator; finds `src/d_*.py` |
 | `src/gln.py` | pins, readers, the text rules, shared drawing helpers |
-| `src/lib.py`, `src/metrics.py`, `src/fonts/` | the drawing library and fonts, from riemann-diagrams; `tools/build-fonts.py` (also from there) rebuilt the fonts with five more characters that statements quoted in T34 use |
+| `src/lib.py`, `src/metrics.py`, `src/fonts/` | the drawing library and fonts, from riemann-diagrams; `tools/build-fonts.py` (also from there) rebuilt the fonts with eighteen more characters that the text quoted in T34 and T36 to T42 uses |
 | `src/gating.py` | what T33 and T34 share |
+| `src/reading.py` | what T36 to T42 share; their modules are written by `tools/lean-deps/record-readings.py` |
 | `src/lean-gates.json` | what each gate's statement mentions and what it takes to state it, by `tools/lean-deps/gates.py`; pinned by `GATES_SHA256` |
 | `src/d_<id>_<slug>.py` | one poster each |
 | `manifest.json` | every poster's anchors and counts: the registry of links between posters |

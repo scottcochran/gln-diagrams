@@ -1,0 +1,132 @@
+"""T41 — The definitions read: what `GaussianFoundations.Points.main` is stated in, quoted.
+
+What this module records is what `diagrams/src/lean-gates.json` and the files say for the gate;
+`reading.build` compares it with them in both directions, then draws. The drawing and its checks are in
+`reading.py`; `tools/lean-deps/record-readings.py` wrote this module."""
+import reading
+
+ID = "T41"
+GATE = "GaussianFoundations.Points.main"
+SLUG = reading.slug(GATE)
+
+# what it takes to state the gate: the project's declarations, the library's, the steps
+UNDER = (166, 3091, 21)
+# the project's declarations a file declares under their own name; all of them
+PLACED = (60, 166)
+# each declaration quoted: its file, its line, its lines, sha256[:12] of its text
+STATEMENTS = {'GaussianFoundations.Points.HardExampleExists': ('GaussianModel/RationalPoints/Statement/Examples.lean', 10, 1,
+                                                  '660587d28fd2'),
+ 'GaussianFoundations.Points.IsExample': ('GaussianModel/RationalPoints/Statement/Examples.lean', 5, 2,
+                                          '3ee4f2248bb9'),
+ 'GaussianFoundations.Integers.Theta.field': ('GaussianModel/Foundations/Statement/Codes.lean', 42, 1,
+                                              '6653e61aaa76'),
+ 'GaussianFoundations.Integers.fieldOf': ('GaussianModel/Foundations/Statement/Codes.lean', 13, 1,
+                                          'fb7edf1f8c91'),
+ 'GaussianFoundations.Galois.SubField.instCompleteLattice': ('GaussianModel/Foundations/Galois/Field.lean', 75,
+                                                             9, 'bc628c52ab1b'),
+ 'GaussianFoundations.Class.instCompleteLattice': ('GaussianModel/Foundations/Classes/GeneratedClasses.lean',
+                                                   20, 9, '51f71c861290'),
+ 'GaussianFoundations.Mat': ('GaussianModel/Foundations/LinearAlgebra/Basic.lean', 7, 2, 'e78c3534f8b0'),
+ 'GaussianFoundations.Site': ('GaussianModel/Foundations/Defs/TensorSubobjectAxioms.lean', 8, 1,
+                              '9e271133f0a7'),
+ 'GaussianFoundations.Integers.constants': ('GaussianModel/Foundations/Statement/Codes.lean', 11, 1,
+                                            'e4322cb1d485'),
+ 'GaussianFoundations.Class.Closed': ('GaussianModel/Foundations/LinearAlgebra/Homomorphisms.lean', 42, 1,
+                                      '92daf7b46439'),
+ 'GaussianFoundations.Ranked.rank_bot': ('GaussianModel/Foundations/LinearAlgebra/Rank.lean', 18, 1,
+                                         '28f20e1061c3'),
+ 'GaussianFoundations.RankLattice': ('GaussianModel/Foundations/LinearAlgebra/Lattice.lean', 6, 5,
+                                     'e84f2866219e'),
+ 'GaussianFoundations.RankLattice.metric': ('GaussianModel/Foundations/LinearAlgebra/Lattice.lean', 63, 7,
+                                            '3f674bdc1cfd'),
+ 'GaussianFoundations.exc': ('GaussianModel/Foundations/LinearAlgebra/Lattice.lean', 23, 1, '3d7fb7468eba'),
+ 'GaussianFoundations.Emb': ('GaussianModel/Foundations/LinearAlgebra/Homomorphisms.lean', 159, 2,
+                             '32cbfc90af57'),
+ 'GaussianFoundations.Hom': ('GaussianModel/Foundations/LinearAlgebra/Homomorphisms.lean', 108, 3,
+                             '0141a4d1db5b'),
+ 'GaussianFoundations.Lax': ('GaussianModel/Foundations/LinearAlgebra/Homomorphisms.lean', 52, 5,
+                             '754fa7f6c07b'),
+ 'GaussianFoundations.Neutral': ('GaussianModel/Foundations/Slopes/Height.lean', 161, 6, '02e3a42f466a'),
+ 'GaussianFoundations.Lin.Sub.comap': ('GaussianModel/Foundations/LinearAlgebra/Basic.lean', 106, 1,
+                                       '55e83ac0222c'),
+ 'GaussianFoundations.Mat.app': ('GaussianModel/Foundations/LinearAlgebra/Basic.lean', 12, 4, '74f3fa4945d9'),
+ 'GaussianFoundations.Lin.Sub.map': ('GaussianModel/Foundations/LinearAlgebra/Basic.lean', 104, 1,
+                                     '992b2c1d3136'),
+ 'GaussianFoundations.Galois.SubField.single': ('GaussianModel/Foundations/Galois/Field.lean', 94, 1,
+                                                '62b99870c925'),
+ 'GaussianFoundations.Integers.Above': ('GaussianModel/Foundations/Statement/Codes.lean', 44, 5,
+                                        '4203f817a257'),
+ 'GaussianFoundations.Sited': ('GaussianModel/Foundations/Defs/TensorSubobjectAxioms.lean', 13, 5,
+                               '6a653df05fbf'),
+ 'GaussianFoundations.Tensor': ('GaussianModel/Foundations/Defs/TensorSubobjectAxioms.lean', 30, 2,
+                                'da73f710904d'),
+ 'GaussianFoundations.Galois.SubField': ('GaussianModel/Foundations/Galois/Field.lean', 51, 3, '0869bbbfb3a9'),
+ 'GaussianFoundations.Points.PointsAreZeros': ('GaussianModel/RationalPoints/Statement/Theorems.lean', 152, 4,
+                                               'c2d4f295e8e8'),
+ 'GaussianFoundations.Points.H1.PairsSpan': ('GaussianModel/RationalPoints/Statement/Theorems.lean', 122, 1,
+                                             '490ca17d7c32'),
+ 'GaussianFoundations.Points.rational': ('GaussianModel/RationalPoints/Statement/Theorems.lean', 13, 1,
+                                         'd5f9350a5344'),
+ 'GaussianFoundations.Degrees': ('GaussianModel/Foundations/Defs/TensorSubobjectAxioms.lean', 46, 19,
+                                 '0055646ecaf5'),
+ 'GaussianFoundations.Points.Point.Over': ('GaussianModel/RationalPoints/Statement/Points.lean', 87, 3,
+                                           '99b877c11197'),
+ 'GaussianFoundations.Class': ('GaussianModel/Foundations/LinearAlgebra/Homomorphisms.lean', 8, 6,
+                               '9e45731968bf'),
+ 'GaussianFoundations.Ranked': ('GaussianModel/Foundations/LinearAlgebra/Rank.lean', 8, 5, '9f7a2d14bb56'),
+ 'GaussianFoundations.Points.Point.HasCoords': ('GaussianModel/RationalPoints/Statement/Points.lean', 76, 1,
+                                                '2a68e15c2299'),
+ 'GaussianFoundations.Points.M': ('GaussianModel/RationalPoints/Statement/Points.lean', 22, 1, 'abc7683a127d'),
+ 'GaussianFoundations.Points.curve': ('GaussianModel/RationalPoints/Statement/Points.lean', 20, 1,
+                                      'aff6b7b92f10'),
+ 'GaussianFoundations.Points.line': ('GaussianModel/RationalPoints/Statement/Points.lean', 33, 1,
+                                     'c94348d0e8ca'),
+ 'GaussianFoundations.Points.coord': ('GaussianModel/RationalPoints/Statement/Points.lean', 29, 3,
+                                      'd7dfc9a0f57c'),
+ 'GaussianFoundations.Lin.Sub': ('GaussianModel/Foundations/LinearAlgebra/Basic.lean', 79, 3, 'e7f749ece62b'),
+ 'GaussianFoundations.Points.Point': ('GaussianModel/RationalPoints/Statement/Points.lean', 43, 10,
+                                      'b33662d21ab0'),
+ 'GaussianFoundations.Points.H1.RationalPointsDuality': ('GaussianModel/RationalPoints/Statement/Theorems.lean',
+                                                         132, 9, 'ec585d47ffd1'),
+ 'GaussianFoundations.Points.H1.TheoremB': ('GaussianModel/RationalPoints/Statement/Theorems.lean', 126, 5,
+                                            'f77c08a2126d'),
+ 'GaussianFoundations.Points.H1': ('GaussianModel/RationalPoints/Statement/Theorems.lean', 15, 12,
+                                   '0ac999ddb3ce'),
+ 'GaussianFoundations.Points.RationalPointsTheorem': ('GaussianModel/RationalPoints/Statement/Theorems.lean',
+                                                      28, 10, 'f8f574ac1080'),
+ 'GaussianFoundations.Points.ScalarsExist': ('GaussianModel/RationalPoints/Statement/Theorems.lean', 149, 2,
+                                             '8107365d0d16'),
+ 'GaussianFoundations.Flow.Lie': ('GaussianModel/Foundations/Flow/Defs.lean', 95, 1, 'afddc3236d2b'),
+ 'GaussianFoundations.Integers.Cover': ('GaussianModel/Foundations/Statement/Codes.lean', 50, 3,
+                                        '2a90ad0229f9'),
+ 'GaussianFoundations.Points.Scalars': ('GaussianModel/RationalPoints/Statement/Points.lean', 17, 2,
+                                        '16385d201b28'),
+ 'GaussianFoundations.Places': ('GaussianModel/Foundations/Places/Defs.lean', 105, 30, '66c89866588b'),
+ 'GaussianFoundations.Integers.Large': ('GaussianModel/Foundations/LargeExtensions/Defs.lean', 16, 6,
+                                        '87ad6581e6cd'),
+ 'GaussianFoundations.Integers.Theta': ('GaussianModel/Foundations/Statement/Codes.lean', 33, 8,
+                                        '5f312a77e100'),
+ 'GaussianFoundations.Sheaves': ('GaussianModel/Foundations/Sheaves/Defs.lean', 67, 17, 'e6081c60e2e1'),
+ 'GaussianFoundations.World': ('GaussianModel/Foundations/Defs/TensorSubobjectAxioms.lean', 97, 9,
+                               'a4644a059d61'),
+ 'GaussianFoundations.Flow': ('GaussianModel/Foundations/Flow/Defs.lean', 7, 16, '5a7c449cd89b'),
+ 'GaussianFoundations.Lin': ('GaussianModel/Foundations/LinearAlgebra/Basic.lean', 68, 8, '84539b753391'),
+ 'GaussianFoundations.Points.Ground': ('GaussianModel/RationalPoints/Statement/Points.lean', 10, 4,
+                                       '75256027e38c'),
+ 'GaussianFoundations.Points.ZerosArePoints': ('GaussianModel/RationalPoints/Statement/Theorems.lean', 157, 4,
+                                               'ebefc223a934'),
+ 'GaussianFoundations.Points.H1.ZerosArePoints₂': ('GaussianModel/RationalPoints/Statement/Theorems.lean', 142,
+                                                   4, '5cd24d468e29'),
+ 'GaussianFoundations.Points.Hard': ('GaussianModel/RationalPoints/Statement/HardConstants.lean', 29, 1,
+                                     '9e484fab638d'),
+ 'GaussianFoundations.Points.HardFlag': ('GaussianModel/RationalPoints/Statement/HardConstants.lean', 9, 19,
+                                         'aa0085655c92')}
+# the library's part by the first part of the name: the largest
+TOPS = [('Real', 180), ('Rat', 134), ('Nat', 132), ('Complex', 125), ('Int', 86), ('Finsupp', 81),
+ ('AddMonoidAlgebra', 71), ('Polynomial', 70), ('Pi', 68), ('AddMonoid', 62), ('Filter', 61), ('NNReal', 60)]
+# the library's declarations the project's refer to directly; the three most referred to
+CITED = (249, [('Finite', 58), ('PartialOrder.toPreorder', 38), ('Preorder.toLE', 38)])
+
+
+def build():
+    return reading.build(ID, GATE, dict(UNDER=UNDER, PLACED=PLACED, STATEMENTS=STATEMENTS, TOPS=TOPS, CITED=CITED))

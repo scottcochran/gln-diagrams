@@ -511,5 +511,75 @@
   "links": 0,
   "links_out": 12,
   "links_ext": 0
+ },
+ "T36": {
+  "file": "T36-read-heads-2026.12.30.svg",
+  "title": "The definitions read: the 132 declarations `heads` is stated in, as their files have them",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 8,
+  "links_ext": 0
+ },
+ "T37": {
+  "file": "T37-read-ramanujan-conjecture-arthur-form-2026.12.30.svg",
+  "title": "The definitions read: the 31 declarations `ramanujan_conjecture_arthur_form` is stated in, as their files have them",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 1,
+  "links_ext": 0
+ },
+ "T38": {
+  "file": "T38-read-generic-tempered-of-iwahori-fixed-2026.12.30.svg",
+  "title": "The definitions read: the 29 declarations `generic_tempered_of_iwahori_fixed` is stated in, as their files have them",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 1,
+  "links_ext": 0
+ },
+ "T39": {
+  "file": "T39-read-grothendieck-2026.12.30.svg",
+  "title": "The definitions read: the 3 declarations `grothendieck` is stated in, as their files have them",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 1,
+  "links_ext": 0
+ },
+ "T40": {
+  "file": "T40-read-monodromy-2026.12.30.svg",
+  "title": "The definitions read: the 57 declarations `monodromy` is stated in, as their files have them",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 1,
+  "links_ext": 0
+ },
+ "T41": {
+  "file": "T41-read-main-2026.12.30.svg",
+  "title": "The definitions read: the 60 declarations `main` is stated in, as their files have them",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 1,
+  "links_ext": 0
+ },
+ "T42": {
+  "file": "T42-read-shtukas-2026.12.30.svg",
+  "title": "The definitions read: the 143 declarations `shtukas` is stated in, as their files have them",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 1,
+  "links_ext": 0
  }
 }

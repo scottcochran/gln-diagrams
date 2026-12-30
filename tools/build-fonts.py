@@ -95,6 +95,7 @@ WANT = _ranges(
     "𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ"        # fraktur capitals
     "𝔸𝔹𝔻𝔼𝔽𝔾𝕀𝕁𝕂𝕃𝕄𝕆𝕊𝕋𝕌𝕍𝕎𝕏𝕐𝟙"               # double-struck capitals not in letterlike, and 𝟙
     "ᵐᶜᶠ⊓𝐂"                                 # gln: in statements T34 quotes (ᵐ ᶜ ᶠ modifiers, ⊓, bold C)
+    "ᵀᵥᵢᵒᵖˢ⊔⨅⨆⬝𝕜⁅⁆"                         # gln: in the definitions T36 to T42 quote
 )
 
 
