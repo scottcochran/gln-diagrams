@@ -1,0 +1,76 @@
+# The diagrams: what is read, by which rule, and what is checked
+
+## Sources
+
+| Source | Pin | Read by |
+|---|---|---|
+| constantterm/gln: `Challenge.lean`, `comparator.json`, `Results/{Main,Definitions,Beyond,All}.lean`, `lean-toolchain`, `lakefile.toml` | `GLN_COMMIT`; the build fails if the checkout is elsewhere or these files are modified | `src/gln.py`, at build time |
+| `src/gln-tree.json`: sizes and imports of all 129,496 files | `TREE_SHA256`, and the commit it records | `tools/scan-tree.py`, outside the build |
+| `src/sutherland.json`: the facts of <https://math.mit.edu/~drew/gln/> as updated 2026-12-29 15:31 UTC | `PAGE_SHA256` | `tools/read-page.py`, outside the build |
+
+`CHECKED_COMMIT` is the commit the page names. The build fails unless `git diff --name-only` between it and
+`GLN_COMMIT` gives exactly `CHANGED_SINCE_CHECKED` (`README.md`).
+
+## The rules for reading Lean as text
+
+Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-tree.py`.
+
+- **Theorem.** A line starting `theorem NAME : ` inside `namespace Results`, with the indented lines after it. The
+  statement ends at the first `:=` outside brackets.
+- **Clause.** A leaf reached by splitting a statement at ` ∧ ` outside brackets, going into a parenthesised
+  conjunct, the body of a leading `∀` or `∃`, and the conclusion of ` → `. A binder after a connective takes the
+  rest of the statement. Binders and hypotheses are not part of the clause's text.
+- **Restatement.** A statement that is exactly a conjunction of `type_of% @NAME`.
+- **Proof citation.** Another theorem of `Results` named in the proof term, not preceded by a dot or a letter.
+- **Declaration of `Challenge.lean`.** A line at column 0 starting, after attributes and modifiers, with `def`,
+  `abbrev`, `theorem`, `lemma`, `structure`, `class`, `inductive`, `instance`, `opaque` or `axiom`. Its name is
+  prefixed by the namespaces open at that line. Declarations inside `mutual` or made by macros are not seen.
+- **Generated proof.** A name of `comparator.json` ending `._proof_N`.
+- **File, line.** A `.lean` file git tracks, `Challenge.lean` apart; a newline.
+- **Import.** A line `import M`, with any of `public`, `meta`, `private`, `all`.
+
+## What must match
+
+| Poster | The build fails if |
+|---|---|
+| R1 | the theorems are not `N_THEOREMS`; a clause count differs from `COUNTS`; the restatements differ from `EXPECTED` or the proof citations from `CITES`, either way; a statement differs by one character between `Challenge.lean` and `Results/*.lean`; the challenge gives a theorem anything but `sorry`; the page's line, clause count or parts for any theorem differ from the checkout's; the page's verdicts differ from `VERDICTS`, or its summary from its own table |
+| R2 | the clauses are not `N_CLAUSES`; those with a declaration found are not `N_DECLARED`; those without differ from `ABSENT` |
+| F1 | a verdict differs from `VERDICTS`; any of 16 quantities compares otherwise than `AGREEMENT` says; the line gap is not `LINES_GAP` or not the page's count of removed lines; con-ron's share is not `PERCENT` |
+| F2 | the names, their kinds, the number of first components or the largest twelve differ from `N_NAMES`, `COUNTS`, `N_ROOTS`, `TOP`; the declarations by keyword differ from `KINDS`; lines, `new_file`, `sorry` or the first line of `Results` differ from `TOTALS`; the file imports anything but Mathlib |
+| F3 | a directory's files differ from `COUNTS`; files, lines, imports, reach or depth differ from `TOTALS`; a directory is not wholly reached (`UNREACHED`); the files nothing imports differ from `TOPS`; the most imported differ from `TOP`; the largest cross-directory imports differ from `HEAVIEST` |
+
+All posters fail on a pin or hash mismatch, on text that overlaps or leaves the canvas, on a character outside the
+embedded fonts, and on a link that is neither to an anchor the manifest lists, to the pinned commit, nor to one of
+the two pages.
+
+## What is not checked
+
+- That any theorem is proved. F1 reports what the page reports; no check was run again, and the export was not
+  downloaded.
+- That a statement means what its name suggests.
+- That the page's Mathlib tag `v4.34.1` is the revision `lakefile.toml` pins.
+- Why the page counts 5 more lines than the checkout. F1 notes that the page says 5 lines were removed, and marks
+  the connection as its own inference.
+- Which declarations a proof uses. F3 is the file import graph.
+
+## Checks to run
+
+```sh
+uv run python diagrams/gen-diagrams.py
+P=<riemann-diagrams>/plugins/proof-posters/skills
+uv run python $P/recording-expectations/scripts/check-expectations.py
+uv run python $P/linking-posters/scripts/check-links.py
+uv run python $P/moving-pins/scripts/determinism.py
+python3 tools/read-page.py        # has the page moved?
+python3 tools/scan-tree.py        # does the tree file still hold?
+```
+
+## Files
+
+| File | What |
+|---|---|
+| `gen-diagrams.py` | the generator; finds `src/d_*.py` |
+| `src/gln.py` | pins, readers, the text rules, shared drawing helpers |
+| `src/lib.py`, `src/metrics.py`, `src/fonts/` | the drawing library and fonts, from riemann-diagrams |
+| `src/d_<id>_<slug>.py` | one poster each |
+| `manifest.json` | every poster's anchors and counts: the registry of links between posters |

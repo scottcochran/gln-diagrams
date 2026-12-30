@@ -1,0 +1,44 @@
+# gln-diagrams
+
+Generated SVG posters of the Lean proofs in constantterm/gln and of the independent check reported at
+https://math.mit.edu/~drew/gln/. `README.md` lists the posters, `diagrams/README.md` what is checked, `PLAN.md`
+what is decided and not done.
+
+## Rules every change keeps
+
+1. Every fact drawn is read at build time from the gln checkout at `GLN_COMMIT` or from one of the two pinned
+   derived files (`diagrams/src/gln-tree.json`, `diagrams/src/sutherland.json`). A poster's own words are marked as
+   its own.
+2. Each poster records what it expects as module-level literals and the build compares both ways. A source change
+   is a failing check, never a silent redraw.
+3. The pins are in `diagrams/src/gln.py`: `GLN_COMMIT`, `CHECKED_COMMIT`, `CHANGED_SINCE_CHECKED`, `TREE_SHA256`,
+   `PAGE_SHA256`. Moving one is deliberate.
+4. The output is byte-deterministic.
+5. No Lean is built. What is read from Lean files is read as text by a rule written down in `gln.py` and
+   `diagrams/README.md`, and the poster says so.
+6. Standard library only, Python 3.12+.
+
+And:
+
+- **Never loosen a check.** Fix a failure by recording what the source now says.
+- **The page changes.** Sutherland's page is updated as its checks end. `python3 tools/read-page.py` reports a
+  difference; `--update` records it and stops the build until F1 and R1's band 3 are re-read and `PAGE_SHA256`,
+  `VERDICTS`, `AGREEMENT` are brought up to date.
+- Quote the page sparingly: facts and tool messages, not its prose.
+- Run with `uv run python diagrams/gen-diagrams.py`. Any WARNING or ERROR is a failure. An exit of 1 with a NOTE
+  means anchors moved: run it again.
+- Stage files by name. Keep notes out of the tree.
+
+## Skills
+
+The method is the `proof-posters` plugin of riemann-diagrams (`.claude/settings.json` enables it; its scripts read
+`proof-posters.toml`). The poster recipe for this repository is `.claude/skills/drawing-posters/`.
+
+| Skill | When |
+|---|---|
+| `proof-posters:moving-pins` | gln has new commits, or a pin or hash fails |
+| `proof-posters:recording-expectations` | the method for any poster |
+| `proof-posters:linking-posters` | a link lands on nothing; `check-links.py` |
+| `proof-posters:extracting-lean-deps` | not used yet: needs the 99.7 GB export (PLAN.md) |
+| `proof-posters:reading-tactics` | not used yet (PLAN.md) |
+| `drawing-posters` | a poster is added or reworked |

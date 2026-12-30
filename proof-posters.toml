@@ -1,0 +1,67 @@
+# Where the proof-posters skills (the plugin riemann-diagrams publishes, plugins/proof-posters there) find this
+# repository's parts. The skills hold the method; this file holds the paths and names. The scripts in the plugin's
+# skills/*/scripts read it from the root of the git tree, or from --config FILE. Every path is relative to the
+# root of this repository unless it says otherwise.
+
+[project]
+name = "gln-diagrams"
+custodian = "scottcochran"
+default_branch = "main"
+plan = "PLAN.md"
+poster_skill = "drawing-posters"      # this repository's own skill for adding or reworking a poster (.claude/skills/)
+docs = ["README.md", "diagrams/README.md", "diagrams/TEXT.md"]
+
+[build]
+# A run exits 1 with a NOTE line when a poster's anchors moved: run it again.
+regenerate = ["uv run python diagrams/gen-diagrams.py"]
+failure_markers = ["WARNING", "ERROR"]
+rerun_marker = "NOTE "
+vary_env = [{ PYTHONHASHSEED = "0" }, { PYTHONHASHSEED = "1" }]
+outputs = ["diagrams/*.svg"]
+manifests = ["diagrams/manifest.json"]
+manifest_counts = ["cards", "arrows"]
+modules = "diagrams/src/d_*.py"       # one per poster; each records what it expects the sources to say
+# Module-level names in the poster modules that record what the sources say. A pin move may change their values
+# to what the sources now say; it never removes a check or widens one.
+expected_names = ["EXPECTED", "CITES", "COUNTS", "VERDICTS", "AGREEMENT", "ABSENT", "KINDS", "TOTALS", "TOP", "TOPS",
+                  "HEAVIEST", "UNREACHED", "N_THEOREMS", "N_CLAUSES", "N_DECLARED", "N_NAMES", "N_ROOTS",
+                  "N_SELF_CONTAINED", "LINES_GAP", "PERCENT"]
+# A change to these makes a release MINOR: the arrows of R1, and the verdicts of the checks.
+minor_names = ["EXPECTED", "CITES", "VERDICTS"]
+
+[pins]
+file = "diagrams/src/gln.py"
+
+[[pins.commit]]
+name = "GLN_COMMIT"
+what = "the constantterm/gln commit every poster reads"
+repo = "constantterm/gln"
+checkout_env = "GLN_CHECKOUT"
+checkout_default = "../gln"
+
+[[pins.commit]]
+name = "CHECKED_COMMIT"
+what = "the commit Sutherland's page says was built and checked; the build fails unless only CHANGED_SINCE_CHECKED differs between it and GLN_COMMIT"
+repo = "constantterm/gln"
+read_from = "the page, by tools/read-page.py (library.commit in diagrams/src/sutherland.json)"
+
+# Hashes that stop the build until a person has re-read the posters' own prose against a changed source.
+[[pins.reread]]
+name = "PAGE_SHA256"
+source = "https://math.mit.edu/~drew/gln/, as tools/read-page.py reads it into diagrams/src/sutherland.json"
+refresh = "python3 tools/read-page.py --update"
+reread = "F1 (SAYS, the cards of bands 1 and 2, the amber card of band 3) and R1's band 3: paraphrases of the page; VERDICTS, AGREEMENT, LINES_GAP and PERCENT in the two modules"
+
+# Files derived outside the build, each pinned by its hash and by the commit it was read from.
+[[pins.derived]]
+name = "TREE_SHA256"
+file = "diagrams/src/gln-tree.json"
+meta = "diagrams/src/gln-tree.json"   # it records its own commit and solution module
+refresh = "python3 tools/scan-tree.py --update"
+
+[links]
+require_targets = true
+frame_classes = ["rd-target"]
+unrendered = ["[[@"]
+# Every link out that is not at the pinned commit is one of the two pages F1 rests on.
+allow = ["https://math.mit.edu/~drew/gln/", "https://math.mit.edu/~drew/abc-lean/procedure/index.html"]

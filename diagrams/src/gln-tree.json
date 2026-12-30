@@ -1,0 +1,398 @@
+{
+ "areas": {
+  "AbcConjecture": {
+   "files": 5183,
+   "lines": 689004
+  },
+  "AbelianVarieties": {
+   "files": 2470,
+   "lines": 380710
+  },
+  "AlgebraicGeometry": {
+   "files": 2747,
+   "lines": 1018298
+  },
+  "AnabelianGeometry": {
+   "files": 42847,
+   "lines": 4203762
+  },
+  "ArtinConjecture": {
+   "files": 24666,
+   "lines": 2794446
+  },
+  "AutomorphicForms": {
+   "files": 7839,
+   "lines": 666753
+  },
+  "ForMathlib": {
+   "files": 767,
+   "lines": 104878
+  },
+  "Functoriality": {
+   "files": 6318,
+   "lines": 2548482
+  },
+  "GaussianModel": {
+   "files": 26908,
+   "lines": 3434429
+  },
+  "Motives": {
+   "files": 1235,
+   "lines": 175871
+  },
+  "PCurvature": {
+   "files": 659,
+   "lines": 71056
+  },
+  "PadicHodgeTheory": {
+   "files": 160,
+   "lines": 35241
+  },
+  "Reciprocity": {
+   "files": 5016,
+   "lines": 1675239
+  },
+  "Results": {
+   "files": 1742,
+   "lines": 194511
+  },
+  "ZilberPink": {
+   "files": 939,
+   "lines": 171688
+  }
+ },
+ "challenge_lines": 37779,
+ "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+ "depth": 289,
+ "external": {
+  "Lean": 3,
+  "Mathlib": 28374
+ },
+ "fan_in": [
+  [
+   "ForMathlib.Compatibility.MemLp",
+   2561
+  ],
+  [
+   "AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand",
+   1833
+  ],
+  [
+   "AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties",
+   412
+  ],
+  [
+   "AlgebraicGeometry.Resolution.Statement",
+   339
+  ],
+  [
+   "AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor",
+   298
+  ],
+  [
+   "AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero",
+   213
+  ],
+  [
+   "AlgebraicGeometry.Resolution.Principalization.Seq.MarkedSeq",
+   209
+  ],
+  [
+   "AlgebraicGeometry.Resolution.Coordinates.SNC",
+   202
+  ],
+  [
+   "AlgebraicGeometry.Resolution.Derivations.IdealSheafOrder",
+   184
+  ],
+  [
+   "AlgebraicGeometry.Resolution.Principalization.Seq.MarkedTriple",
+   181
+  ]
+ ],
+ "files": 129496,
+ "files_without_final_newline": 0,
+ "import_edges": 372423,
+ "lines": 18164368,
+ "matrix": {
+  "AbcConjecture": {
+   "AbcConjecture": 11663,
+   "AbelianVarieties": 6,
+   "AlgebraicGeometry": 0,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 0,
+   "AutomorphicForms": 0,
+   "ForMathlib": 1,
+   "Functoriality": 0,
+   "GaussianModel": 2,
+   "Motives": 0,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 0,
+   "Reciprocity": 0,
+   "Results": 0,
+   "ZilberPink": 0
+  },
+  "AbelianVarieties": {
+   "AbcConjecture": 108,
+   "AbelianVarieties": 5813,
+   "AlgebraicGeometry": 0,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 0,
+   "AutomorphicForms": 0,
+   "ForMathlib": 6,
+   "Functoriality": 0,
+   "GaussianModel": 0,
+   "Motives": 0,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 0,
+   "Reciprocity": 0,
+   "Results": 0,
+   "ZilberPink": 75
+  },
+  "AlgebraicGeometry": {
+   "AbcConjecture": 0,
+   "AbelianVarieties": 0,
+   "AlgebraicGeometry": 17470,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 0,
+   "AutomorphicForms": 0,
+   "ForMathlib": 98,
+   "Functoriality": 0,
+   "GaussianModel": 0,
+   "Motives": 0,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 0,
+   "Reciprocity": 0,
+   "Results": 0,
+   "ZilberPink": 0
+  },
+  "AnabelianGeometry": {
+   "AbcConjecture": 19,
+   "AbelianVarieties": 160,
+   "AlgebraicGeometry": 51,
+   "AnabelianGeometry": 103863,
+   "ArtinConjecture": 0,
+   "AutomorphicForms": 0,
+   "ForMathlib": 1107,
+   "Functoriality": 1,
+   "GaussianModel": 0,
+   "Motives": 14,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 0,
+   "Reciprocity": 0,
+   "Results": 47,
+   "ZilberPink": 13
+  },
+  "ArtinConjecture": {
+   "AbcConjecture": 0,
+   "AbelianVarieties": 0,
+   "AlgebraicGeometry": 28,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 56819,
+   "AutomorphicForms": 0,
+   "ForMathlib": 1020,
+   "Functoriality": 2367,
+   "GaussianModel": 0,
+   "Motives": 0,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 0,
+   "Reciprocity": 614,
+   "Results": 0,
+   "ZilberPink": 0
+  },
+  "AutomorphicForms": {
+   "AbcConjecture": 0,
+   "AbelianVarieties": 0,
+   "AlgebraicGeometry": 0,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 0,
+   "AutomorphicForms": 16517,
+   "ForMathlib": 4,
+   "Functoriality": 7,
+   "GaussianModel": 374,
+   "Motives": 0,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 0,
+   "Reciprocity": 14,
+   "Results": 0,
+   "ZilberPink": 0
+  },
+  "ForMathlib": {
+   "AbcConjecture": 0,
+   "AbelianVarieties": 0,
+   "AlgebraicGeometry": 0,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 0,
+   "AutomorphicForms": 0,
+   "ForMathlib": 1441,
+   "Functoriality": 0,
+   "GaussianModel": 0,
+   "Motives": 0,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 0,
+   "Reciprocity": 0,
+   "Results": 0,
+   "ZilberPink": 0
+  },
+  "Functoriality": {
+   "AbcConjecture": 0,
+   "AbelianVarieties": 0,
+   "AlgebraicGeometry": 592,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 2,
+   "AutomorphicForms": 1,
+   "ForMathlib": 418,
+   "Functoriality": 28564,
+   "GaussianModel": 0,
+   "Motives": 0,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 0,
+   "Reciprocity": 80,
+   "Results": 0,
+   "ZilberPink": 0
+  },
+  "GaussianModel": {
+   "AbcConjecture": 1,
+   "AbelianVarieties": 0,
+   "AlgebraicGeometry": 0,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 0,
+   "AutomorphicForms": 4,
+   "ForMathlib": 306,
+   "Functoriality": 3,
+   "GaussianModel": 60097,
+   "Motives": 0,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 0,
+   "Reciprocity": 26,
+   "Results": 7,
+   "ZilberPink": 0
+  },
+  "Motives": {
+   "AbcConjecture": 2,
+   "AbelianVarieties": 3,
+   "AlgebraicGeometry": 240,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 1,
+   "AutomorphicForms": 0,
+   "ForMathlib": 7,
+   "Functoriality": 2,
+   "GaussianModel": 99,
+   "Motives": 2790,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 0,
+   "Reciprocity": 6,
+   "Results": 202,
+   "ZilberPink": 9
+  },
+  "PCurvature": {
+   "AbcConjecture": 0,
+   "AbelianVarieties": 0,
+   "AlgebraicGeometry": 0,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 0,
+   "AutomorphicForms": 0,
+   "ForMathlib": 0,
+   "Functoriality": 0,
+   "GaussianModel": 52,
+   "Motives": 0,
+   "PCurvature": 1092,
+   "PadicHodgeTheory": 0,
+   "Reciprocity": 0,
+   "Results": 0,
+   "ZilberPink": 0
+  },
+  "PadicHodgeTheory": {
+   "AbcConjecture": 0,
+   "AbelianVarieties": 0,
+   "AlgebraicGeometry": 0,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 0,
+   "AutomorphicForms": 0,
+   "ForMathlib": 7,
+   "Functoriality": 0,
+   "GaussianModel": 0,
+   "Motives": 0,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 265,
+   "Reciprocity": 18,
+   "Results": 0,
+   "ZilberPink": 0
+  },
+  "Reciprocity": {
+   "AbcConjecture": 2,
+   "AbelianVarieties": 8,
+   "AlgebraicGeometry": 52,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 6,
+   "AutomorphicForms": 49,
+   "ForMathlib": 357,
+   "Functoriality": 4895,
+   "GaussianModel": 55,
+   "Motives": 5,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 35,
+   "Reciprocity": 16086,
+   "Results": 7,
+   "ZilberPink": 0
+  },
+  "Results": {
+   "AbcConjecture": 0,
+   "AbelianVarieties": 0,
+   "AlgebraicGeometry": 126,
+   "AnabelianGeometry": 59,
+   "ArtinConjecture": 0,
+   "AutomorphicForms": 103,
+   "ForMathlib": 2,
+   "Functoriality": 331,
+   "GaussianModel": 90,
+   "Motives": 14,
+   "PCurvature": 8,
+   "PadicHodgeTheory": 6,
+   "Reciprocity": 444,
+   "Results": 4336,
+   "ZilberPink": 0
+  },
+  "ZilberPink": {
+   "AbcConjecture": 22,
+   "AbelianVarieties": 85,
+   "AlgebraicGeometry": 0,
+   "AnabelianGeometry": 0,
+   "ArtinConjecture": 0,
+   "AutomorphicForms": 0,
+   "ForMathlib": 0,
+   "Functoriality": 0,
+   "GaussianModel": 0,
+   "Motives": 0,
+   "PCurvature": 0,
+   "PadicHodgeTheory": 0,
+   "Reciprocity": 0,
+   "Results": 0,
+   "ZilberPink": 2245
+  }
+ },
+ "reach": {
+  "areas": {
+   "AbcConjecture": 5183,
+   "AbelianVarieties": 2470,
+   "AlgebraicGeometry": 2747,
+   "AnabelianGeometry": 42847,
+   "ArtinConjecture": 24666,
+   "AutomorphicForms": 7839,
+   "ForMathlib": 767,
+   "Functoriality": 6318,
+   "GaussianModel": 26908,
+   "Motives": 1235,
+   "PCurvature": 659,
+   "PadicHodgeTheory": 160,
+   "Reciprocity": 5016,
+   "Results": 1742,
+   "ZilberPink": 939
+  },
+  "files": 129496
+ },
+ "roots": [
+  "Results.All"
+ ],
+ "solution_module": "Results.All"
+}

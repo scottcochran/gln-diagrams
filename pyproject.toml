@@ -1,0 +1,6 @@
+[project]
+name = "gln-diagrams"
+version = "0.1.0"
+description = "Generated SVG posters of the Lean proofs in constantterm/gln and of the independent checks run on them"
+requires-python = ">=3.12"
+dependencies = []

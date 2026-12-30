@@ -1,0 +1,45 @@
+gln-diagrams
+Copyright 2026 William Scott Cochran
+
+This repository is dual-licensed by content type.
+
+Source code and tooling -- the poster generator and its modules
+(diagrams/gen-diagrams.py and diagrams/src/), the tools (tools/) and
+the repository's configuration -- are licensed under the Apache
+License, Version 2.0. See LICENSE.
+
+Documentation -- the Markdown prose and the rendered diagrams
+(diagrams/*.svg), to the extent that they are this repository's own
+work -- is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0). See LICENSE-DOCS.
+
+  SPDX-License-Identifier: Apache-2.0      (code)
+  SPDX-License-Identifier: CC-BY-4.0       (documentation)
+
+The drawing library diagrams/src/lib.py is taken from riemann-diagrams
+(same author, Apache-2.0), which took it from TOPAK, and keeps that
+licence.
+
+The fonts in diagrams/src/fonts/, which every poster embeds, are
+subsets of Noto Sans, Noto Sans Mono and Noto Sans Math, Copyright
+2022 The Noto Project Authors, under the SIL Open Font License,
+Version 1.1 (diagrams/src/fonts/OFL.txt). The OFL applies to the
+fonts, not to the posters drawn with them. diagrams/src/metrics.py
+holds their advance widths.
+
+What the diagrams quote is not this repository's work:
+
+  * The theorem names, statements, clauses, file paths and line
+    numbers, and the lines of Challenge.lean quoted on F2, are read
+    from constantterm/gln (https://github.com/constantterm/gln), which
+    is licensed under the Apache License, Version 2.0. They remain its
+    author's. The mathematics is theirs. A diagram here says nothing
+    about whether the formal proofs are correct.
+
+  * The verdicts, times, sizes, hashes and counts on F1 and in R1's
+    band 3 are facts reported at https://math.mit.edu/~drew/gln/ by
+    Andrew V. Sutherland, read by tools/read-page.py into
+    diagrams/src/sutherland.json. The posters paraphrase the page and
+    quote two tool messages; they do not reproduce its prose. Nothing
+    here was run or verified by that page's author for these posters,
+    and nothing on the posters is endorsed by him.

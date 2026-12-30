@@ -1,0 +1,413 @@
+"""The sources of the gln diagrams, read and checked: the pins, the readers, and what every poster shares.
+
+Three sources, each pinned:
+
+  the checkout    constantterm/gln at GLN_COMMIT, a sibling directory (../gln, or $GLN_CHECKOUT). Read at build
+                  time: Challenge.lean, comparator.json, Results/{Main,Definitions,Beyond}.lean, lean-toolchain,
+                  lakefile.toml. The build fails if the checkout is at another commit or if one of these files
+                  differs from the commit's.
+  the tree        src/gln-tree.json, written by tools/scan-tree.py from every Lean file of the checkout: sizes and
+                  imports. Pinned by TREE_SHA256 and by the commit it records.
+  the page        src/sutherland.json, written by tools/read-page.py from Andrew Sutherland's verification page.
+                  Pinned by PAGE_SHA256. The page is updated as its checks end, so a new reading stops the build
+                  until the posters that paraphrase it (F1, R1's band 3) have been re-read.
+
+No Lean is built or elaborated. What is read from the Lean files is read as text, by the rules written at each
+reader below; a poster that shows such a reading says so. Standard library only.
+"""
+import collections
+import hashlib
+import json
+import os
+import pathlib
+import re
+import subprocess
+import types
+
+import lib
+
+HERE = pathlib.Path(__file__).resolve().parent
+REPO = "constantterm/gln"
+
+# --- the pins. Moving one is deliberate: bump, regenerate, fix what the checks report (proof-posters:moving-pins).
+GLN_COMMIT = "9924a353b78b2920c20fdf585ae0e302d6206451"       # the checkout every poster reads
+CHECKED_COMMIT = "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474"   # the commit the page says was built and checked
+CHANGED_SINCE_CHECKED = ["README.md"]                         # git diff --name-only CHECKED_COMMIT GLN_COMMIT
+TREE_SHA256 = "0af39b04b60db23ccd843a39053fbd83f9539c67dcc3e7cf142ccef9bdece98d"
+PAGE_SHA256 = "8a6d4ec7d4f92d52b9a9a38dc02818f6ea41a9cc30a78933c66cf76722097277"
+
+ROOT = pathlib.Path(os.environ.get("GLN_CHECKOUT") or HERE.parents[2] / "gln").resolve()
+BLOB = f"https://github.com/{REPO}/blob/{GLN_COMMIT}/"
+TREE = f"https://github.com/{REPO}/tree/{GLN_COMMIT}/"
+CHALLENGE, COMPARATOR = "Challenge.lean", "comparator.json"
+RESULT_FILES = ["Results/Main.lean", "Results/Definitions.lean", "Results/Beyond.lean"]
+READ = [CHALLENGE, COMPARATOR, *RESULT_FILES, "Results/All.lean", "lean-toolchain", "lakefile.toml"]
+NS = "Results"                                                # the namespace of the theorems the posters draw
+
+# --- the caveats, written once (recording-expectations, section 5)
+NOT_BUILT = ("**No Lean was built or elaborated for these posters.** A card says what a statement is, as text, "
+             "not that it is proved; what was checked by machine, and by whom, is on F1.")
+LEXICAL = "read as text by a recorded rule (`diagrams/README.md`), not by Lean"
+
+
+def _git(*args):
+    r = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True)
+    if r.returncode:
+        raise ValueError(f"git {' '.join(args)} failed in {ROOT}: {r.stderr.decode('utf-8', 'replace').strip()}")
+    return r.stdout.decode("utf-8")
+
+
+def short(commit, n=12):
+    return commit[:n]
+
+
+def num(n):
+    """An integer with thin grouping: 18,164,368."""
+    return f"{n:,}"
+
+
+def url(path, line=None, end=None):
+    """A file of the checkout at GLN_COMMIT, optionally at a line or a range of lines."""
+    frag = "" if line is None else f"#L{line}" + (f"-L{end}" if end and end != line else "")
+    return BLOB + path + frag
+
+
+def at(path, line=None, end=None, text=None):
+    """A code run naming a file and line, linked to it at the pin."""
+    label = text or (path if line is None else f"{path}:{line}")
+    return f"[[@{url(path, line, end)}|`{label}`]]"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Reading a Lean statement as text.
+#
+# The rule for a theorem: a line that starts `theorem NAME : ` inside `namespace Results`, with the indented lines
+# that follow it. The statement runs to the first `:=` outside brackets; the proof is the rest.
+#
+# The rule for clauses: a statement's clauses are the leaves reached by splitting at ` ∧ ` outside brackets, going
+# into a parenthesised conjunct, into the body of a leading ∀ or ∃ binder (after its first comma outside
+# brackets), and into the conclusion of ` → `. A binder met after a connective takes the rest of the statement, as
+# in Lean. `open … in` before a statement is skipped. This counts the conjuncts a reader sees; it is not Lean's
+# parser, and the count it gives is compared with the page's for every theorem the page counts.
+
+_OPEN, _CLOSE = "([{⟨", ")]}⟩"
+_IDENT = r"[A-Za-z_][\w'!?]*(?:\.[A-Za-z_][\w'!?]*)*"
+
+
+def split_top(s, sep):
+    """s split at each sep outside brackets."""
+    parts, depth, cur, i = [], 0, [], 0
+    while i < len(s):
+        c = s[i]
+        if c in _OPEN:
+            depth += 1
+        elif c in _CLOSE:
+            depth -= 1
+        if depth == 0 and s.startswith(sep, i):
+            parts.append("".join(cur))
+            cur = []
+            i += len(sep)
+            continue
+        cur.append(c)
+        i += 1
+    parts.append("".join(cur))
+    return parts
+
+
+def unwrap(s):
+    """s without the parentheses that enclose all of it."""
+    s = s.strip()
+    while s.startswith("("):
+        depth = 0
+        for i, c in enumerate(s):
+            if c in _OPEN:
+                depth += 1
+            elif c in _CLOSE:
+                depth -= 1
+                if depth == 0:
+                    break
+        if i != len(s) - 1:
+            break
+        s = s[1:-1].strip()
+    return s
+
+
+def _binder_after_connective(s):
+    depth = 0
+    for i, c in enumerate(s):
+        if c in _OPEN:
+            depth += 1
+        elif c in _CLOSE:
+            depth -= 1
+        elif depth == 0 and i and c in "∀∃":
+            return i
+    return -1
+
+
+def clauses(statement):
+    s = unwrap(statement)
+    m = re.match(r"open [^()]*? in ", s)
+    if m:
+        s = unwrap(s[m.end():])
+    if s[0] in "∀∃" and not s.startswith("∃!"):
+        body = split_top(s, ",")
+        if len(body) < 2:
+            raise ValueError(f"a binder with no comma: {s[:80]!r}")
+        return clauses(",".join(body[1:]))
+    i = _binder_after_connective(s)
+    head, tail = (s, None) if i < 0 else (s[:i] + "§", s[i:])
+    out = []
+    for c in split_top(split_top(head, " → ")[-1], " ∧ "):
+        c = c.strip()
+        if c == "§":
+            out += clauses(tail)
+        elif "§" in c:
+            raise ValueError(f"a binder inside a conjunct the rule does not split: {c[:80]!r}")
+        elif unwrap(c) != c:
+            out += clauses(c)
+        else:
+            out.append(c)
+    return out
+
+
+def head_of(clause):
+    """The first name of a clause, past a negation, a `type_of%` and a binder: what the clause is an instance of."""
+    s = clause
+    for _ in range(4):
+        s = s.strip()
+        s = re.sub(r"^(¬|type_of%|@)\s*", "", s)
+        s = unwrap(s)
+        if s[:1] in "∀∃":
+            s = ",".join(split_top(s, ",")[1:])
+    m = re.match(_IDENT, s.strip())
+    return m.group(0) if m else None
+
+
+def read_theorems(text):
+    """name -> (line, statement, proof) for the theorems of namespace Results in a file's text, in order."""
+    lines, out, inside, i = text.split("\n"), {}, False, 0
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith(f"namespace {NS}"):
+            inside = True
+        elif ln.startswith(f"end {NS}"):
+            inside = False
+        m = re.match(r"theorem (\S+) : ", ln)
+        if inside and m:
+            j = i + 1
+            while j < len(lines) and lines[j].startswith(" "):
+                j += 1
+            body = "\n".join(lines[i:j])[m.end():]
+            parts = split_top(body, ":=")
+            if len(parts) < 2 or m.group(1) in out:
+                raise ValueError(f"theorem {m.group(1)} at line {i + 1}: no `:=`, or stated twice")
+            out[m.group(1)] = (i + 1, j, parts[0].strip(), ":=".join(parts[1:]).strip())
+            i = j
+            continue
+        i += 1
+    return out
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", s).strip()
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Reading the challenge file as text.
+#
+# The rule for declarations: a line at column 0 that starts, after attributes and modifiers, with one of the
+# keywords of KEYWORDS, is a declaration of that kind; its name is the next word, prefixed by the namespaces open
+# at that line (`namespace X` pushes, `section` pushes an unnamed scope, `end` pops, `new_file` clears). Instances
+# are counted and not named. A declaration inside a `mutual` block or generated by a macro is not seen.
+
+KEYWORDS = ["def", "abbrev", "theorem", "lemma", "structure", "class", "inductive", "instance", "opaque", "axiom"]
+_DECL = re.compile(r"(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)\s+)*"
+                   r"(" + "|".join(KEYWORDS) + r")\b\s*(?:\(priority[^)]*\)\s*)?(\S+)?")
+
+
+def read_challenge(text):
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    scopes, decls, kinds = [], {}, collections.Counter()
+    new_files, by_root = [], collections.Counter()
+    for i, ln in enumerate(lines, 1):
+        m = re.match(r"namespace (\S+)", ln)
+        if m:
+            scopes.append(m.group(1))
+            continue
+        if re.match(r"(noncomputable )?section\b", ln):
+            scopes.append(None)
+            continue
+        if re.match(r"end\b", ln):
+            if scopes:
+                scopes.pop()
+            continue
+        if re.match(r"new_file\b", ln):
+            new_files.append(i)
+            scopes = []
+        m = _DECL.match(ln)
+        if m:
+            kinds[m.group(1)] += 1
+            space = ".".join(s for s in scopes if s)
+            if m.group(2) and m.group(1) != "instance":
+                name = m.group(2).rstrip(":")
+                full = name[7:] if name.startswith("_root_.") else (f"{space}.{name}" if space else name)
+                decls.setdefault(full, (i, m.group(1)))
+            by_root[space.split(".")[0] if space else ""] += 1
+    return types.SimpleNamespace(
+        n_lines=len(lines), lines=lines, decls=decls, kinds=dict(kinds), new_files=new_files, by_root=dict(by_root),
+        sorries=sum(len(re.findall(r"\bsorry\b", ln)) for ln in lines),
+        imports=[ln.split()[1] for ln in lines if ln.startswith("import ")])
+
+
+# ---------------------------------------------------------------------------------------------------------------
+
+_LOADED = None
+
+
+def load():
+    """Everything the posters read, checked against the pins. Cached: one load per run."""
+    global _LOADED
+    if _LOADED is not None:
+        return _LOADED
+    if not (ROOT / ".git").exists():
+        raise ValueError(f"no gln checkout at {ROOT}: clone {REPO} beside this repository, or set GLN_CHECKOUT")
+    head = _git("rev-parse", "HEAD").strip()
+    if head != GLN_COMMIT:
+        raise ValueError(f"the gln checkout is at {short(head)}, the posters are drawn from GLN_COMMIT "
+                         f"{short(GLN_COMMIT)}: check that commit out, or move the pin (proof-posters:moving-pins)")
+    dirty = _git("status", "--porcelain", "--", *READ).strip()
+    if dirty:
+        raise ValueError(f"files the posters read differ from GLN_COMMIT in the checkout: {dirty!r}")
+    changed = sorted(f for f in _git("diff", "--name-only", CHECKED_COMMIT, GLN_COMMIT).split("\n") if f)
+    if changed != CHANGED_SINCE_CHECKED:
+        raise ValueError(f"between CHECKED_COMMIT {short(CHECKED_COMMIT)} and GLN_COMMIT {short(GLN_COMMIT)} the files "
+                         f"{changed} changed, CHANGED_SINCE_CHECKED says {CHANGED_SINCE_CHECKED}: the page's checks "
+                         "are of another tree than the posters'; re-read F1")
+
+    def read(path):
+        return (ROOT / path).read_text(encoding="utf-8")
+
+    def sha(path):
+        return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+
+    g = types.SimpleNamespace(commit=GLN_COMMIT, checked=CHECKED_COMMIT, changed=changed)
+
+    # the two derived files
+    raw = (HERE / "gln-tree.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != TREE_SHA256:
+        raise ValueError("src/gln-tree.json does not hash to TREE_SHA256: read what tools/scan-tree.py changed, "
+                         "re-read F3, and update the pin")
+    g.tree = json.loads(raw)
+    if g.tree["commit"] != GLN_COMMIT:
+        raise ValueError(f"src/gln-tree.json was read at {short(g.tree['commit'])}, the posters are drawn from "
+                         f"{short(GLN_COMMIT)}: run tools/scan-tree.py --update")
+    raw = (HERE / "sutherland.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != PAGE_SHA256:
+        raise ValueError("src/sutherland.json does not hash to PAGE_SHA256: tools/read-page.py recorded a new reading "
+                         "of the page; re-read F1 and R1's band 3 against it, and update the pin")
+    g.page = json.loads(raw)
+    if g.page["library"]["commit"] != CHECKED_COMMIT:
+        raise ValueError(f"the page checks {short(g.page['library']['commit'])}, CHECKED_COMMIT is "
+                         f"{short(CHECKED_COMMIT)}: move the pin and re-read F1")
+
+    # the challenge
+    g.sha256 = {CHALLENGE: sha(CHALLENGE), COMPARATOR: sha(COMPARATOR)}
+    g.comparator = json.loads(read(COMPARATOR))
+    g.names = g.comparator["theorem_names"]
+    if len(set(g.names)) != len(g.names):
+        raise ValueError("comparator.json names a theorem twice")
+    g.challenge = read_challenge(read(CHALLENGE))
+    g.toolchain = read("lean-toolchain").strip()
+    lake = read("lakefile.toml")
+    g.mathlib_rev = re.search(r'name = "mathlib"\ngit = "[^"]*"\nrev = "(\w+)"', lake).group(1)
+    g.lean_libs = len(re.findall(r"^\[\[lean_lib\]\]", lake, flags=re.M))
+
+    # the theorems: stated in the challenge, proved in Results/*.lean
+    stated = read_theorems("\n".join(g.challenge.lines))
+    proved = {}
+    for f in RESULT_FILES:
+        for k, v in read_theorems(read(f)).items():
+            if k in proved:
+                raise ValueError(f"{NS}.{k} is proved in {proved[k][0]} and in {f}")
+            proved[k] = (f, *v)
+    listed = [n[len(NS) + 1:] for n in g.names if n.startswith(NS + ".")]
+    if not (listed == list(stated) and set(listed) == set(proved)):
+        raise ValueError(f"the theorems of {NS} differ between comparator.json ({len(listed)}), Challenge.lean "
+                         f"({len(stated)}) and Results/*.lean ({len(proved)}), or their order does")
+    g.theorems, g.by_name = [], {}
+    for k in listed:
+        c_line, c_end, c_stmt, c_proof = stated[k]
+        f, line, end, stmt, proof = proved[k]
+        t = types.SimpleNamespace(
+            name=k, file=f, line=line, end=end - 1, ch_line=c_line, ch_end=c_end - 1,
+            statement=norm(stmt), identical=(c_stmt == stmt), ch_proof=norm(c_proof), proof=proof,
+            parts=[p for p in re.findall(r"type_of% @(\w+)", stmt)],
+            cites=sorted(o for o in listed if o != k and re.search(rf"(?<![\w.]){re.escape(o)}(?![\w'])", proof)))
+        t.composite = bool(t.parts) and norm(stmt).replace("(", "").replace(")", "") == \
+            " ∧ ".join(f"type_of% @{p}" for p in t.parts)
+        t.clauses = clauses(t.statement)
+        t.heads = [head_of(c) for c in t.clauses]
+        g.theorems.append(t)
+        g.by_name[k] = t
+    for t in g.theorems:
+        bad = [p for p in t.parts if p not in g.by_name]
+        if bad:
+            raise ValueError(f"{t.name} takes the type of {bad}, which are not theorems of {NS}")
+
+    lib.PINNED[:] = [BLOB, TREE]
+    lib.SOURCES.clear()
+    lib.SOURCES.update({"page": g.page["url"], "procedure": g.page["procedure_url"]})
+    _LOADED = g
+    return g
+
+
+def defined_at(g, name):
+    """The line of Challenge.lean where a qualified name is declared, by read_challenge's rule, or None."""
+    d = g.challenge.decls.get(name)
+    return d[0] if d else None
+
+
+def verdict_accent(v):
+    return {"pass": "green", "running": "amber", "no verdict": "grey"}.get(v, "red")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Drawing: an anchored group, framed when a link opens it (proof-posters:linking-posters).
+
+def anchored(c, anchor, x, y, w, h, accent, name=None):
+    """Open a group with the id `anchor` around the box (x, y, w, h): the halo first, then what the caller draws.
+    Close it with c.add('</g>')."""
+    c.add(f'<g id="{anchor}">')
+    c.add(lib.halo(x, y, w, h, accent))
+    c.anchors.append(anchor)
+    c.blocks.append((x, y, x + w, y + h, "node " + (name or anchor)))
+
+
+def elbow(c, x0, y0, x1, y1, lane, accent, dash=None, sw=2):
+    """An arrow from (x0, y0) to (x1, y1) by way of the horizontal lane at y = lane."""
+    pts = [(x0, y0), (x0, lane), (x1, lane), (x1, y1)] if abs(x0 - x1) > 0.5 else [(x0, y0), (x1, y1)]
+    c.arrow(pts, accent, dash=dash, sw=sw)
+
+
+def bar(c, x, y, w, h, parts, total=None):
+    """A stacked bar: parts is a list of (value, accent). Returns the x after each part."""
+    total = total or sum(v for v, _ in parts)
+    cx, xs = x, []
+    for v, acc in parts:
+        pw = w * v / total
+        c.add(f'<rect x="{cx:.1f}" y="{y:.1f}" width="{pw:.1f}" height="{h}" {lib.fs(acc + "-t", acc)} '
+              f'stroke-width="1.4"/>', y + h)
+        cx += pw
+        xs.append(cx)
+    return xs
+
+
+def fit(text, maxw, size):
+    """A code run cut to maxw at `size`, with ` …` where cut (the mark of an abridged quotation)."""
+    if lib.width(text, size, "m") <= maxw:
+        return text
+    while text and lib.width(text + " …", size, "m") > maxw:
+        text = text[:-1]
+    return text.rstrip() + " …"

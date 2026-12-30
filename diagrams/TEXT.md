@@ -1,0 +1,28 @@
+# Whose words are on a poster
+
+Every sentence is one of four kinds (proof-posters:recording-expectations, section 3).
+
+| Kind | Here | How to tell |
+|---|---|---|
+| Quoted | theorem names, clause text (R2), the five lines of `new_file` (F2), two tool messages (`declined: …`, F1) | in the code face, linked to the file at the pinned commit; cut with ` …` |
+| Computed | every count, line number, hash, time, verdict, size | a template filled from the sources at build time |
+| Framing | titles, legends, how-to-read notes, the caveat that no Lean was built | the poster's voice |
+| Interpretation | see below | the poster's voice, in a grey or amber card, guarded |
+
+## The interpretations, and what guards each
+
+| Poster | Sentence | Guard |
+|---|---|---|
+| R1, band 3; F1, bands 1 and 2 | what the procedure is and what each check establishes: a paraphrase of the page | `PAGE_SHA256`: a new reading stops the build until re-read; `SAYS` must name exactly the page's checks |
+| F1, band 3 | every Lean file is the one the page built | `CHANGED_SINCE_CHECKED` |
+| F1, band 3 | the 5-line gap equals the page's count of removed lines; that this is the cause is marked as inference | `LINES_GAP`, compared with the page's `lines_removed` |
+| F1 | until comparator ends, the comparison rests on `con-leche --compare` alone | `VERDICTS` |
+| F2 | what the theorems say is what the challenge file's definitions say | the file imports only Mathlib (checked) |
+| F2 | `sorry` count and written names are close, not equal | a range check on the count |
+| F3 | the whole library is below the solution module; it is the only file nothing imports | `UNREACHED`, `TOPS`, `TOTALS` |
+| F3 | no directory stands alone; `ForMathlib` imports only itself | `N_SELF_CONTAINED`, a direct check |
+
+## Inferred relations
+
+The clause split, the restatement and proof-citation arrows of R1, and the declaration lines R2 links to are read
+from text by the rules in `README.md`, not from Lean. Each poster says so in its subtitle or sources line.

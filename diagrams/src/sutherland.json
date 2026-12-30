@@ -1,0 +1,358 @@
+{
+ "author": "Andrew V. Sutherland",
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "build": {
+  "failed_first_pass": 6,
+  "lines_removed": 5,
+  "panic_messages": 942,
+  "panic_modules": 4
+ },
+ "challenge": {
+  "auxiliary": 3829,
+  "generated": 3337,
+  "lines": 37779,
+  "names": 3858,
+  "new_file_lines": [
+   14,
+   18
+  ],
+  "results": 29,
+  "sha256": {
+   "Challenge.lean": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+   "comparator.json": "ed38cb3f4b485b1110c11b77529d609d00f75b31283bc1e75ced2452e8e7b18e"
+  }
+ },
+ "checks": [
+  {
+   "exit": 0,
+   "name": "challenge export",
+   "reason": null,
+   "time": "28 Dec 19:19 UTC",
+   "tool": "lean4export v4.34.0, Lean v4.34.1",
+   "verdict": "pass"
+  },
+  {
+   "exit": null,
+   "name": "comparator",
+   "reason": null,
+   "time": null,
+   "tool": "v4.36.0",
+   "verdict": "running"
+  },
+  {
+   "exit": 0,
+   "name": "con-leche --compare",
+   "reason": null,
+   "time": "28 Dec 19:29 UTC",
+   "tool": "v4.37.0-rc2",
+   "verdict": "pass"
+  },
+  {
+   "exit": 2,
+   "name": "con-ron --compare",
+   "reason": "the export is too large for con-ron (see below)",
+   "time": "28 Dec 19:29 UTC",
+   "tool": "v4.37.0-rc2",
+   "verdict": "no verdict"
+  },
+  {
+   "exit": 0,
+   "name": "Lean paranoid",
+   "reason": null,
+   "time": "29 Dec 15:27 UTC",
+   "tool": "v4.36.0",
+   "verdict": "pass"
+  },
+  {
+   "exit": 0,
+   "name": "nanoda",
+   "reason": null,
+   "time": "28 Dec 21:01 UTC",
+   "tool": "v4.36.0",
+   "verdict": "pass"
+  },
+  {
+   "exit": 0,
+   "name": "con-leche",
+   "reason": null,
+   "time": "28 Dec 19:29 UTC",
+   "tool": "v4.37.0-rc2",
+   "verdict": "pass"
+  },
+  {
+   "exit": 2,
+   "name": "con-ron",
+   "reason": "the export is too large for con-ron (see below)",
+   "time": "28 Dec 19:29 UTC",
+   "tool": "v4.37.0-rc2",
+   "verdict": "no verdict"
+  }
+ ],
+ "checks_row": [
+  "Challenge.lean",
+  "3,858 theorems"
+ ],
+ "comparator_run": {
+  "at": "29 Dec 15:25 UTC",
+  "free": "1153 GB",
+  "lean_kernel": "105 GB",
+  "paranoid_kernel": "132 GB",
+  "started": "28 Dec 19:22 UTC"
+ },
+ "con_ron": {
+  "accepted_declarations": 1598150,
+  "accepted_lines": 1071000000,
+  "accepted_size": "61.3 GB",
+  "declined_at_lines": 1285000000,
+  "message": "declined: arena: expr constructor at capacity",
+  "percent": 69
+ },
+ "declined_v436": {
+  "lean": "v4.36.0",
+  "message": "declined: in-process model of Hironaka.PrincCert: reflexive member"
+ },
+ "export": {
+  "challenge": {
+   "posted": false,
+   "sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+   "uncompressed": "1.08 GB"
+  },
+  "compressed": "12.2 GB",
+  "declarations": 2314919,
+  "lines": 1714615667,
+  "sha256": {
+   "compressed": "257599ce1ff67123c6f83d8e811325f8a4a8e78fc0b979e37ea6f631adcb9594",
+   "uncompressed": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7"
+  },
+  "uncompressed": "99.7 GB"
+ },
+ "library": {
+  "commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "files": 129496,
+  "lean": "v4.34.1",
+  "lines": 18164373,
+  "mathlib": "v4.34.1",
+  "repo": "constantterm/gln"
+ },
+ "machines": {
+  "build": {
+   "terminated": "28 Dec 18:58 UTC",
+   "zone": "us-east-1b"
+  },
+  "check": {
+   "created": "28 Dec 18:59 UTC",
+   "memory": "1.5 TB",
+   "zone": "us-east-1f"
+  }
+ },
+ "page_sha256": "6d20338f923813f890ab97b39b92b094269b445ec4fcc4084fbd39f9a2198392",
+ "procedure_url": "https://math.mit.edu/~drew/abc-lean/procedure/index.html",
+ "status": {
+  "no_verdict": 2,
+  "of": 8,
+  "passed": 5,
+  "rejected": 0,
+  "running": 1,
+  "running_names": [
+   "comparator"
+  ]
+ },
+ "theorems": [
+  {
+   "clauses": 21,
+   "line": 37621,
+   "name": "Results.words",
+   "parts": null
+  },
+  {
+   "clauses": 3,
+   "line": 37627,
+   "name": "Results.cusp_forms_are_covers",
+   "parts": null
+  },
+  {
+   "clauses": 6,
+   "line": 37630,
+   "name": "Results.ramanujan_selberg",
+   "parts": null
+  },
+  {
+   "clauses": 14,
+   "line": 37634,
+   "name": "Results.riemann_hypothesis_standard_and_pairs",
+   "parts": null
+  },
+  {
+   "clauses": 9,
+   "line": 37639,
+   "name": "Results.base_change_induction_strong_artin",
+   "parts": null
+  },
+  {
+   "clauses": 6,
+   "line": 37643,
+   "name": "Results.purity_and_riemann_hypothesis",
+   "parts": null
+  },
+  {
+   "clauses": 8,
+   "line": 37647,
+   "name": "Results.eigenvalue_one_quarter_implies_artin",
+   "parts": null
+  },
+  {
+   "clauses": 17,
+   "line": 37650,
+   "name": "Results.cusp_forms_equiv_irreducible_representations",
+   "parts": null
+  },
+  {
+   "clauses": 12,
+   "line": 37658,
+   "name": "Results.functoriality_all_representations",
+   "parts": null
+  },
+  {
+   "clauses": 5,
+   "line": 37661,
+   "name": "Results.galois_to_automorphic",
+   "parts": null
+  },
+  {
+   "clauses": 16,
+   "line": 37664,
+   "name": "Results.riemann_hypothesis_automorphic_and_sato_tate",
+   "parts": null
+  },
+  {
+   "clauses": 13,
+   "line": 37672,
+   "name": "Results.automorphic_to_galois",
+   "parts": null
+  },
+  {
+   "clauses": 4,
+   "line": 37677,
+   "name": "Results.arithmetic_representations_de_rham",
+   "parts": null
+  },
+  {
+   "clauses": 4,
+   "line": 37681,
+   "name": "Results.weight_monodromy_theorem",
+   "parts": null
+  },
+  {
+   "clauses": 6,
+   "line": 37684,
+   "name": "Results.artin_type_implies_artin",
+   "parts": null
+  },
+  {
+   "clauses": 9,
+   "line": 37686,
+   "name": "Results.weights_zero_one_iff_abelian_varieties",
+   "parts": null
+  },
+  {
+   "clauses": 9,
+   "line": 37692,
+   "name": "Results.hasse_weil_smooth_proper",
+   "parts": null
+  },
+  {
+   "clauses": 62,
+   "line": 37699,
+   "name": "Results.section_conjecture_theorem",
+   "parts": null
+  },
+  {
+   "clauses": 12,
+   "line": 37725,
+   "name": "Results.p_curvature_theorem",
+   "parts": null
+  },
+  {
+   "clauses": null,
+   "line": 37730,
+   "name": "Results.ramanujan",
+   "parts": [
+    "ramanujan_selberg"
+   ]
+  },
+  {
+   "clauses": null,
+   "line": 37732,
+   "name": "Results.riemannForMotives",
+   "parts": [
+    "purity_and_riemann_hypothesis",
+    "galois_to_automorphic",
+    "hasse_weil_smooth_proper"
+   ]
+  },
+  {
+   "clauses": null,
+   "line": 37734,
+   "name": "Results.automorphyOfMotives",
+   "parts": [
+    "galois_to_automorphic",
+    "hasse_weil_smooth_proper"
+   ]
+  },
+  {
+   "clauses": null,
+   "line": 37736,
+   "name": "Results.grandRiemann",
+   "parts": [
+    "riemann_hypothesis_standard_and_pairs",
+    "riemann_hypothesis_automorphic_and_sato_tate"
+   ]
+  },
+  {
+   "clauses": null,
+   "line": 37738,
+   "name": "Results.eigenvalueOneQuarter",
+   "parts": [
+    "eigenvalue_one_quarter_implies_artin",
+    "artin_type_implies_artin"
+   ]
+  },
+  {
+   "clauses": 4,
+   "line": 37753,
+   "name": "Results.points_are_zeros_definition",
+   "parts": null
+  },
+  {
+   "clauses": 3,
+   "line": 37755,
+   "name": "Results.shtukas_definition",
+   "parts": null
+  },
+  {
+   "clauses": 2,
+   "line": 37757,
+   "name": "Results.periodRings",
+   "parts": null
+  },
+  {
+   "clauses": 5,
+   "line": 37770,
+   "name": "Results.arthurForm",
+   "parts": null
+  },
+  {
+   "clauses": 1,
+   "line": 37775,
+   "name": "Results.genericTempered",
+   "parts": null
+  }
+ ],
+ "title": "Verification files for Lean proofs of Langlands reciprocity for GLn and related results",
+ "updated": "2026-12-29 15:31 UTC",
+ "url": "https://math.mit.edu/~drew/gln/"
+}
