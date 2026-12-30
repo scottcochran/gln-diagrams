@@ -41,9 +41,13 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
   a field or constructor if a line of the owner's text has its last name among the words before the first `:`;
   `mk` is the constructor; `toX` is the way to a parent the `extends` clause names. `_proof_n` under any other
   owner is a proof, anything else an auxiliary. A name with a part `inst…` and no declared owner above it is an
-  instance Lean named: it is found on an `instance` line with no name, anywhere in the checkout and in the
-  namespace the name gives, whose type spells the name (the last part of each dotted or capitalised word, one-letter
-  words left out, a last word equal to the namespace optional). These are readings of names and text.
+  instance Lean named: it is looked for among the `instance` lines with no name, anywhere in the checkout, in the
+  namespace the name gives. A line spells the name **exactly** if the name is `inst` and the words of its type in
+  order: the last part of each word, capitalised, with the notation of `gln.NOTATION` written out (`ℝ` is `Real`),
+  and variables and the namespace's own last part in or out. It spells it **in order** if the first word follows
+  `inst` and the other words occur in the name in that order with letters between; such lines are used only
+  when no line is exact, and only the ones with the most words found. An instance is found when one line is
+  left. These are readings of names and text; an in-order match is the weaker.
 - **A proof names a declaration.** A word of the proof's text equal to the last part of the declaration's name.
 - **Generated proof.** A name of `comparator.json` ending `._proof_N`.
 - **File, line.** A `.lean` file git tracks, `Challenge.lean` apart; a newline.
@@ -67,7 +71,7 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 | T34 | the chains are not those of `CHAIN`; a gate's file, line, statement length or hash differs from `STATEMENTS`; the library's gates differ from `ABSENT`; what it takes to state a gate differs from `UNDER`; the line naming the next gate differs from `CALLS`; a gate the text names is not one reference below by the export |
 | T35 | for a first gate, the number of declarations needed to state it or the steps they reach differ from `UNDER`, the count at each step from `LEVELS`, the outline (step, name, the declaration it hangs under, file, what it needs) from the hash in `GATES`, the number a file declares under their own name from `PLACED`, the references the text names from `CITED`; the outline does not hang together from the gate, or disagrees with the count T33 draws |
 | T36 to T42 | each against its own module (`reading.py` draws them): what it takes to state the gate differs from `UNDER`; the declarations a file declares under their own name, or all of them, from `PLACED`; a declaration quoted differs from `STATEMENTS` in file, line, length or hash, or the declarations or their order are others; the library's part by first name part differs from `TOPS`, what the project refers to directly from `CITED`; a declaration is longer than the poster quotes |
-| T43 | for a first gate, the declarations with no line of their own under each kind differ from `COUNTS`; the totals (all, on a line, instances Lean named, instances found) from `TOTALS`; a declaration's kind, owner, file or line from the hash in `GATES`; the `instance` line found for an instance from `DIRECT` |
+| T43 | for a first gate, the declarations with no line of their own under each kind differ from `COUNTS`; the totals (all, on a line, instances Lean named, instances found) from `TOTALS`; a declaration's kind, owner, file or line from the hash in `GATES`; the `instance` line found for an instance, or whether it spells the name exactly or in order, from `DIRECT` |
 
 All posters fail on a pin or hash mismatch, on text that overlaps or leaves the canvas, on a character outside the
 embedded fonts, and on a link that is neither to an anchor the manifest lists, to the pinned commit, nor to one of

@@ -40,7 +40,7 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T35 | the project's part of a statement ends within ten steps, the library alone below | computed from `LEVELS` and the depth in `lean-gates.json` |
 | T36 to T42 | the first part of a library name is a namespace or a type, not a file of Mathlib; said on the poster as a limit | the counts are computed; `TOPS` |
 | T43 | Lean makes a `_proof_n` or auxiliary from its owner's text as it elaborates; marked as the poster's reading of the names | the counts are computed; `COUNTS` |
-| T43 | an instance not found is written with notation or takes in implicit arguments; a reading of why the rule misses, said as such | `TOTALS` records how many are found |
+| T43 | a name takes in arguments the text leaves implicit, which is why an instance line may spell it only in order; a reading, said as such, and the match is marked `in order:` | `TOTALS` records how many are exact, in order and not found; `DIRECT` each line |
 | T34 | every gate a proof's text names is one reference below by the export | checked for each step; `CALLS` |
 | T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |
 

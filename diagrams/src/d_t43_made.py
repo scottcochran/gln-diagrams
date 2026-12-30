@@ -54,56 +54,117 @@ COUNTS = {'ArtinAllFields.EF.heads': {'field': 21, 'constructor': 1, 'proof': 50
                             'auxiliary': 2,
                             'instance': 13,
                             'of an instance': 18}}
-# All of them; those put on a line of a file; the instances Lean named, and those whose line is found.
-TOTALS = (643, 141, 41, 25)
+# All of them; those put on a line of a file; the instances Lean named; those one line spells exactly; those one
+# line spells in order.
+TOTALS = (643, 141, 41, 33, 7)
 # The first twelve characters of the sha256 of each gate's rows (name, kind, owner, file, line).
-GATES = {'ArtinAllFields.EF.heads': '6968a993e193',
+GATES = {'ArtinAllFields.EF.heads': '7ff678b86942',
  'ArthurParameters.ramanujan_conjecture_arthur_form': '5fbf74a16c75',
  'ArthurParameters.generic_tempered_of_iwahori_fixed': '02d4b04e39e6',
  'PCurvatureTheory.grothendieck': '12269331dd93',
- 'MainClauses.ArithmeticGeometry.Ring.monodromy': '5853bcf09106',
- 'GaussianFoundations.Points.main': '1a6a98b81dcd',
- 'AbelianMotives.shtukas': 'ddde38c0926d'}
-# The `instance` line found for each instance Lean named: file, line.
-DIRECT = {'ArthurParameters.Chevalley.instMeasurableSpaceSpace': ('GaussianModel/ArthurParameters/Statement.lean', 47),
- 'ArthurParameters.Split.instMeasurableSpaceSpace': ('GaussianModel/ArthurParameters/Statement/Reductive.lean',
+ 'MainClauses.ArithmeticGeometry.Ring.monodromy': '6e5414cf34e1',
+ 'GaussianFoundations.Points.main': '952df48fb0b9',
+ 'AbelianMotives.shtukas': 'ee7b710bdb9b'}
+# The `instance` line found for each instance Lean named: how it spells the name, file, line.
+DIRECT = {'ArthurParameters.Chevalley.instMeasurableSpaceSpace': ('exactly',
+                                                         'GaussianModel/ArthurParameters/Statement.lean', 47),
+ 'ArthurParameters.Split.instMeasurableSpaceSpace': ('exactly',
+                                                     'GaussianModel/ArthurParameters/Statement/Reductive.lean',
                                                      56),
- 'GaussianFoundations.Class.instInfSet': ('GaussianModel/Foundations/Classes/GeneratedClasses.lean', 16),
- 'GaussianFoundations.Class.instPartialOrder': ('GaussianModel/Foundations/Classes/GeneratedClasses.lean', 13),
- 'GaussianFoundations.Class.instPreorder': ('GaussianModel/Foundations/LinearAlgebra/Homomorphisms.lean', 37),
- 'GaussianFoundations.Flag.instFunLikeMap': ('GaussianModel/Foundations/Flag/Defs.lean', 79),
- 'GaussianFoundations.Flag.instMetricSpaceSq': ('GaussianModel/Foundations/Motives/FlagGeometry/Defs.lean', 32),
- 'GaussianFoundations.Galois.SubField.instInfSet': ('GaussianModel/Foundations/Galois/Field.lean', 69),
- 'GaussianFoundations.Galois.SubField.instPartialOrder': ('GaussianModel/Foundations/Galois/Field.lean', 63),
- 'GaussianFoundations.Lin.Sub.instBoundedOrder': ('GaussianModel/Foundations/LinearAlgebra/Basic.lean', 127),
- 'GaussianFoundations.Lin.Sub.instLattice': ('GaussianModel/Foundations/LinearAlgebra/Basic.lean', 117),
- 'GaussianFoundations.Lin.Sub.instPartialOrder': ('GaussianModel/Foundations/LinearAlgebra/Basic.lean', 90),
- 'GaussianFoundations.Ranked.instRankLatticeSub': ('GaussianModel/Foundations/LinearAlgebra/Rank.lean', 33),
- 'LocalCorrespondence.LF.instMeasurableSpaceK': ('Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean',
+ 'GaussianFoundations.Class.instInfSet': ('exactly', 'GaussianModel/Foundations/Classes/GeneratedClasses.lean',
+                                          16),
+ 'GaussianFoundations.Class.instPartialOrder': ('exactly',
+                                                'GaussianModel/Foundations/Classes/GeneratedClasses.lean', 13),
+ 'GaussianFoundations.Class.instPreorder': ('exactly',
+                                            'GaussianModel/Foundations/LinearAlgebra/Homomorphisms.lean', 37),
+ 'GaussianFoundations.Flag.instFunLikeMap': ('exactly', 'GaussianModel/Foundations/Flag/Defs.lean', 79),
+ 'GaussianFoundations.Flag.instFunLikeReal': ('exactly', 'GaussianModel/Foundations/Flag/Defs.lean', 22),
+ 'GaussianFoundations.Flag.instIsFiniteMeasureProdRealJoint': ('in order',
+                                                               'GaussianModel/Foundations/Flag/JointLaw.lean',
+                                                               72),
+ 'GaussianFoundations.Flag.instIsFiniteMeasureRealLaw': ('in order', 'GaussianModel/Foundations/Flag/Defs.lean',
+                                                         40),
+ 'GaussianFoundations.Flag.instMetricSpaceSq': ('exactly',
+                                                'GaussianModel/Foundations/Motives/FlagGeometry/Defs.lean',
+                                                32),
+ 'GaussianFoundations.Flag.instSMulReal': ('exactly', 'GaussianModel/Foundations/Flag/MonotoneFunctions.lean',
+                                           144),
+ 'GaussianFoundations.Galois.SubField.instInfSet': ('exactly', 'GaussianModel/Foundations/Galois/Field.lean',
+                                                    69),
+ 'GaussianFoundations.Galois.SubField.instPartialOrder': ('exactly',
+                                                          'GaussianModel/Foundations/Galois/Field.lean', 63),
+ 'GaussianFoundations.Lin.Sub.instBoundedOrder': ('exactly',
+                                                  'GaussianModel/Foundations/LinearAlgebra/Basic.lean', 127),
+ 'GaussianFoundations.Lin.Sub.instLattice': ('exactly', 'GaussianModel/Foundations/LinearAlgebra/Basic.lean',
+                                             117),
+ 'GaussianFoundations.Lin.Sub.instPartialOrder': ('exactly',
+                                                  'GaussianModel/Foundations/LinearAlgebra/Basic.lean', 90),
+ 'GaussianFoundations.Lin.Sub.instSetLikeForallM': ('in order',
+                                                    'GaussianModel/Foundations/LinearAlgebra/Basic.lean', 86),
+ 'GaussianFoundations.Ranked.instRankLatticeSub': ('exactly',
+                                                   'GaussianModel/Foundations/LinearAlgebra/Rank.lean', 33),
+ 'GaussianFoundations.instLatticeSubtypeForallPRealMemSubmoduleGroup': ('in order',
+                                                                        'GaussianModel/Foundations/Defs/TensorSubobjectAxioms.lean',
+                                                                        40),
+ 'LocalCorrespondence.LF.instMeasurableSpaceK': ('exactly',
+                                                 'Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean',
                                                  20),
- 'LocalCorrespondence.instNumberFieldF': ('Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean',
+ 'LocalCorrespondence.instAddCommGroupV': ('exactly',
+                                           'Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean',
+                                           97),
+ 'LocalCorrespondence.instModuleComplexV': ('exactly',
+                                            'Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean',
+                                            98),
+ 'LocalCorrespondence.instNumberFieldF': ('exactly',
+                                          'Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean',
                                           12),
- 'PadicHodge.instAlgebraAcrisBcris': ('Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
+ 'PadicHodge.instAlgebraAcrisBcris': ('exactly',
+                                      'Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
                                       30),
- 'PadicHodge.instAlgebraAinfAcris': ('Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
+ 'PadicHodge.instAlgebraAinfAcris': ('exactly',
+                                     'Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
                                      24),
- 'PadicHodge.instAlgebraAinfAinfP': ('Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
+ 'PadicHodge.instAlgebraAinfAinfP': ('exactly',
+                                     'Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
                                      12),
- 'PadicHodge.instCommRingAcris': ('Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
+ 'PadicHodge.instAlgebraPadicIntAinfP': ('exactly',
+                                         'Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
+                                         13),
+ 'PadicHodge.instAlgebraPadicIntBcris': ('exactly',
+                                         'Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
+                                         33),
+ 'PadicHodge.instAwayAinfCastAinfP': ('in order',
+                                      'Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
+                                      15),
+ 'PadicHodge.instCommRingAcris': ('exactly',
+                                  'Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
                                   22),
- 'PadicHodge.instCommRingAinfP': ('Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
+ 'PadicHodge.instCommRingAinfP': ('exactly',
+                                  'Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
                                   11),
- 'PadicHodge.instCommRingBcris': ('Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
+ 'PadicHodge.instCommRingBcris': ('exactly',
+                                  'Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
                                   29),
- 'ShtukaTheory.AlgebraicPrime.instMeasureSpace': ('Motives/AbelianVarieties/Shtukas/PrimesAndReadings/AlgebraicPrimes.lean',
+ 'PadicHodge.instFactNotIsUnitPadicComplexIntegers₃Cast': ('in order',
+                                                           'Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean',
+                                                           88),
+ 'PadicHodge.instIsLocalizationAcrisMuMonBcris': ('in order',
+                                                  'Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean',
+                                                  31),
+ 'ShtukaTheory.AlgebraicPrime.instMeasureSpace': ('exactly',
+                                                  'Motives/AbelianVarieties/Shtukas/PrimesAndReadings/AlgebraicPrimes.lean',
                                                   54),
- 'ShtukaTheory.AlgebraicPrime.instSMulGalQ': ('Motives/AbelianVarieties/Shtukas/PrimesAndReadings/AlgebraicPrimes.lean',
+ 'ShtukaTheory.AlgebraicPrime.instSMulGalQ': ('exactly',
+                                              'Motives/AbelianVarieties/Shtukas/PrimesAndReadings/AlgebraicPrimes.lean',
                                               27),
- 'ShtukaTheory.instBorelSpaceGalQ': ('Motives/AbelianVarieties/Shtukas/PrimesAndReadings/AlgebraicPrimes.lean',
+ 'ShtukaTheory.Fibre.instAddCommGroupE': ('exactly', 'Motives/AbelianVarieties/Shtukas/Noise/Defs.lean', 91),
+ 'ShtukaTheory.instAdicPadicInt': ('exactly', 'Motives/AbelianVarieties/Shtukas/Fibre/Index.lean', 63),
+ 'ShtukaTheory.instBorelSpaceGalQ': ('exactly',
+                                     'Motives/AbelianVarieties/Shtukas/PrimesAndReadings/AlgebraicPrimes.lean',
                                      19),
- 'ShtukaTheory.instMeasurableSpaceGalQ': ('Motives/AbelianVarieties/Shtukas/PrimesAndReadings/AlgebraicPrimes.lean',
+ 'ShtukaTheory.instMeasurableSpaceGalQ': ('exactly',
+                                          'Motives/AbelianVarieties/Shtukas/PrimesAndReadings/AlgebraicPrimes.lean',
                                           18)}
-
 _INST = re.compile(r"inst[A-Z]")
 
 
@@ -121,7 +182,7 @@ def classify(r):
     ip = next((k for k, p in enumerate(parts) if _INST.match(p)), None)
     if ip is not None and (owner is None or len(owner.split(".")) <= ip):
         inst = ".".join(parts[:ip + 1])
-        found = gln.find_instance(inst)
+        _, found = gln.find_instance(inst)
         at = found[0][:2] if len(found) == 1 else (None, None)
         return ("instance" if name == inst else "of an instance"), inst, at[0], at[1]
     if owner is None:
@@ -167,11 +228,13 @@ def facts(bands):
             if kind in ("instance", "of an instance"):
                 insts[owner] = (path, line)
     every = [x for _, rows in bands for x in rows]
+    tiers = {k: gln.find_instance(k)[0] for k, v in insts.items() if v[1] is not None}
     totals = (len(every), sum(1 for x in every if x[4] is not None and x[1] not in ("instance", "of an instance")),
-              len(insts), sum(1 for v in insts.values() if v[1] is not None))
+              len(insts), sum(1 for t in tiers.values() if t == "exactly"),
+              sum(1 for t in tiers.values() if t == "in order"))
     digests = {gate: gating.digest([f"{r['name']} {kind} {owner} {path} {line}" for r, kind, owner, path, line in rows])
                for gate, rows in bands}
-    return counts, totals, digests, {k: v for k, v in sorted(insts.items()) if v[1] is not None}
+    return counts, totals, digests, {k: (tiers[k], *v) for k, v in sorted(insts.items()) if v[1] is not None}
 
 
 def check(GA, bands):
@@ -282,7 +345,7 @@ def build():
             elif inst:
                 at = direct.get(owner)
                 c.add(lib.render_line(x, ry, [(gln.fit(owner, OW - 16, S), "m",
-                                               "@" + gln.url(*at) if at else None)], S, "ink" if at else "muted"))
+                                               "@" + gln.url(*at[1:]) if at else None)], S, "ink" if at else "muted"))
             else:
                 bl = gln.read_block(made[0][2], owner)
                 c.add(lib.render_line(x, ry, [(gln.fit(owner, OW - 16, S), "m", "@" + gln.url(bl.path, bl.line))],
@@ -291,10 +354,12 @@ def build():
             if inst:
                 at = direct.get(owner)
                 if at:
-                    text = gln.source(at[0]).split("\n")[at[1] - 1].strip()
-                    segs.append((gln.fit(text, 560, S), "m", "@" + gln.url(*at)))
+                    text = gln.source(at[1]).split("\n")[at[2] - 1].strip()
+                    if at[0] == "in order":
+                        segs.append(("in order:  ", "r", None))
+                    segs.append((gln.fit(text, 520, S), "m", "@" + gln.url(*at[1:])))
                 else:
-                    segs.append(("no `instance` line spells this name", "r", None))
+                    segs.append(("no one `instance` line spells this name", "r", None))
             for r, kind, path, line in made:
                 if kind in ("field", "constructor", "parent", "for the type"):
                     segs.append(("  " if segs else "", "r", None))
@@ -330,12 +395,15 @@ def build():
         ]),
         ("Instances Lean named", "green", [
             f"{num(n_kind['instance'] + n_kind['of an instance'])} are instances with no name in the text, or "
-            f"proofs and auxiliaries under one: {totals[2]} instances in all. An instance is found when one "
-            "`instance` line of the whole checkout, in the namespace the name gives, has a type that spells the "
-            "name.",
-            f"**{totals[3]} of the {totals[2]} are found, each on one line**; the others are written with "
-            "notation or take in arguments the text leaves implicit, and the rule does not find them. The build "
-            "fails if a found line moves.",
+            f"proofs and auxiliaries under one: {totals[2]} instances in all. An instance is looked for among "
+            "the `instance` lines with no name of the whole checkout, in the namespace its name gives.",
+            f"**{totals[3]} are on one line whose type spells the name exactly** (notation such as `ℝ` written "
+            f"out, variables and the namespace's own name left out). **{totals[4]} more are on the one line "
+            "whose words occur in the name in order**, marked `in order:`; the name also takes in arguments the "
+            f"text leaves implicit. {totals[2] - totals[3] - totals[4]} "
+            + ("is" if totals[2] - totals[3] - totals[4] == 1 else "are")
+            + " on no one line by either rule. An in-order match is the poster's reading, weaker than an exact "
+            "one.",
         ]),
     ]
     h = max(c.card(0, 0, third, tt, bb, acc, draw=False, size=13.5) for tt, acc, bb in notes)

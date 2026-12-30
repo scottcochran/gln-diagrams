@@ -493,11 +493,19 @@ def read_decl(path, name):
 #   field      `Owner.x` where Owner is a `structure`, `class` or `inductive` and a line of its text introduces `x`:
 #              `x` among the words before the first `:` (after an opening bracket or `|`, if any).
 #   instance   a name whose part `inst…` follows no declared owner: an `instance` line with no name of its own,
-#              in the namespace the name gives, whose type spells the name: `inst` followed by the last part of
-#              each dotted word of the type, capitalised, leaving out undotted words that begin in lower case
-#              or are one letter (variables); a last word equal to the last part of the namespace may be left out, as Lean leaves
-#              it out. A type written with notation, or one whose name takes in arguments the text leaves
-#              implicit, does not spell its name and is not found.
+#              anywhere in the checkout, in the namespace the name gives. The words of the line's type (up to
+#              `:=` or `where`, on that line) are the last part of each dotted word, capitalised, after the
+#              notation of NOTATION is written out. A word is optional if it is undotted and begins in lower
+#              case or is one letter (a variable), or if it is the last part of the namespace (Lean leaves that
+#              out). The line spells the name **exactly** if the name is `inst` and the words in order, optional
+#              ones in or out. It spells it **in order** if the first word follows `inst` and the other words
+#              that are not optional occur in the name in that order, with other letters between: a name takes
+#              in arguments the text leaves implicit (`Real`, `Forall`, `Cast`, a base ring), and those the
+#              text cannot spell. In-order lines are looked at only when no line is exact, and of those only
+#              the lines with the most words found in order are kept.
+
+NOTATION = [(r"ℤ_\[[^\]]*\]", "PadicInt"), (r"ℚ_\[[^\]]*\]", "Padic"), ("ℝ", "Real"), ("ℂ", "Complex"), ("ℚ", "Rat"),
+            ("ℤ", "Int"), ("ℕ", "Nat")]
 
 _FIELD_WORD = re.compile(r"[^\s:(){}\[\],|⟨⟩]+")
 _UNNAMED = re.compile(r"(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|scoped|local)\s+)*instance\b"
@@ -516,16 +524,48 @@ def field_line(lines, name):
     return None
 
 
-def instance_spelling(line, space=""):
-    """The names the type of an unnamed `instance` line may spell in the namespace `space`, by the rule above."""
+def instance_words(line, space=""):
+    """The words of the type of an unnamed `instance` line, each with whether it is optional, by the rule above."""
     head = re.split(r":=|(?<![\w'])where(?![\w'])", _UNNAMED.match(line).group(1), maxsplit=1)[0]
     ty = split_top(head, ":")[-1]
-    words = re.findall(_IDENT, ty)
-    keep = [w.split(".")[-1] for w in words if "." in w or not (w[0].islower() or len(w) == 1)]
-    out = ["inst" + "".join(w[:1].upper() + w[1:] for w in keep)]
-    if len(keep) > 1 and (space == "*" or keep[-1] == space.rpartition(".")[2]):
-        out.append("inst" + "".join(w[:1].upper() + w[1:] for w in keep[:-1]))
+    for pat, word in NOTATION:
+        ty = re.sub(pat, f" {word} ", ty)
+    last = space.rpartition(".")[2]
+    out = []
+    for w in re.findall(_IDENT, ty):
+        part = w.split(".")[-1]
+        out.append((part[:1].upper() + part[1:],
+                    ("." not in w and (w[0].islower() or len(w) == 1)) or part == last))
     return out
+
+
+def _spells(words, rest):
+    """Whether `rest` is the words in order, optional ones in or out."""
+    if not words:
+        return rest == ""
+    w, optional = words[0]
+    return (rest.startswith(w) and _spells(words[1:], rest[len(w):])) or (optional and _spells(words[1:], rest))
+
+
+def _in_order(words, rest):
+    """How many of the words occur in `rest` in order, the first at its start; 0 if one that is not optional
+    does not."""
+    need = [w for w, optional in words if not optional]
+    if not need or not rest.startswith(need[0]):
+        return 0
+    pos, n, first = 0, 0, True
+    for w, optional in words:
+        if optional and (first or len(w) == 1):                # a one-letter word would be found in any name
+            continue
+        k = 0 if first else rest.find(w, pos)
+        if k < 0:
+            if not optional:
+                return 0
+            continue
+        first = False
+        pos = k + len(w)
+        n += 1
+    return n
 
 
 _UNNAMED_LINES = None
@@ -552,7 +592,8 @@ def _unnamed_in(path):
 
 
 def find_instance(name):
-    """The unnamed instance lines of the checkout that spell `name` in its namespace: [(path, line, text)]."""
+    """The unnamed instance lines of the checkout that spell `name` in its namespace: ("exactly" or "in order",
+    [(path, line, text)]); (None, []) if no line does."""
     global _UNNAMED_LINES
     if _UNNAMED_LINES is None:
         _UNNAMED_LINES = {}
@@ -560,11 +601,20 @@ def find_instance(name):
         for row in _git("grep", "-n", "-E", pat, GLN_COMMIT, "--", "*.lean").split("\n"):
             if row:
                 _, path, _, text = row.split(":", 3)
-                for sp in instance_spelling(text, "*"):
-                    _UNNAMED_LINES.setdefault(sp, set()).add(path)
-    space, last = name.rpartition(".")[0], name.rpartition(".")[2]
-    return [(path, i, ln) for path in sorted(_UNNAMED_LINES.get(last, ()))
-            for i, ns, ln in _unnamed_in(path) if ns == space and last in instance_spelling(ln, ns)]
+                need = [w for w, optional in instance_words(text) if not optional]
+                if need:
+                    _UNNAMED_LINES.setdefault(need[0], set()).add(path)
+    space, _, last = name.rpartition(".")
+    rest = last[4:]
+    paths = sorted({p for k, ps in _UNNAMED_LINES.items() if rest.startswith(k) for p in ps})
+    lines = [(path, i, ln, instance_words(ln, ns)) for path in paths for i, ns, ln in _unnamed_in(path)
+             if ns == space]
+    exact = [(path, i, ln) for path, i, ln, words in lines if _spells(words, rest)]
+    if exact:
+        return "exactly", exact
+    scored = [(_in_order(words, rest), path, i, ln) for path, i, ln, words in lines]
+    best = max((x[0] for x in scored), default=0)
+    return ("in order", [x[1:] for x in scored if x[0] == best]) if best else (None, [])
 
 
 def defined_at(g, name):

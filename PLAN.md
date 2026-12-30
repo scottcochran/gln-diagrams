@@ -62,6 +62,11 @@ T43, the declarations with no line of their own: all 643 under the first gates p
 rules on names and text (126 fields and constructors and 15 ways to a parent on a line, 269 proofs and 20
 auxiliaries under a declaration, 208 instances Lean named and what is under them, 5 made for a type). 48 posters.
 
+## Done (2026-12-30, T43 reworked)
+
+The instances not found: the rule for an instance Lean named now writes notation out, lets the namespace's own
+name drop anywhere, and falls back to words in order. T43 finds 40 of the 41 (33 exactly, 7 in order); it found 25.
+
 ## Decided
 
 - **To state is not to prove.** What it takes to state a gate follows types everywhere and values except those
@@ -92,9 +97,9 @@ auxiliaries under a declaration, 208 instances Lean named and what is under them
 - **The definitions interpreted.** T36 to T42 quote the text a first gate is stated in and say nothing of what
   it means: no poster sets a definition beside the mathematics it is named for. The library's part is counted by
   the first part of each name; Mathlib's sources are not read, and the export does not say which file a name is in.
-- **The instances not found.** T43 finds the line of 25 of the 41 instances Lean named under the first gates;
-  the other 16 are written with notation or take in implicit arguments, and no rule reads those. Which part of an
-  owner's text a `_proof_n` is, only Lean can say: nothing is built here.
+- **What only Lean can say.** One instance of the 41 under the first gates is on no line by T43's rules
+  (`PadicHodge.instIsAdicComplete…`: its name orders the arguments as the class does, not as the text). Which
+  part of an owner's text a `_proof_n` is, and whether an in-order match is right, would need Lean built.
 - **A second reading of the export.** gln publishes no build cache, so T1 has nothing to be cross-checked
   against, as `proof-posters:extracting-lean-deps` asks. The export's declaration records are counted as the
   page counts them; the references are this repository's reading alone.
