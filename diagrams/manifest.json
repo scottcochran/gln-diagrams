@@ -471,5 +471,15 @@
   "links": 0,
   "links_out": 109,
   "links_ext": 0
+ },
+ "T32": {
+  "file": "T32-gates-2026.12.30.svg",
+  "title": "What the gates say: the 9 gates 23 theorems share, and the other first gates, as their files state them",
+  "cards": 0,
+  "arrows": 8,
+  "anchors": [],
+  "links": 0,
+  "links_out": 12,
+  "links_ext": 0
  }
 }

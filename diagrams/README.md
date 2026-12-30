@@ -25,6 +25,11 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 - **Declaration of `Challenge.lean`.** A line at column 0 starting, after attributes and modifiers, with `def`,
   `abbrev`, `theorem`, `lemma`, `structure`, `class`, `inductive`, `instance`, `opaque` or `axiom`. Its name is
   prefixed by the namespaces open at that line. Declarations inside `mutual` or made by macros are not seen.
+- **Declaration of a library file, and its statement.** The file is read from git at the pinned commit. The
+  declaration is found by the rule above and runs through the indented lines that follow. Its statement is the
+  text before the first `:=` outside brackets that is not a `let`'s (a `:=` with a `let` since the previous one);
+  the rest is its proof. Variables and notation in force are not part of the text.
+- **A proof names a declaration.** A word of the proof's text equal to the last part of the declaration's name.
 - **Generated proof.** A name of `comparator.json` ending `._proof_N`.
 - **File, line.** A `.lean` file git tracks, `Challenge.lean` apart; a newline.
 - **Import.** A line `import M`, with any of `public`, `meta`, `private`, `all`.
@@ -42,6 +47,7 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 | T1, F1 | `lean-uses.json` does not hash to `USES_SHA256`; its export's two sha256 values, lines or declaration records are not the page's; it was read at other commits than the pins |
 | T2 to T30 | each trace poster against its own module: what lies under the theorem differs from `UNDER`, or from T1's file; its own references differ from `DIRECT`, `CITED`; the route or the chain of gates differs from `ROUTE`, `CHAIN`, or the route is not a shortest way to the chain's head; the largest gates differ from `GATES`; the levels differ from `LEVELS`, `MIDDLE`; the directories differ from `DIRECTORIES` or do not add up; the poster's id is not the theorem's; (T2) the placement check differs from `PLACED`, the first gates from `FIRST_GATE`; the theorems sharing the common first gate are not exactly those of T1's common body; `lean-traces.json` does not hash to `TRACE_SHA256` or is of another export or commit |
 | T31 | the chains of gates, or the theorems that share each, differ from `CHAINS`; a theorem's own way into a chain differs from `ENTRIES`; a route's length or a depth differs from `ROUTES`, `DEPTHS`; a theorem's main directory is not `GaussianModel` and not in `TOP_DIRECTORY`; the theorems on the most shared chain are not those of T1's common body; a theorem's chain does not end with the chain it is drawn under; the number of traces differs from `N_THEOREMS` |
+| T32 | a gate's file, line, number of statement lines or the hash of its statement differs from `STATEMENTS`, or the gates drawn are others; the line of a proof that names the next gate differs from `CALLS`; the shared chain is not `N_SHARED` gates; a gate is not declared with `theorem`; the text (the proof names the next gate) and the export (the next gate is one reference below) disagree |
 
 All posters fail on a pin or hash mismatch, on text that overlaps or leaves the canvas, on a character outside the
 embedded fonts, and on a link that is neither to an anchor the manifest lists, to the pinned commit, nor to one of
@@ -58,6 +64,8 @@ the two pages.
 - Any proof. T1 reads which constants the export's terms mention (`tools/lean-deps`); it runs no kernel, and a
   term can mention what it does not need. There is one reading of the export, with no second source to check it
   against, apart from the reach among the 29 theorems, which the sources bear out.
+- What a gate's statement means. T32 quotes statements and does not open the names in them or the variables
+  they use.
 - What a proof needs. T2's gates (dominators of the reference graph, `tools/lean-deps/dom.c`) say through which
   declarations every chain of references passes, not what the argument uses.
 - Where a declaration is. T2 finds a declaration's file from its name (`tools/lean-deps/trace.py`); the rule is

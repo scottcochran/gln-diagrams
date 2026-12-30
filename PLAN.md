@@ -31,6 +31,11 @@ T31, the traces side by side: one row per theorem and the six chains of gates, e
 in the same nine gates; `arthurForm` and `genericTempered` share 23; four chains belong to one theorem each.
 36 posters.
 
+## Done (2026-12-30, T32)
+
+T32, what the gates say: the nine shared gates and the six other first gates, quoted from their files at the pin
+by a new rule for reading a declaration's statement. 37 posters.
+
 ## Decided
 
 - **One module per trace, written by a tool.** `tools/lean-deps/record-traces.py` writes the 29 modules from
@@ -55,8 +60,9 @@ in the same nine gates; `arthurForm` and `genericTempered` share 23; four chains
 
 ## Not done
 
-- **What is behind the gates.** The traces name `ArtinAllFields.EF.heads` and the chain below it and stop: no
-  poster reads those statements.
+- **What the gates' statements mean.** T32 quotes the statements of the shared chain's nine gates and of the
+  other first gates. It does not open the names they are written in (`ArtinGalois.Head.Main`, `EF.Head`,
+  `HasVectors`, …), nor the gates of the other five chains below their first.
 - **A second reading of the export.** gln publishes no build cache, so T1 has nothing to be cross-checked
   against, as `proof-posters:extracting-lean-deps` asks. The export's declaration records are counted as the
   page counts them; the references are this repository's reading alone.

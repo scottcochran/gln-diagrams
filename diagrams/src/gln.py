@@ -403,6 +403,50 @@ def load_traces(g):
     return t
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Reading one declaration of a library file as text.
+#
+# The rule: the file is read at GLN_COMMIT from git, not from the working tree. The declaration is found by
+# read_challenge's rule (a keyword at column 0, its name prefixed by the namespaces open there). It runs from
+# that line through the indented lines that follow. Its statement is the text before the first `:=` outside
+# brackets that does not belong to a `let` (a `:=` with a `let` since the previous one, or since the start, is the
+# let's own); the rest is its proof. Variables the statement uses (`variable` lines above it) and the notation in
+# force are not part of the text, so a statement quoted this way is the author's line, not a closed proposition.
+
+_SOURCES = {}
+
+
+def source(path):
+    """The text of a file of the checkout at GLN_COMMIT."""
+    if path not in _SOURCES:
+        _SOURCES[path] = _git("show", f"{GLN_COMMIT}:{path}")
+    return _SOURCES[path]
+
+
+def read_decl(path, name):
+    """The declaration `name` of the file `path`: its line, its last line, its kind, the lines of its statement
+    and the lines of its proof (the first of which is what follows `:=` on the statement's last line)."""
+    text = source(path)
+    found = read_challenge(text).decls.get(name)
+    if not found:
+        raise ValueError(f"{path} does not declare {name} by the rule for declarations")
+    lines = text.split("\n")
+    i = found[0] - 1
+    j = i + 1
+    while j < len(lines) and lines[j].startswith(" "):
+        j += 1
+    parts = split_top("\n".join(lines[i:j]), ":=")
+    k = 1
+    while k < len(parts) and re.search(r"(?<![\w'])let(?![\w'])", parts[k - 1]):
+        k += 1                                              # that `:=` is a let's
+    if k >= len(parts):
+        raise ValueError(f"{path}:{found[0]}: {name} has no `:=` that ends its statement")
+    statement = ":=".join(parts[:k]).rstrip().split("\n")
+    proof = ":=".join(parts[k:]).split("\n")
+    return types.SimpleNamespace(path=path, line=found[0], end=j, kind=found[1], statement=statement,
+                                 proof=proof, proof_line=found[0] + len(statement) - 1)
+
+
 def defined_at(g, name):
     """The line of Challenge.lean where a qualified name is declared, by read_challenge's rule, or None."""
     d = g.challenge.decls.get(name)

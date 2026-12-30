@@ -27,7 +27,7 @@ expected_names = ["EXPECTED", "CITES", "COUNTS", "VERDICTS", "AGREEMENT", "ABSEN
                   "HEAVIEST", "UNREACHED", "N_THEOREMS", "N_CLAUSES", "N_DECLARED", "N_NAMES", "N_ROOTS",
                   "N_SELF_CONTAINED", "LINES_GAP", "PERCENT", "AXIOMS", "CLOSURE", "REACHES", "SHARED", "CORE", "SMALL",
                   "N_UNREACHED", "THEOREM", "UNDER", "DIRECT", "ROUTE", "CHAIN", "GATES", "LEVELS", "DIRECTORIES", "PLACED", "CITED", "MIDDLE",
-                  "FIRST_GATE", "CHAINS", "ENTRIES", "ROUTES", "DEPTHS", "TOP_DIRECTORY"]
+                  "FIRST_GATE", "CHAINS", "ENTRIES", "ROUTES", "DEPTHS", "TOP_DIRECTORY", "STATEMENTS", "CALLS", "N_SHARED"]
 # A change to these makes a release MINOR: the arrows of R1, and the verdicts of the checks.
 minor_names = ["EXPECTED", "CITES", "VERDICTS", "REACHES", "SHARED", "ROUTE", "CHAIN"]
 

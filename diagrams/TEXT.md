@@ -4,7 +4,7 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 
 | Kind | Here | How to tell |
 |---|---|---|
-| Quoted | theorem names, clause text (R2), the five lines of `new_file` (F2), two tool messages (`declined: …`, F1) | in the code face, linked to the file at the pinned commit; cut with ` …` |
+| Quoted | theorem names, clause text (R2), the five lines of `new_file` (F2), two tool messages (`declined: …`, F1), the statements of 15 gates and the proof lines that name the next gate (T32) | in the code face, linked to the file at the pinned commit; cut with ` …` |
 | Computed | every count, line number, hash, time, verdict, size | a template filled from the sources at build time |
 | Framing | titles, legends, how-to-read notes, the caveat that no Lean was built | the poster's voice |
 | Interpretation | see below | the poster's voice, in a grey or amber card, guarded |
@@ -31,6 +31,8 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T2 to T30 | how many theorems the proof cites, and how many of them have nine tenths of everything beneath | `CITED` |
 | T31 | the shared chain is one part of the library that 23 theorems rest on; marked as the poster's reading | `CHAINS`, compared with T1's closures |
 | T31 | the strips are nearly the same where what lies under the theorems is nearly the same | drawn from the levels; the exceptions are computed from `DEPTHS` |
+| T32 | a gate whose statement is only names is where a headline statement is put together; marked as the poster's reading | the count is computed from the quoted text |
+| T32 | text and export agree on which gates refer to the next directly | `CALLS`, compared with the distances of `lean-traces.json` |
 | T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |
 
 ## Inferred relations
