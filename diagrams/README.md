@@ -52,6 +52,11 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
   last part, capitalised, of a declaration the export says the instance's type mentions. An instance on no line
   by the text is found by the export when exactly one unnamed line of its namespace begins with its class and is
   borne out. Necessary for the line to be the instance, not sufficient.
+- **A reading is tied to its lines** (T45 to T51; `interpreting.py` for T46 to T51). A reading is a sentence
+  written by hand for a run of lines of one declaration, with pieces of Lean it quotes. The rule checks only
+  that each piece occurs in those lines, that the readings of a declaration cover its lines once and in order,
+  and that the declaration's text has the recorded hash. It does not check that the sentence is true. A
+  declaration two gates share is read on one poster and named on the other (`READ_IN`), with the same record.
 - **A proof names a declaration.** A word of the proof's text equal to the last part of the declaration's name.
 - **Generated proof.** A name of `comparator.json` ending `._proof_N`.
 - **File, line.** A `.lean` file git tracks, `Challenge.lean` apart; a newline.
@@ -78,6 +83,7 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 | T43 | for a first gate, the declarations with no line of their own under each kind differ from `COUNTS`; the totals (all, on a line, instances Lean named, instances found) from `TOTALS`; a declaration's kind, owner, file or line from the hash in `GATES`; the `instance` line found for an instance, or whether it spells the name exactly or in order, from `DIRECT` |
 | T44 | how the instances' lines are found (exactly, in order, by the export) differs from `COUNTS`; the line found by the export alone from `DIRECT`; the lines found and those the export bears out from `CITED`, or a line found has a word the export does not say the instance's type mentions; the generated proofs by what their statements mention from `TOTALS`; a proof's mentions, or which of them its owner's text names, from the hash in `GATES` |
 | T45 | a declaration read differs from `STATEMENTS` in file, line, length or hash (then every reading in `READING` is re-read before the new text is recorded); a reading quotes a piece of Lean that is not in the lines it reads, or the readings do not cover each line once in order; the gate no longer states `Grothendieck` alone; the theorem's clauses or the statement's place among them differ from `CITED`; the declarations and lines quoted for the first gates differ from `COUNTS` |
+| T46 to T51 | each against its own module (`interpreting.py` draws them): the gate's statement or a declaration quoted for it differs from `STATEMENTS` in file, line, length or hash, or the declarations are others (then every reading of that text in `READING` is re-read before the new text is recorded); a declaration has no reading and is not in `READ_IN`, or is read that is not quoted; a reading has no quoted piece or no text, quotes a piece of Lean that is not in the lines it reads, or the readings do not cover each line once in order; a declaration in `READ_IN` has another record on the poster named, or no reading there; the declarations quoted, their lines, those read elsewhere and the readings differ from `COUNTS` |
 
 All posters fail on a pin or hash mismatch, on text that overlaps or leaves the canvas, on a character outside the
 embedded fonts, and on a link that is neither to an anchor the manifest lists, to the pinned commit, nor to one of
@@ -96,7 +102,7 @@ the two pages.
   against, apart from the reach among the 29 theorems, which the sources bear out.
 - What a gate's statement means. T32 and T34 quote statements; T33 opens the names of fifteen of them one step
   and counts what it takes to state each; T35 names every declaration of the project under seven of them and T36 to T42 quote them. T43 puts the ones with no line of their own under what makes them, by name, and T44 sets the export beside
-  that; which words of an owner's text a `_proof_n` comes from is not read by anything here. T45 says what three definitions mean, in the poster's own words, checked by no one. No other poster says what
+  that; which words of an owner's text a `_proof_n` comes from is not read by anything here. T45 to T51 say what the declarations under the seven first gates mean, in the posters' own words, checked by no one who knows the mathematics; T50 and T51 say the form of a line more often than its meaning. No other poster says what
   a definition means; the library's part is counted by name, not read; the variables and notation a statement
   uses are not shown.
 - What a proof needs. T2's gates (dominators of the reference graph, `tools/lean-deps/dom.c`) say through which
@@ -127,6 +133,7 @@ python3 tools/scan-tree.py        # does the tree file still hold?
 | `src/lib.py`, `src/metrics.py`, `src/fonts/` | the drawing library and fonts, from riemann-diagrams; `tools/build-fonts.py` (also from there) rebuilt the fonts with eighteen more characters that the text quoted in T34 and T36 to T42 uses |
 | `src/gating.py` | what T33 and T34 share |
 | `src/reading.py` | what T36 to T42 share; their modules are written by `tools/lean-deps/record-readings.py` |
+| `src/interpreting.py` | what T46 to T51 share: the checks of a reading against its lines, and the drawing; the readings themselves are written by hand in each module |
 | `src/lean-gates.json` | what each gate's statement mentions and what it takes to state it, by `tools/lean-deps/gates.py`; pinned by `GATES_SHA256` |
 | `src/d_<id>_<slug>.py` | one poster each |
 | `manifest.json` | every poster's anchors and counts: the registry of links between posters |

@@ -611,5 +611,65 @@
   "links": 0,
   "links_out": 3,
   "links_ext": 0
+ },
+ "T46": {
+  "file": "T46-meant-heads-2026.12.30.svg",
+  "title": "A statement interpreted: `heads`, its 132 declarations each beside a reading",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 8,
+  "links_ext": 0
+ },
+ "T47": {
+  "file": "T47-meant-arthur-2026.12.30.svg",
+  "title": "A statement interpreted: `ramanujan_conjecture_arthur_form`, its 31 declarations each beside a reading",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 1,
+  "links_ext": 0
+ },
+ "T48": {
+  "file": "T48-meant-generic-2026.12.30.svg",
+  "title": "A statement interpreted: `generic_tempered_of_iwahori_fixed`, its 29 declarations each beside a reading",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 1,
+  "links_ext": 0
+ },
+ "T49": {
+  "file": "T49-meant-monodromy-2026.12.30.svg",
+  "title": "A statement interpreted: `monodromy`, its 57 declarations each beside a reading",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 1,
+  "links_ext": 0
+ },
+ "T50": {
+  "file": "T50-meant-points-2026.12.30.svg",
+  "title": "A statement interpreted: `main`, its 60 declarations each beside a reading",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 1,
+  "links_ext": 0
+ },
+ "T51": {
+  "file": "T51-meant-shtukas-2026.12.30.svg",
+  "title": "A statement interpreted: `shtukas`, its 143 declarations each beside a reading",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 1,
+  "links_ext": 0
  }
 }

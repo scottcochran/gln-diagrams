@@ -80,6 +80,13 @@ T45, one statement interpreted: each line of the three declarations `PCurvatureT
 beside the poster's own reading; what `higher` computes; the statement beside the conjecture it is named for.
 50 posters.
 
+## Done (2026-12-30, T46 to T51)
+
+T46 to T51, the other six statements interpreted: every line of the 452 declarations the other six first gates
+are stated in (1,649 lines) beside the poster's own reading, 683 readings; 31 declarations two gates share are
+read once and named on the other poster (`READ_IN`). `interpreting.py` checks each reading against its lines.
+T45's third band now names the poster each gate is read on. 56 posters.
+
 ## Decided
 
 - **A reading is the poster's, tied to its text.** An interpretation of Lean text is written by hand in the
@@ -114,9 +121,10 @@ beside the poster's own reading; what `higher` computes; the statement beside th
 
 ## Not done
 
-- **The other six statements interpreted.** T45 reads one statement, `PCurvatureTheory.Grothendieck`, by
-  hand: 3 declarations. The other first gates are stated in 29 to 143 declarations each and are not read; nor is
-  T45's reading checked by anyone who knows the mathematics.
+- **The readings checked.** T45 to T51 are written by hand and checked by no one who knows the mathematics; the
+  build guards only that a reading stays beside the text it was written for. T50 and T51 read a setting that is
+  the repository's own and say the form of a line more often than its meaning. A name of the library, or of
+  the project outside a gate's tree, is read as its name suggests and not opened.
 - **Mathlib read.** The library's part of a statement is counted by the first part of each name; Mathlib's
   sources are not read, and the export does not say which file a name is in.
 - **Lean built.** T44 reads the export a second way and stops there: that a line is an instance, and which

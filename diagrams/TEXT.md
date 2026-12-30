@@ -46,6 +46,12 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T45 | every sentence on the right of band 1 (`READING`): a paraphrase of the Lean lines beside it | the lines it reads by number, the pieces of Lean it quotes (each must be in those lines), the hash of each declaration in `STATEMENTS` |
 | T45 | `higher q A n` is qⁿ times the matrix of the n-th derivative on solutions; `ZeroCurvature` at a prime is the vanishing of the p-curvature: the poster's own derivation, said to be so | the three terms of the recurrence are quoted pieces of line 3 of `higher`; nothing checks the algebra |
 | T45 | the usual statement of Grothendieck's p-curvature conjecture, from no source read at build time, and where the text has its shape and where it is specific; the poster says it does not claim equivalence | `STATEMENTS` (a change of text stops the build) |
+| T45 | the other six first gates are each read on a poster of its own | `READ_ON` names the posters; the links must land (`check-links.py`) |
+| T46 to T51 | every sentence beside a quoted line (`READING`), 683 in all: a paraphrase of the Lean lines beside it, written by hand and checked by no one who knows the mathematics | the lines it reads by number, the pieces of Lean it quotes (each must be in those lines), the hash of each declaration in `STATEMENTS` |
+| T46 to T51 | the three cards under the gate's statement (`SUMMARY`): what the statement says as a whole, what it rests on, what the reading cannot say | `STATEMENTS` (a change of any text read stops the build); nothing checks the summary against the readings |
+| T46 | a sentence that begins "The poster reads:" infers what a name stands for from how the text uses it | the lines it reads; marked where it stands |
+| T50, T51 | the setting is the repository's own: a reading says the form of a line (a structure with these fields, an equation between these terms) and names what it does not open | the same guards; said on the poster as a limit |
+| T46 to T51 | a name of the library, or of the project outside the gate's tree, is read as its name suggests and not opened | none; said in the card "What a reading leaves out" |
 | T34 | every gate a proof's text names is one reference below by the export | checked for each step; `CALLS` |
 | T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |
 

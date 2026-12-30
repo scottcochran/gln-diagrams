@@ -38,6 +38,8 @@ COUNTS = {"ArtinAllFields.EF.heads": (132, 347),
  "MainClauses.ArithmeticGeometry.Ring.monodromy": (57, 154),
  "GaussianFoundations.Points.main": (60, 309),
  "AbelianMotives.shtukas": (143, 651)}
+# The poster on which each first gate is read, in the order of COUNTS; this one is read here.
+READ_ON = ["T46", "T47", "T48", None, "T49", "T50", "T51"]
 # The clauses of the theorem of `Results` above the gate, and which of them is the statement read here.
 CITED = (12, 6)
 
@@ -209,7 +211,7 @@ def build():
     y += h + 34
 
     # ---- band 3: the others
-    y += c.heading(X0, y, "3. Why this one, and not the other six")
+    y += c.heading(X0, y, "3. The other six: each read on a poster of its own")
     c.text(X0, y + 4, "first gate", 12.5, "muted")
     c.text(X0 + 900, y + 4, "declarations it is stated in, as `T36` to `T42` quote them", 12.5, "muted")
     c.text(X0 + 2100, y + 4, "lines", 12.5, "muted", anchor="end")
@@ -220,13 +222,14 @@ def build():
         c.add(lib.render_line(X0, y + 13, [(gate, "mb" if here else "m", None)], 12.5, "ink"))
         gln.bar(c, X0 + 900, y + 1, max(3.0, 900 * nd / top), 15, [(nd, "amber" if here else "grey")])
         c.text(X0 + 900 + max(3.0, 900 * nd / top) + 8, y + 13, num(nd) + (" · read here" if here else
-               f" · quoted in `T{36 + k}`"), 12.5, "ink")
+               f" · quoted in `T{36 + k}` · read in `{READ_ON[k]}`"), 12.5, "ink")
         c.text(X0 + 2100, y + 13, num(nl), 12.5, "ink", anchor="end")
         y += 24
     y += 10
     y += c.para(X0, y, WW, "A reading of this kind is written by hand and re-read by hand whenever the text "
-                "changes. For three declarations that is a page; for the others it is a study of each, and none "
-                "is attempted. The poster does not say the others cannot be read: it says no one has, here.",
+                "changes. For three declarations that is a page, with the algebra worked out in band 2; for the "
+                "others it is a poster each, one reading for a declaration or a part of one, and where the "
+                "setting is the repository's own the reading says the form of a line and no more.",
                 13.5, "muted") + 26
 
     # ---- how to read

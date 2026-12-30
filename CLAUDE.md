@@ -46,4 +46,6 @@ The method is the `proof-posters` plugin of riemann-diagrams (`.claude/settings.
 
 The trace posters T2 to T30 share `diagrams/src/tracing.py`; each has a module of recorded expectations written
 by `tools/lean-deps/record-traces.py`, which is run only after `lean-traces.json` is rebuilt on purpose. T36 to T42 share `diagrams/src/reading.py` in the
-same way, with `tools/lean-deps/record-readings.py` and `lean-gates.json`.
+same way, with `tools/lean-deps/record-readings.py` and `lean-gates.json`. T46 to T51 share `diagrams/src/interpreting.py`; their
+readings are written by hand, and a change of the text a reading is beside means re-reading it, not re-recording
+the hash alone.
