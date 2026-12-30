@@ -109,8 +109,17 @@ def check(g, rows):
                          f"the page says {r['percent']}%, PERCENT says {PERCENT}")
 
 
+def lb_tag(g):
+    return g.page["library"]["mathlib"]
+
+
 def build():
     g = gln.load()
+    tagged = gln.load_library(g, gln.load_gates(g, gln.load_traces(g)))["mathlib_tag"]
+    if tagged["tag"] != lb_tag(g) or tagged["commit"] != g.mathlib_rev:
+        raise ValueError(f"F1: the tag {tagged['tag']} of mathlib4 was {tagged['commit']} when lean-library.json was "
+                         f"made; the page names {lb_tag(g)} and lakefile.toml pins {g.mathlib_rev}: re-read the "
+                         "amber card of band 3")
     rows = compare(g)
     check(g, rows)
     gln.load_uses(g)        # stops unless the export T1 read has the page's checksums, lines and declarations
@@ -242,9 +251,10 @@ def build():
         "inference, not something the page says.",
         "**How this checkout counts**: a file is a `.lean` file git tracks, `Challenge.lean` apart; a line is a "
         f"newline. The clause counts are by this poster's own rule, {gln.LEXICAL}.",
-        f"**Not compared**: the page's Mathlib is the tag {lb['mathlib']}, the checkout's `lakefile.toml` pins the "
-        f"revision {gln.short(g.mathlib_rev)}, and nothing here says they are the same commit. No check was run "
-        "again.",
+        f"**Compared once**: the page's Mathlib is the tag {lb['mathlib']}, the checkout's `lakefile.toml` pins "
+        f"the revision {gln.short(g.mathlib_rev)}. `git ls-remote` gave {gln.short(tagged['commit'])} for the tag "
+        f"`{tagged['tag']}` of mathlib4 when `lean-library.json` was made (`T53`): the same commit. A tag can be "
+        "moved; the build does not ask again. No check was run again.",
         f"**The export**: downloaded and read for T1, not checked. Its two sha256 values, its {num(ex['lines'])} "
         f"lines and its {num(ex['declarations'])} declarations are as the page states, or the build fails.",
     ], accent="amber", h=th, size=13.5)

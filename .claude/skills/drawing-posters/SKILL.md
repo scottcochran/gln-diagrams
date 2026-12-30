@@ -21,7 +21,7 @@ shared rules are in `CLAUDE.md`.
   boxes, `d_t31_traces.py`; statements quoted from library files (`gln.read_decl`), `d_t32_gates.py`; declarations opened and what a
   statement mentions (`gln.load_gates`, `gln.read_block`, `gating.py`), `d_t33_written.py`, `d_t34_chains.py`; an outline in columns, `d_t35_stated.py`; whole declarations quoted in two columns,
   a count matrix and owners with what
-  each makes (`gln.field_line`, `gln.find_instance`), `d_t43_made.py`; text set beside the export's
+  each makes (`gln.field_line`, `gln.find_instance`), `d_t43_made.py`; the library's sources placed and its doc comments quoted (`gln.load_library`, `gln.library_url`), `d_t53_library.py`; text set beside the export's
   `mentions`, `d_t44_export.py`; Lean lines beside hand-written
   readings that are tied to them (`READING`), `d_t45_reading.py`, and for a whole gate `interpreting.py` (shared by T46 to T51: change the checks and the drawing there, the readings in the modules; a declaration read on another poster goes in `READ_IN`; a reading written or changed needs a second reading recorded by `tools/check-readings.py` before the build passes, and T52's `COUNTS` then change); `reading.py` (shared by T36 to T42; change it there, and rewrite their modules only with
   `tools/lean-deps/record-readings.py` after a deliberate rebuild).

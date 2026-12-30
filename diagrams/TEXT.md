@@ -55,6 +55,10 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T45 to T51 | the amber line under a reading, "Second reading (`T52`) …": the second reader's note, in its words | `readings-checked.json` under the reading's hash; `READINGS_SHA256` |
 | T52 | every note of band 2: the second reader's words on what was wrong with a first reading, not the poster's | quoted from `readings-checked.json`; the counts are `COUNTS`, `TOTALS` |
 | T52 | that the readings were written with the same language model as read them a second time, and that agreement between the two is not proof; said on the poster as its limit | none: the poster's own account of how it was made; the reader's name is the file's `by` |
+| T53 | every sentence under a name in band 3: the first sentence of the library's doc comment, quoted, not the poster's | `lean-library.json` (`LIBRARY_SHA256`), read from the sources at the pinned revisions |
+| T53 | a declaration under a declared prefix is a field, projection, constructor, recursor or generated proof of it; a reading of the names, said as such | the counts are computed; `COUNTS` |
+| T53 | five declarations counted as the library's are the project's: the poster's inference from their names and from the library declaring nothing under that first part | `COUNTS` (the fifth number of a gate) |
+| F1 | the page's Mathlib tag and the pinned revision are the same commit: true when `lean-library.json` was made, said with its date-less limit (a tag can be moved) | `load_library` and F1's own check of tag and commit |
 | T34 | every gate a proof's text names is one reference below by the export | checked for each step; `CALLS` |
 | T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |
 

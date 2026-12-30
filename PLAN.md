@@ -95,7 +95,20 @@ It agreed with 688 as written; 24 were rewritten (7 it found wrong, 17 leaving s
 then. Its note is under each of the 24 on its poster. A reading changed afterwards has no answer and stops the
 build. 57 posters.
 
+## Done (2026-12-30, T53)
+
+T53, the library read: the sources of the ten packages the checkout pins were fetched at those revisions and read
+as text (`tools/lean-deps/library.py`, `lean-library.json`, `LIBRARY_SHA256`). Of the 41,126 declarations of the
+library under the seven first gates, 39,811 are placed in a file; the statements are written mostly in
+`Mathlib/Algebra`. 432 definitions the project's text refers to directly are drawn with the first sentence of the
+library's doc comment, and a name of the library on T45 to T51 links to it. Mathlib's tag `v4.34.1` was the pinned
+revision when the file was made, which F1 now says. The fonts gained one character. 58 posters.
+
 ## Decided
+
+- **The library is read at the revisions the checkout pins, outside the build.** Its sources are not in the gln
+  checkout, so they are fetched once and read into a derived file, like the export. The build compares the
+  revisions the file records with `lake-manifest.json`.
 
 - **A second reading is recorded, not trusted.** What a second reader says of a reading is a derived file like
   the others: pinned, tied to the reading's words by a hash, drawn with the reader named. A reading the reader
@@ -140,8 +153,11 @@ build. 57 posters.
   form of a line. Names in the fields of structures (`IsAut`, `Irr.Generic` and others under T46; the words of
   `St_words` under T49) are not among the declarations it takes to state a gate, yet what the gate means
   depends on them: they are read as names, as the library's are.
-- **Mathlib read.** The library's part of a statement is counted by the first part of each name; Mathlib's
-  sources are not read, and the export does not say which file a name is in.
+- **The library's definitions read.** T53 places the library's declarations in its sources by name and quotes
+  the first sentence of a doc comment. It does not read a definition of the library, and 1,315 of 41,126
+  declarations are not placed: names made by macros or attributes other than `to_additive`, instances whose
+  names the rule does not work out. Only Lean, or the export's own record of modules, which it does not have,
+  says where a declaration is.
 - **Lean built.** T44 reads the export a second way and stops there: that a line is an instance, and which
   words of an owner's text a `_proof_n` comes from, only Lean elaborating the sources can say. Rule 5 keeps that
   out of this repository.

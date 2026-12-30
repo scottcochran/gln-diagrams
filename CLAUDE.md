@@ -8,12 +8,13 @@ what is decided and not done.
 
 1. Every fact drawn is read at build time from the gln checkout at `GLN_COMMIT` or from one of the two pinned
    derived files (`diagrams/src/gln-tree.json`, `diagrams/src/sutherland.json`, `diagrams/src/lean-uses.json`,
-   `diagrams/src/lean-traces.json`, `diagrams/src/lean-gates.json`, `diagrams/src/readings-checked.json`). A poster's own words are marked as
+   `diagrams/src/lean-traces.json`, `diagrams/src/lean-gates.json`, `diagrams/src/readings-checked.json`, `diagrams/src/lean-library.json`). A poster's own words are marked as
    its own.
 2. Each poster records what it expects as module-level literals and the build compares both ways. A source change
    is a failing check, never a silent redraw.
 3. The pins are in `diagrams/src/gln.py`: `GLN_COMMIT`, `CHECKED_COMMIT`, `CHANGED_SINCE_CHECKED`, `TREE_SHA256`,
-   `PAGE_SHA256`, `USES_SHA256`, `TRACE_SHA256`, `GATES_SHA256`, `READINGS_SHA256`. Moving one is deliberate.
+   `PAGE_SHA256`, `USES_SHA256`, `TRACE_SHA256`, `GATES_SHA256`, `READINGS_SHA256`, `LIBRARY_SHA256`, `MATHLIB_COMMIT`, `BATTERIES_COMMIT`,
+   `LEAN_COMMIT`. Moving one is deliberate.
 4. The output is byte-deterministic.
 5. No Lean is built. What is read from Lean files is read as text by a rule written down in `gln.py` and
    `diagrams/README.md`, and the poster says so.

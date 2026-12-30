@@ -195,7 +195,8 @@ def build(ident, gate, E):
             f"Stating the gate takes {num(L['all'])} declarations of the library, down to step {s['depth']}; the "
             f"project's declarations refer directly to {num(L['direct'])} of them. The first part of a name is a "
             "namespace or a type; it is not a file of Mathlib, which the export does not record.",
-            "These are counts of names in the export. Nothing of the library is quoted: its sources are not read.",
+            "These are counts of names in the export. Nothing of the library is quoted here; `T53` reads its "
+            "sources and says where these declarations are.",
         ]),
     ]
     h = max(c.card(0, 0, third, tt, bb, acc, draw=False, size=13.5) for tt, acc, bb in notes)

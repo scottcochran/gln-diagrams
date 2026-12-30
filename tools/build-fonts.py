@@ -96,6 +96,7 @@ WANT = _ranges(
     "𝔸𝔹𝔻𝔼𝔽𝔾𝕀𝕁𝕂𝕃𝕄𝕆𝕊𝕋𝕌𝕍𝕎𝕏𝕐𝟙"               # double-struck capitals not in letterlike, and 𝟙
     "ᵐᶜᶠ⊓𝐂"                                 # gln: in statements T34 quotes (ᵐ ᶜ ᶠ modifiers, ⊓, bold C)
     "ᵀᵥᵢᵒᵖˢ⊔⨅⨆⬝𝕜⁅⁆"                         # gln: in the definitions T36 to T42 quote
+    "♭"                                      # gln: the tilt, in a doc comment of Mathlib T53 quotes
 )
 
 

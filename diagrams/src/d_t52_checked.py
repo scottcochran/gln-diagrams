@@ -168,7 +168,7 @@ def build():
             "independent in what they were shown, not in what they know: the second can share the first's "
             "mistakes. A mathematician's reading of these posters is still not done, and nothing here is "
             "checked by Lean.",
-            "Names of the library are not opened by either reading: Mathlib's sources are not in the checkout. "
+            "Names of the library are not opened by either reading; `T53` quotes what the library says of them. "
             "Where the text builds its own setting (`T50`, `T51`), agreement is about the form of the lines.",
         ]),
     ]

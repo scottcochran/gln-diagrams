@@ -47,6 +47,24 @@ what = "the commit Sutherland's page says was built and checked; the build fails
 repo = "constantterm/gln"
 read_from = "the page, by tools/read-page.py (library.commit in diagrams/src/sutherland.json)"
 
+[[pins.commit]]
+name = "MATHLIB_COMMIT"
+what = "the mathlib4 revision the checkout's lake-manifest.json pins, which lean-library.json was read from; T53 links to it"
+repo = "leanprover-community/mathlib4"
+read_from = "lake-manifest.json of the checkout; gln.load_library compares"
+
+[[pins.commit]]
+name = "BATTERIES_COMMIT"
+what = "the batteries revision the checkout's lake-manifest.json pins"
+repo = "leanprover-community/batteries"
+read_from = "lake-manifest.json of the checkout; gln.load_library compares"
+
+[[pins.commit]]
+name = "LEAN_COMMIT"
+what = "the commit of the Lean tag the checkout's lean-toolchain names, as tools/lean-deps/library.py resolved it"
+repo = "leanprover/lean4"
+read_from = "git ls-remote for the tag, recorded in diagrams/src/lean-library.json"
+
 # Hashes that stop the build until a person has re-read the posters' own prose against a changed source.
 [[pins.reread]]
 name = "PAGE_SHA256"
@@ -78,6 +96,12 @@ name = "GATES_SHA256"
 file = "diagrams/src/lean-gates.json"
 meta = "diagrams/src/lean-gates.json"  # as lean-uses.json
 refresh = "bash tools/lean-deps/run.sh DATA_DIR ../gln   # the same run; then re-read T33, T34, T35, T43 and T44, and tools/lean-deps/record-readings.py for T36 to T42 (read its diff)"
+
+[[pins.derived]]
+name = "LIBRARY_SHA256"
+file = "diagrams/src/lean-library.json"
+meta = "diagrams/src/lean-library.json"  # it records the export, the sources' commit and the revision of every package read
+refresh = "fetch the library at the revisions of the checkout's lake-manifest.json and lean-toolchain (tools/lean-deps/README.md), then tools/lean-deps/library.py; re-read T53"
 
 [[pins.derived]]
 name = "READINGS_SHA256"

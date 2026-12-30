@@ -38,6 +38,12 @@ PAGE_SHA256 = "8a6d4ec7d4f92d52b9a9a38dc02818f6ea41a9cc30a78933c66cf76722097277"
 USES_SHA256 = "a9e729232cf32812c530b0562cad5710f31e532e19a8710c0768c77cf018eea2"       # src/lean-uses.json, written by tools/lean-deps from the solution export
 TRACE_SHA256 = "504a07c7d2a3d31673dbd7882623a5925fd500eec921eb14e61cba63258ecb83"      # src/lean-traces.json, written by tools/lean-deps/trace.py
 GATES_SHA256 = "d405dab779b8723a8c354f513798dc7209022cbb9f78e543df6e70e9e5652532"      # src/lean-gates.json, written by tools/lean-deps/gates.py
+LIBRARY_SHA256 = "6106469c7d843661202ca01817f2140a2a8b7c73486659800918e816b68c83b5"    # src/lean-library.json, written by tools/lean-deps/library.py
+# The library's sources lean-library.json was read from: the revisions the checkout's lake-manifest.json gives for
+# mathlib and batteries, and the commit of the Lean tag lean-toolchain names. load_library compares all three.
+MATHLIB_COMMIT = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+BATTERIES_COMMIT = "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+LEAN_COMMIT = "5045d0056413266e57c625dcd7c365b10e377c52"
 READINGS_SHA256 = "a20141e185a6f0919b25d328b920820afa59d34c9ac5aae9fd0d5fd7441a02a4"   # src/readings-checked.json, written by tools/check-readings.py from a second reading of T45 to T51
 
 ROOT = pathlib.Path(os.environ.get("GLN_CHECKOUT") or HERE.parents[2] / "gln").resolve()
@@ -362,7 +368,9 @@ def load():
         if bad:
             raise ValueError(f"{t.name} takes the type of {bad}, which are not theorems of {NS}")
 
-    lib.PINNED[:] = [BLOB, TREE]
+    lib.PINNED[:] = [BLOB, TREE] + [f"https://github.com/{r}/blob/{c}/" for r, c in (
+        ("leanprover-community/mathlib4", MATHLIB_COMMIT), ("leanprover-community/batteries", BATTERIES_COMMIT),
+        ("leanprover/lean4", LEAN_COMMIT))]
     lib.SOURCES.clear()
     lib.SOURCES.update({"page": g.page["url"], "procedure": g.page["procedure_url"]})
     _LOADED = g
@@ -409,6 +417,43 @@ def load_gates(g, traces):
     if a["order"] != order or set(a["gates"]) != set(order):
         raise ValueError("src/lean-gates.json lists other gates than the chains of src/lean-traces.json: rebuild it")
     return a
+
+
+def load_library(g, gates):
+    """src/lean-library.json, checked: its hash; its export and commit against lean-gates.json; the revision of
+    every package against the checkout's lake-manifest.json, both ways; the toolchain against lean-toolchain; the
+    three commits the posters link to against the pins; and each first gate's counts against lean-gates.json."""
+    raw = (HERE / "lean-library.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != LIBRARY_SHA256:
+        raise ValueError("src/lean-library.json does not hash to LIBRARY_SHA256: read what tools/lean-deps/library.py "
+                         "changed, re-read T53, and update the pin")
+    a = json.loads(raw)
+    if a["export"] != gates["export"] or a["declared_at"] != GLN_COMMIT or a["first_gates"] != gates["first_gates"]:
+        raise ValueError("src/lean-library.json was read from another export, commit or set of gates than "
+                         "src/lean-gates.json: rebuild it (tools/lean-deps/README.md)")
+    manifest = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))
+    pinned = {p["name"]: p["rev"] for p in manifest["packages"]}
+    read = {k: v["rev"] for k, v in a["sources"].items() if k != "lean4"}
+    if read != pinned or a["toolchain"] != g.toolchain or pinned["mathlib"] != g.mathlib_rev:
+        raise ValueError(f"src/lean-library.json read the library at {read} for {a['toolchain']}; the checkout's "
+                         f"lake-manifest.json pins {pinned} and lean-toolchain says {g.toolchain}: fetch those "
+                         "revisions and rebuild it")
+    links = (a["sources"]["mathlib"]["rev"], a["sources"]["batteries"]["rev"], a["sources"]["lean4"]["rev"])
+    if links != (MATHLIB_COMMIT, BATTERIES_COMMIT, LEAN_COMMIT):
+        raise ValueError(f"src/lean-library.json read mathlib, batteries and Lean at {links}; MATHLIB_COMMIT, "
+                         f"BATTERIES_COMMIT and LEAN_COMMIT say {(MATHLIB_COMMIT, BATTERIES_COMMIT, LEAN_COMMIT)}")
+    for name in a["first_gates"]:
+        L, mine = gates["gates"][name]["library"], a["gates"][name]
+        if (mine["all"], len(mine["direct"])) != (L["all"], L["direct"]) or sum(mine["how"].values()) != L["all"]:
+            raise ValueError(f"src/lean-library.json counts {mine['all']} declarations of the library under {name}, "
+                             f"{len(mine['direct'])} direct; src/lean-gates.json {L['all']} and {L['direct']}")
+    return a
+
+
+def library_url(a, package, path, line=None):
+    """A file of one of the library's packages at the revision lean-library.json read it at."""
+    s = a["sources"][package]
+    return f"{s['url']}/blob/{s['rev']}/{path}" + (f"#L{line}" if line else "")
 
 
 def load_readings(g):

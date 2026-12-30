@@ -7,6 +7,7 @@
 | constantterm/gln: `Challenge.lean`, `comparator.json`, `Results/{Main,Definitions,Beyond,All}.lean`, `lean-toolchain`, `lakefile.toml` | `GLN_COMMIT`; the build fails if the checkout is elsewhere or these files are modified | `src/gln.py`, at build time |
 | `src/gln-tree.json`: sizes and imports of all 129,496 files | `TREE_SHA256`, and the commit it records | `tools/scan-tree.py`, outside the build |
 | `src/sutherland.json`: the facts of <https://math.mit.edu/~drew/gln/> as updated 2026-12-29 15:31 UTC | `PAGE_SHA256` | `tools/read-page.py`, outside the build |
+| `src/lean-library.json`: where the library's part of each first gate's statement is, in the sources of the ten packages `lake-manifest.json` and `lean-toolchain` pin, and the doc comments of what the project refers to directly | `LIBRARY_SHA256`; the revision of every package against the checkout's `lake-manifest.json`; `MATHLIB_COMMIT`, `BATTERIES_COMMIT`, `LEAN_COMMIT` | `tools/lean-deps/library.py`, outside the build |
 
 `CHECKED_COMMIT` is the commit the page names. The build fails unless `git diff --name-only` between it and
 `GLN_COMMIT` gives exactly `CHANGED_SINCE_CHECKED` (`README.md`).
@@ -57,6 +58,13 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
   that each piece occurs in those lines, that the readings of a declaration cover its lines once and in order,
   and that the declaration's text has the recorded hash. It does not check that the sentence is true. A
   declaration two gates share is read on one poster and named on the other (`READ_IN`), with the same record.
+- **A declaration of the library is placed by its name** (T53; `tools/lean-deps/library.py`). In the sources of
+  the library at the pinned revisions, by the first of: a line declares the name (the rule for the project's
+  files, with an instance of no name given the name Lean would make from the words of its type); the name is
+  private and names its file; a line declares a proper prefix of the name; the name is an additive spelling of
+  one declared under `to_additive`. Only a package's library directories are read. The rule does not know
+  macros, other attributes or `open`; a declaration under a prefix is put at the prefix's line. The doc comment
+  quoted is the one that ends just above the declaring line, and T53 draws its first sentence.
 - **A second reading is kept under the reading's hash** (T52; `tools/check-readings.py`). A second reader is
   given each reading under its lines and answers `agrees`, `limited` or `corrected` with a note. The answer is
   kept in `src/readings-checked.json` under a hash of the declaration's name, the lines read and the words of
@@ -73,7 +81,7 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 |---|---|
 | R1 | the theorems are not `N_THEOREMS`; a clause count differs from `COUNTS`; the restatements differ from `EXPECTED` or the proof citations from `CITES`, either way; a statement differs by one character between `Challenge.lean` and `Results/*.lean`; the challenge gives a theorem anything but `sorry`; the page's line, clause count or parts for any theorem differ from the checkout's; the page's verdicts differ from `VERDICTS`, or its summary from its own table |
 | R2 | the clauses are not `N_CLAUSES`; those with a declaration found are not `N_DECLARED`; those without differ from `ABSENT` |
-| F1 | a verdict differs from `VERDICTS`; any of 16 quantities compares otherwise than `AGREEMENT` says; the line gap is not `LINES_GAP` or not the page's count of removed lines; con-ron's share is not `PERCENT` |
+| F1 | a verdict differs from `VERDICTS`; any of 16 quantities compares otherwise than `AGREEMENT` says; the line gap is not `LINES_GAP` or not the page's count of removed lines; con-ron's share is not `PERCENT`; the tag of mathlib4 that `lean-library.json` resolved is not the page's, or its commit is not the revision `lakefile.toml` pins |
 | F2 | the names, their kinds, the number of first components or the largest twelve differ from `N_NAMES`, `COUNTS`, `N_ROOTS`, `TOP`; the declarations by keyword differ from `KINDS`; lines, `new_file`, `sorry` or the first line of `Results` differ from `TOTALS`; the file imports anything but Mathlib |
 | F3 | a directory's files differ from `COUNTS`; files, lines, imports, reach or depth differ from `TOTALS`; a directory is not wholly reached (`UNREACHED`); the files nothing imports differ from `TOPS`; the most imported differ from `TOP`; the largest cross-directory imports differ from `HEAVIEST` |
 | T1 | the export's counts differ from `COUNTS`; what lies under a theorem differs from `CLOSURE`; the theorems reached differ from `REACHES`, or from what R1 reads in the sources; a reached theorem is not mentioned by the proof itself; the theorems several proofs cite differ from `SHARED`; the axioms differ from `AXIOMS`, under any theorem, or from those `comparator.json` permits; the common body differs from `CORE`, `SMALL`; `N_UNREACHED` |
@@ -90,6 +98,7 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 | T45 | a declaration read differs from `STATEMENTS` in file, line, length or hash (then every reading in `READING` is re-read before the new text is recorded); a reading quotes a piece of Lean that is not in the lines it reads, or the readings do not cover each line once in order; the gate no longer states `Grothendieck` alone; the theorem's clauses or the statement's place among them differ from `CITED`; the declarations and lines quoted for the first gates differ from `COUNTS` |
 | T46 to T51 | each against its own module (`interpreting.py` draws them): the gate's statement or a declaration quoted for it differs from `STATEMENTS` in file, line, length or hash, or the declarations are others (then every reading of that text in `READING` is re-read before the new text is recorded); a declaration has no reading and is not in `READ_IN`, or is read that is not quoted; a reading has no quoted piece or no text, quotes a piece of Lean that is not in the lines it reads, or the readings do not cover each line once in order; a declaration in `READ_IN` has another record on the poster named, or no reading there; the declarations quoted, their lines, those read elsewhere and the readings differ from `COUNTS`; a reading or card is not one `readings-checked.json` has a second reading of, or the file has one of a reading that is gone (T45 too) |
 | T52 | the file's verdicts are not the three drawn; a reading of T45 to T51 has no second reading or the file has one of none; for a poster, the readings read and those agreed with, limited and corrected differ from `COUNTS`, their sums from `TOTALS` |
+| T53 | the first gates or their order differ from `READ_ON`; for a gate, the library's declarations needed and how many each rule finds differ from `COUNTS`; the matrix of directories from the hash in `DIRECTORIES`, the largest directory of a gate from `TOP`; the definitions referred to directly with and without a doc comment, the instances and theorems from `TOTALS`; and, in `gln.load_library`, the file's counts differ from `lean-gates.json`, a package's revision from the checkout's `lake-manifest.json`, or the three linked commits from their pins |
 
 All posters fail on a pin or hash mismatch, on text that overlaps or leaves the canvas, on a character outside the
 embedded fonts, and on a link that is neither to an anchor the manifest lists, to the pinned commit, nor to one of
@@ -100,7 +109,10 @@ the two pages.
 - That any theorem is proved. F1 reports what the page reports; no check was run again, and the export was not
   downloaded.
 - That a statement means what its name suggests.
-- That the page's Mathlib tag `v4.34.1` is the revision `lakefile.toml` pins.
+- That the page's Mathlib tag `v4.34.1` is still the revision `lakefile.toml` pins. It was when `lean-library.json` was
+  made (`git ls-remote`, recorded there); a tag can be moved and the build does not ask again.
+- That a declaration of the library is where T53 places it. Placing is by name, as text; 3 in 100 are not placed.
+  The library's definitions are not read, only the first sentence of a doc comment quoted.
 - Why the page counts 5 more lines than the checkout. F1 notes that the page says 5 lines were removed, and marks
   the connection as its own inference.
 - Any proof. T1 reads which constants the export's terms mention (`tools/lean-deps`); it runs no kernel, and a
@@ -109,7 +121,7 @@ the two pages.
 - What a gate's statement means. T32 and T34 quote statements; T33 opens the names of fifteen of them one step
   and counts what it takes to state each; T35 names every declaration of the project under seven of them and T36 to T42 quote them. T43 puts the ones with no line of their own under what makes them, by name, and T44 sets the export beside
   that; which words of an owner's text a `_proof_n` comes from is not read by anything here. T45 to T51 say what the declarations under the seven first gates mean, in the posters' own words, read a second time by a language model (T52) and checked by no one who knows the mathematics; T50 and T51 say the form of a line more often than its meaning. No other poster says what
-  a definition means; the library's part is counted by name, not read; the variables and notation a statement
+  a definition means; the library's part is counted by name and placed in its sources by name (T53), its definitions not read; the variables and notation a statement
   uses are not shown.
 - What a proof needs. T2's gates (dominators of the reference graph, `tools/lean-deps/dom.c`) say through which
   declarations every chain of references passes, not what the argument uses.
@@ -136,9 +148,10 @@ python3 tools/scan-tree.py        # does the tree file still hold?
 |---|---|
 | `gen-diagrams.py` | the generator; finds `src/d_*.py` |
 | `src/gln.py` | pins, readers, the text rules, shared drawing helpers |
-| `src/lib.py`, `src/metrics.py`, `src/fonts/` | the drawing library and fonts, from riemann-diagrams; `tools/build-fonts.py` (also from there) rebuilt the fonts with eighteen more characters that the text quoted in T34 and T36 to T42 uses |
+| `src/lib.py`, `src/metrics.py`, `src/fonts/` | the drawing library and fonts, from riemann-diagrams; `tools/build-fonts.py` (also from there) rebuilt the fonts with nineteen more characters that the text quoted in T34 and T36 to T42 uses |
 | `src/gating.py` | what T33 and T34 share |
 | `src/reading.py` | what T36 to T42 share; their modules are written by `tools/lean-deps/record-readings.py` |
+| `src/lean-library.json` | where the library's declarations under the first gates are in the library's sources, and their doc comments, by `tools/lean-deps/library.py`; pinned by `LIBRARY_SHA256` |
 | `src/readings-checked.json` | a second reader's answer on each reading of T45 to T51, by `tools/check-readings.py`; pinned by `READINGS_SHA256` |
 | `src/interpreting.py` | what T46 to T51 share: the checks of a reading against its lines, and the drawing; the readings themselves are written by hand in each module |
 | `src/lean-gates.json` | what each gate's statement mentions and what it takes to state it, by `tools/lean-deps/gates.py`; pinned by `GATES_SHA256` |

@@ -26,8 +26,23 @@ bash tools/lean-deps/run.sh $D ../gln
 | 5 | `uses.py` | closures, the reach between the theorems of `Results`, what they share, the axioms under each |
 | 6 | `dom.c`, `trace.py` | each theorem of `Results` followed down: distances, gates (dominators), a route, the files; writes `diagrams/src/lean-traces.json` (about eight minutes) |
 | 7 | `gates.py` | for each gate of the chains: what its statement mentions, and what it takes to state it; for the first gates, every declaration of the project that takes, and the library's part by name; writes `diagrams/src/lean-gates.json` (under a minute) |
+| 8 | `library.py` | not run by `run.sh`: for the first gates, where each declaration of the library is in the library's sources, and the doc comments of those the project refers to directly; writes `diagrams/src/lean-library.json` (under a minute, once the sources are fetched) |
 
 Then set `USES_SHA256`, `TRACE_SHA256` and `GATES_SHA256` in `diagrams/src/gln.py` to the hashes `run.sh` prints and regenerate.
+
+`library.py` needs the library's sources, which are not in the gln checkout. Fetch each package of the checkout's
+`lake-manifest.json` at its `rev`, and Lean at the tag `lean-toolchain` names, into one directory (`git init NAME`,
+`git fetch --depth 1 origin REV`, `git checkout FETCH_HEAD`, with NAME the package's name and `lean4` for Lean;
+about 1 GB). Then
+
+```sh
+uv run --no-project --python 3.12 --with numpy python tools/lean-deps/library.py \
+    DATA_DIR/index DATA_DIR/declared.txt ../gln DATA_DIR/lean-gates.json LIBDIR > diagrams/src/lean-library.json
+```
+
+It stops if a checkout is at another revision than the manifest's. Set `LIBRARY_SHA256` (and `MATHLIB_COMMIT`,
+`BATTERIES_COMMIT`, `LEAN_COMMIT` if the revisions moved) and re-read T53; a new character in a quoted doc comment
+is a WARNING until the fonts have it.
 
 The trace posters will then fail wherever a trace changed. `uv run python tools/lean-deps/record-traces.py`
 rewrites their 29 modules to what the file now says; read the diff it makes, which is the list of what changed

@@ -36,6 +36,14 @@ What the diagrams quote is not this repository's work:
     author's. The mathematics is theirs. A diagram here says nothing
     about whether the formal proofs are correct.
 
+  * The doc comments quoted on T53, and the names, file paths and line
+    numbers of the library's declarations, are read from mathlib4
+    (https://github.com/leanprover-community/mathlib4), batteries
+    (https://github.com/leanprover-community/batteries) and Lean 4
+    (https://github.com/leanprover/lean4), each licensed under the
+    Apache License, Version 2.0, at the revisions the gln checkout
+    pins. They remain their authors'.
+
   * The verdicts, times, sizes, hashes and counts on F1 and in R1's
     band 3 are facts reported at https://math.mit.edu/~drew/gln/ by
     Andrew V. Sutherland, read by tools/read-page.py into
