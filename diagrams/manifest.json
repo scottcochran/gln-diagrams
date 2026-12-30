@@ -671,5 +671,15 @@
   "links": 0,
   "links_out": 1,
   "links_ext": 0
+ },
+ "T52": {
+  "file": "T52-checked-2026.12.30.svg",
+  "title": "The readings read a second time: 712 readings, each against its lines",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 0,
+  "links_ext": 0
  }
 }

@@ -548,10 +548,12 @@ SUMMARY = [
         "lays them side by side and no more.",
     ]),
     ("What the poster did not read", "grey", [
-        "Fields of structures use names that are not needed to state the gate and are not among the 132: "
+        "The statement depends on names that are not among the 132, most of them in fields of structures: "
         "`IsAut` (what makes a function on the adelic group automorphic), `Irr.Iso`, `Irr.Generic`, "
         "`Irr.IsDual`, `Irr.IsDetCharacterTwist`, `IsQuotientOfInduced`, `IsSpecialTwist`, "
-        "`IsEssentiallyDiscreteParameter`, `Unif`, `Ext.tr`, `W_le`. Each is read as a name.",
+        "`IsEssentiallyDiscreteParameter`, `Unif`, `Ext.tr`; and two theorems used inside definitions, `W_le`"
+        " in `Fam.Res` and `Fam.Ind` and `blk_mul` in `uni`. Each is read as a name, though what the gate "
+        "means depends on what the first ten say.",
         "The library's own definitions are read by their names: adeles, completions, Haar measures, "
         "`dedekindZeta`, `BlockTriangular`, `Representation`.",
         "Several definitions work with integrals and infinite sums without saying that they converge; a "
@@ -629,9 +631,10 @@ READING = {
     LC + "RankinSelbergIntegralLowerRank": [
         (1, 3, ["(j : ℕ) (W : x.G n → ℂ) (W' : x.G m → ℂ) (s : ℂ)", "iwasawaIntegral₂ D",
                 "ev W (blk n h u)", "(‖h.val.det‖ : ℂ) ^ (s - ((n : ℂ) - m) / 2)"],
-         "The Rankin–Selberg integral for m below n, with `j` extra rows: the integral over `h` in GL_m of "
-         "`W` at the block matrix of `h`, integrated over the `j` extra rows `u`, times `W'` at `h`, times "
-         "the absolute value of det h to the power s − (n − m)/2."),
+         "The Rankin–Selberg integral for m below n, with `j` extra rows: `iwasawaIntegral₂` over `h` (a sum "
+         "over diagonal matrices of powers of the uniformiser of integrals over the integral matrices, not an "
+         "integral over all of GL_m) of `W` at the block matrix of `h`, integrated over the `j` extra rows "
+         "`u`, times `W'` at `h`, times the absolute value of det h to the power s − (n − m)/2."),
     ],
     LC + "iwasawaIntegral₂": [
         (1, 2, ["∑' a : Fin m → ℤ", "(((m : ℤ) - 1 - 2 * i.val) * a i)", "diagonal (fun i => (D.ϖ ^ a i).val) * k.1.val",
@@ -1325,8 +1328,9 @@ READING = {
          "representation induced from a segment of twists of a supercuspidal σ is sent to the special twist "
          "of r(σ);"),
         (13, 14, ["Antitone t", "IsEssentiallyDiscreteParameter (t i)", "WD.IsSum (fun i => r x _ (σ i)) 0 (r x n τ)"],
-         "and the quotient of the representation induced from essentially discrete σ_i with decreasing "
-         "exponents is sent to the direct sum of the r(σ_i). The Langlands classification."),
+         "and the quotient of the representation induced from σ_i whose parameters r(σ_i) are essentially "
+         "discrete, with decreasing exponents, is sent to the direct sum of the r(σ_i). The Langlands "
+         "classification."),
     ],
     LC + "IsEps": [
         (1, 2, ["ε x D.ψ V.tr ≠ 0"],

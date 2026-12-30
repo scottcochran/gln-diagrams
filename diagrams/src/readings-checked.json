@@ -1,0 +1,3585 @@
+{
+ "by": "the language model Claude Fable 5.2 (Anthropic), in seven separate runs that had not seen the readings",
+ "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+ "posters": {
+  "T45": {
+   "08f0a1d651d7": [
+    "PCurvatureTheory.ZeroCurvature",
+    "agrees",
+    ""
+   ],
+   "136b717ef68b": [
+    "PCurvatureTheory.Grothendieck",
+    "agrees",
+    ""
+   ],
+   "1bbe13bb4723": [
+    "PCurvatureTheory.higher",
+    "agrees",
+    ""
+   ],
+   "3bb30fe55a95": [
+    "PCurvatureTheory.ZeroCurvature",
+    "agrees",
+    ""
+   ],
+   "93b99a9fccb3": [
+    "PCurvatureTheory.Grothendieck",
+    "agrees",
+    ""
+   ],
+   "958d3e9bf61b": [
+    "PCurvatureTheory.Grothendieck",
+    "agrees",
+    ""
+   ],
+   "96dff9e70364": [
+    "PCurvatureTheory.Grothendieck",
+    "agrees",
+    ""
+   ],
+   "afaa1ea45e4d": [
+    "PCurvatureTheory.higher",
+    "agrees",
+    ""
+   ],
+   "bf8ca83c7122": [
+    "PCurvatureTheory.Grothendieck",
+    "agrees",
+    ""
+   ],
+   "cca2093f0822": [
+    "PCurvatureTheory.Grothendieck",
+    "agrees",
+    ""
+   ],
+   "e505f3140d34": [
+    "PCurvatureTheory.higher",
+    "agrees",
+    ""
+   ]
+  },
+  "T46": {
+   "0176e52e4c58": [
+    "RamanujanSelberg.blk",
+    "agrees",
+    ""
+   ],
+   "02156a493e98": [
+    "AutomorphicRepresentation.finiteAdelicInclusion",
+    "agrees",
+    ""
+   ],
+   "033707c65052": [
+    "RamanujanSelberg.finitePlaceEmbedding",
+    "agrees",
+    ""
+   ],
+   "03f3d6e9d542": [
+    "LocalCorrespondence.Irr",
+    "agrees",
+    ""
+   ],
+   "04799080694d": [
+    "RamanujanSelberg.instMeasurableSpaceForallBlkAd",
+    "agrees",
+    ""
+   ],
+   "0632c83e62fd": [
+    "card: What the poster did not read",
+    "corrected",
+    "`W_le` is not in a field of a structure: it is used in the definitions `Fam.Res` (line 48) and `Fam.Ind` (line 54). The fields that use the other names (`aut`, `pair`, `seg`, `lang`, `tw`, `ind`, `unif`) are conditions of the gate, so its meaning depends on them. `blk_mul` (`uni`) is unlisted."
+   ],
+   "06da74d909fa": [
+    "LocalCorrespondence.WD.inertiaInvariantsKerMonodromy",
+    "agrees",
+    ""
+   ],
+   "07b7d35bc0ce": [
+    "LocalCorrespondence.Irr.SC",
+    "agrees",
+    ""
+   ],
+   "0959749eca7e": [
+    "ArtinSatoTate.IsArtinLFunction",
+    "agrees",
+    ""
+   ],
+   "0a6dd69afb26": [
+    "AutomorphicRepresentation.Rep.Cuspidal",
+    "agrees",
+    ""
+   ],
+   "0c26e12b9b4d": [
+    "LocalCorrespondence.lf",
+    "agrees",
+    ""
+   ],
+   "0c74045234ed": [
+    "LocalCorrespondence.RankinSelbergIntegralEqualRank",
+    "agrees",
+    ""
+   ],
+   "0fdb66aada29": [
+    "LocalCorrespondence.tilde",
+    "agrees",
+    ""
+   ],
+   "10c3542da59b": [
+    "LocalCorrespondence.LF.Kb",
+    "agrees",
+    ""
+   ],
+   "115f2ce391a3": [
+    "LocalCorrespondence.WD.IsTensorProductWD",
+    "agrees",
+    ""
+   ],
+   "1207b8084461": [
+    "ArtinSatoTate.FrobAt",
+    "agrees",
+    ""
+   ],
+   "151eefdc9d99": [
+    "ArtinGalois.Head.M",
+    "agrees",
+    ""
+   ],
+   "16184141299e": [
+    "LocalCorrespondence.WD.eps",
+    "agrees",
+    ""
+   ],
+   "183b821821f0": [
+    "AutomorphicRepresentation.Fam.Gal",
+    "agrees",
+    ""
+   ],
+   "18e285495b79": [
+    "AutomorphicRepresentation.BaseChange",
+    "agrees",
+    ""
+   ],
+   "19f973535e98": [
+    "ArchimedeanLanglandsParameter.principalSeries",
+    "agrees",
+    ""
+   ],
+   "1abe2c769965": [
+    "AutomorphicRepresentation.Fam",
+    "agrees",
+    ""
+   ],
+   "1bdb74092a41": [
+    "ArtinGalois.Head.DedekindAll",
+    "agrees",
+    ""
+   ],
+   "1c38e6075b56": [
+    "AutomorphicRepresentation.Rep.RecAt",
+    "agrees",
+    ""
+   ],
+   "1cc958928115": [
+    "LocalCorrespondence.HasLocalFactors",
+    "agrees",
+    ""
+   ],
+   "1cd2fd7969d1": [
+    "ArtinSatoTate.FrobAt",
+    "agrees",
+    ""
+   ],
+   "1d849e132ee5": [
+    "LocalCorrespondence.All",
+    "agrees",
+    ""
+   ],
+   "200a043fabd5": [
+    "AutomorphicRepresentation.Fam.Ind",
+    "agrees",
+    ""
+   ],
+   "203f4211a9f8": [
+    "AutomorphicRepresentation.Automorphic",
+    "agrees",
+    ""
+   ],
+   "21b04aa67968": [
+    "LocalCorrespondence.LF",
+    "agrees",
+    ""
+   ],
+   "21cf14721ff0": [
+    "AutomorphicRepresentation.Induction",
+    "agrees",
+    ""
+   ],
+   "232548cc35e6": [
+    "ArchimedeanLanglandsParameter.IsRealParameterOf",
+    "agrees",
+    ""
+   ],
+   "25b4a45c5fbe": [
+    "AutomorphicRepresentation.Rep.IsoTo",
+    "agrees",
+    ""
+   ],
+   "270bfc47d038": [
+    "LocalCorrespondence.detOn",
+    "agrees",
+    ""
+   ],
+   "284a6c5942c4": [
+    "AutomorphicRepresentation.Rep.HasCentralExponent₃",
+    "agrees",
+    ""
+   ],
+   "2c43963c6816": [
+    "LocalCorrespondence.ArtinMapFamily",
+    "agrees",
+    ""
+   ],
+   "2d6d8d48a4ff": [
+    "LocalCorrespondence.IsLocalLanglandsData",
+    "agrees",
+    ""
+   ],
+   "308dd0990f35": [
+    "LocalCorrespondence.Ms",
+    "agrees",
+    ""
+   ],
+   "3229e4d80210": [
+    "AutomorphicRepresentation.Rep.Loc",
+    "agrees",
+    ""
+   ],
+   "325712aa430b": [
+    "LocalCorrespondence.IsLocalLanglandsCorrespondence",
+    "agrees",
+    ""
+   ],
+   "3308be1fc619": [
+    "AutomorphicRepresentation.UnitaryMatrices",
+    "agrees",
+    ""
+   ],
+   "33b4a55c7cdf": [
+    "LocalCorrespondence.IsLocalLanglandsCorrespondence",
+    "agrees",
+    ""
+   ],
+   "33c2bc2b9af4": [
+    "AutomorphicRepresentation.SmFin",
+    "agrees",
+    ""
+   ],
+   "3566e1b7cc62": [
+    "ArtinAllFields.EF.heads",
+    "agrees",
+    ""
+   ],
+   "38a3046c29c0": [
+    "RamanujanSelberg.SmoothAt",
+    "agrees",
+    ""
+   ],
+   "3ad930d60ce9": [
+    "LocalCorrespondence.Ext.Over",
+    "agrees",
+    ""
+   ],
+   "3ca8c5c9270c": [
+    "ArchimedeanLanglandsParameter.complexQuasiCharacter",
+    "agrees",
+    ""
+   ],
+   "413c8f3ee9bd": [
+    "LocalCorrespondence.WD.IsInd",
+    "agrees",
+    ""
+   ],
+   "42032a75b487": [
+    "ArchimedeanLanglandsParameter.IsRealParameterOf",
+    "agrees",
+    ""
+   ],
+   "43605a4a7f98": [
+    "LocalCorrespondence.Ext",
+    "agrees",
+    ""
+   ],
+   "4383e9d44e64": [
+    "LocalCorrespondence.LF.q",
+    "agrees",
+    ""
+   ],
+   "43d1149ede81": [
+    "LocalCorrespondence.Natural",
+    "agrees",
+    ""
+   ],
+   "44a4faa50424": [
+    "LocalCorrespondence.EpsilonFactorFunction",
+    "agrees",
+    ""
+   ],
+   "49bd64eece64": [
+    "LocalCorrespondence.IsLocalLanglandsCorrespondence",
+    "agrees",
+    ""
+   ],
+   "4a8eccc3e986": [
+    "AutomorphicRepresentation.AdelicMaximalCompact",
+    "agrees",
+    ""
+   ],
+   "4b51fc16c020": [
+    "RamanujanSelberg.Blk",
+    "agrees",
+    ""
+   ],
+   "4b6679fef08d": [
+    "LocalCorrespondence.HasLocalLAndEpsilonFactors",
+    "agrees",
+    ""
+   ],
+   "4cdaa354eafa": [
+    "LocalCorrespondence.All",
+    "agrees",
+    ""
+   ],
+   "4cfda45b0bc5": [
+    "RamanujanSelberg.blockScalarDiagonal",
+    "agrees",
+    ""
+   ],
+   "4e95740a6c96": [
+    "AutomorphicRepresentation.Rep.Unitary",
+    "agrees",
+    ""
+   ],
+   "4ea90cfea1a6": [
+    "LocalCorrespondence.Ext.deg",
+    "agrees",
+    ""
+   ],
+   "506a4d94a25b": [
+    "LocalCorrespondence.WD",
+    "agrees",
+    ""
+   ],
+   "53c1636707b6": [
+    "AutomorphicRepresentation.StrongArtin",
+    "agrees",
+    ""
+   ],
+   "542be216e691": [
+    "LocalCorrespondence.IsArt",
+    "agrees",
+    ""
+   ],
+   "5569b78c0257": [
+    "RamanujanSelberg.emb",
+    "agrees",
+    ""
+   ],
+   "5635363db425": [
+    "AutomorphicRepresentation.Fam.Ind",
+    "agrees",
+    ""
+   ],
+   "598171d6c9b8": [
+    "LocalCorrespondence.HasLocalFactors",
+    "agrees",
+    ""
+   ],
+   "5ab77ac13fb0": [
+    "AutomorphicRepresentation.Rep.IsoTo",
+    "agrees",
+    ""
+   ],
+   "5b5bcc800e90": [
+    "AutomorphicRepresentation.Stable",
+    "agrees",
+    ""
+   ],
+   "5e38cf0799e8": [
+    "AutomorphicRepresentation.SmFin",
+    "agrees",
+    ""
+   ],
+   "5f2532fa2126": [
+    "RamanujanSelberg.lie",
+    "agrees",
+    ""
+   ],
+   "5f586a5ef638": [
+    "AutomorphicRepresentation.IrrSub",
+    "agrees",
+    ""
+   ],
+   "603732db2a3d": [
+    "LocalCorrespondence.WD",
+    "agrees",
+    ""
+   ],
+   "62482277c3cc": [
+    "AutomorphicRepresentation.Fam.IsIsobaricSum",
+    "agrees",
+    ""
+   ],
+   "6284c53bee7a": [
+    "ArchimedeanLanglandsParameter.IsRealParameterOf",
+    "agrees",
+    ""
+   ],
+   "64223d856820": [
+    "AutomorphicRepresentation.rho",
+    "agrees",
+    ""
+   ],
+   "65687ae62620": [
+    "AutomorphicRepresentation.StrongArtin",
+    "agrees",
+    ""
+   ],
+   "667e0e90670c": [
+    "ArtinGalois.Head.Main",
+    "agrees",
+    ""
+   ],
+   "676a90251247": [
+    "LocalCorrespondence.Natural",
+    "agrees",
+    ""
+   ],
+   "6a07dbaf005a": [
+    "LocalCorrespondence.LF.deg",
+    "agrees",
+    ""
+   ],
+   "6a54d1527bc6": [
+    "AutomorphicRepresentation.rt",
+    "agrees",
+    ""
+   ],
+   "6aef0ead09af": [
+    "ArtinGalois.Head.ArtinAll",
+    "agrees",
+    ""
+   ],
+   "6b4da3f639e9": [
+    "LocalCorrespondence.IsArt",
+    "agrees",
+    ""
+   ],
+   "6bdba891f4b2": [
+    "LocalCorrespondence.Mat",
+    "agrees",
+    ""
+   ],
+   "6c28d0d78fe5": [
+    "LocalCorrespondence.WD.IsRes",
+    "agrees",
+    ""
+   ],
+   "6c723f2fa826": [
+    "LocalCorrespondence.WD.tr",
+    "agrees",
+    ""
+   ],
+   "6d1b2422e00a": [
+    "AutomorphicRepresentation.Fam.Gal",
+    "agrees",
+    ""
+   ],
+   "70ba7962d0d8": [
+    "card: In a paragraph: the poster's reading",
+    "agrees",
+    ""
+   ],
+   "70bec08cd151": [
+    "AutomorphicRepresentation.AdelicFunction",
+    "agrees",
+    ""
+   ],
+   "70f656b903d5": [
+    "AutomorphicRepresentation.Rep",
+    "agrees",
+    ""
+   ],
+   "712e13e8800a": [
+    "AutomorphicRepresentation.Fam.Sum",
+    "agrees",
+    ""
+   ],
+   "718cfd9075a0": [
+    "LocalCorrespondence.Quot",
+    "agrees",
+    ""
+   ],
+   "71a86641f2e5": [
+    "LocalCorrespondence.WD.Irr",
+    "agrees",
+    ""
+   ],
+   "747187d03104": [
+    "ArtinSatoTate.rep",
+    "agrees",
+    ""
+   ],
+   "74a93c729efd": [
+    "AutomorphicRepresentation.Rep",
+    "agrees",
+    ""
+   ],
+   "76df56b9c3e6": [
+    "ArtinSatoTate.FrobAt.euler",
+    "agrees",
+    ""
+   ],
+   "77000a5aafc6": [
+    "ArtinGalois.Head.ArtinAll",
+    "agrees",
+    ""
+   ],
+   "791341df204b": [
+    "LocalCorrespondence.LF.W",
+    "agrees",
+    ""
+   ],
+   "7c84f0a181ea": [
+    "LocalCorrespondence.IsLocalLanglandsCorrespondence",
+    "agrees",
+    ""
+   ],
+   "7de5dff8e858": [
+    "LocalCorrespondence.partialLongWeylTranslate",
+    "agrees",
+    ""
+   ],
+   "835290e3326a": [
+    "LocalCorrespondence.Ms",
+    "agrees",
+    ""
+   ],
+   "846a583aa5fd": [
+    "AutomorphicRepresentation.Fam.Gal",
+    "agrees",
+    ""
+   ],
+   "8745582d30a6": [
+    "ArtinGalois.Head.Main",
+    "agrees",
+    ""
+   ],
+   "875707a7e6dd": [
+    "AutomorphicRepresentation.HasVanishingConstantTerms",
+    "agrees",
+    ""
+   ],
+   "8ac1d7d75d18": [
+    "LocalCorrespondence.HenniartUniqueness",
+    "agrees",
+    ""
+   ],
+   "8b6836dca63d": [
+    "RamanujanSelberg.G",
+    "agrees",
+    ""
+   ],
+   "8e456c038e84": [
+    "AutomorphicRepresentation.Rep.RecFin",
+    "agrees",
+    ""
+   ],
+   "90f9d798a051": [
+    "LocalCorrespondence.IsEps",
+    "agrees",
+    ""
+   ],
+   "90fddaffd43a": [
+    "ArchimedeanLanglandsParameter.IsOrderedWeightBasis",
+    "agrees",
+    ""
+   ],
+   "91964daf0513": [
+    "AutomorphicRepresentation.Rep.Rec",
+    "agrees",
+    ""
+   ],
+   "96df25aec072": [
+    "LocalCorrespondence.WD.IsDual",
+    "agrees",
+    ""
+   ],
+   "99e15bf8e321": [
+    "AutomorphicRepresentation.InInd",
+    "agrees",
+    ""
+   ],
+   "9ba04f83e3a5": [
+    "AutomorphicRepresentation.WellDefined",
+    "agrees",
+    ""
+   ],
+   "9bfd066b6678": [
+    "AutomorphicRepresentation.Fam.Res",
+    "agrees",
+    ""
+   ],
+   "9da224f7ab88": [
+    "LocalCorrespondence.HasLocalLAndEpsilonFactors",
+    "agrees",
+    ""
+   ],
+   "9fd7acca32a5": [
+    "AutomorphicRepresentation.AtInf",
+    "agrees",
+    ""
+   ],
+   "a09fd56a7d85": [
+    "RamanujanSelberg.uni",
+    "agrees",
+    ""
+   ],
+   "a19e90194e75": [
+    "LocalCorrespondence.ev",
+    "agrees",
+    ""
+   ],
+   "a1b079de915e": [
+    "AutomorphicRepresentation.StrongArtin",
+    "agrees",
+    ""
+   ],
+   "a3fa2258c807": [
+    "LocalCorrespondence.WD.inv",
+    "agrees",
+    ""
+   ],
+   "a4456e24c197": [
+    "LocalCorrespondence.HenniartUniqueness",
+    "agrees",
+    ""
+   ],
+   "a4632c86bb8d": [
+    "RamanujanSelberg.blockScalarDiagonal",
+    "agrees",
+    ""
+   ],
+   "a5ebac6ca425": [
+    "LocalCorrespondence.LocalDataNonempty",
+    "agrees",
+    ""
+   ],
+   "a6a41000ac9e": [
+    "ArchimedeanLanglandsParameter.realQuasiCharacter",
+    "agrees",
+    ""
+   ],
+   "a733d1d28699": [
+    "ArchimedeanLanglandsParameter.IsComplexParameterOf",
+    "agrees",
+    ""
+   ],
+   "a79e8bfb8a31": [
+    "LocalCorrespondence.LF.nrm",
+    "agrees",
+    ""
+   ],
+   "a896bb5195f1": [
+    "LocalCorrespondence.IsEps",
+    "agrees",
+    ""
+   ],
+   "a96a6839277d": [
+    "AutomorphicRepresentation.HasVanishingConstantTerms",
+    "agrees",
+    ""
+   ],
+   "aad976a786fd": [
+    "LocalCorrespondence.HasLocalLAndEpsilonFactors",
+    "agrees",
+    ""
+   ],
+   "ac1eeb707760": [
+    "LocalCorrespondence.iwasawaIntegral₂",
+    "agrees",
+    ""
+   ],
+   "acb8c74b8d34": [
+    "AutomorphicRepresentation.SmFin",
+    "agrees",
+    ""
+   ],
+   "ad99e60d0db7": [
+    "AutomorphicRepresentation.Match",
+    "agrees",
+    ""
+   ],
+   "af05e377039c": [
+    "AutomorphicRepresentation.FiniteAdeleRingOf",
+    "agrees",
+    ""
+   ],
+   "afd22bcdb999": [
+    "AutomorphicRepresentation.jArch",
+    "agrees",
+    ""
+   ],
+   "b104e4382898": [
+    "ArtinAllFields.EF.Head",
+    "agrees",
+    ""
+   ],
+   "b1abb2a70a00": [
+    "RamanujanSelberg.KO",
+    "agrees",
+    ""
+   ],
+   "b3aaa517dbdb": [
+    "LocalCorrespondence.WD.Iso",
+    "agrees",
+    ""
+   ],
+   "b481b78080db": [
+    "LocalCorrespondence.HenniartUniqueness",
+    "agrees",
+    ""
+   ],
+   "b49157c93b87": [
+    "LocalCorrespondence.blk",
+    "agrees",
+    ""
+   ],
+   "b590c2fd2f27": [
+    "LocalCorrespondence.Irr",
+    "agrees",
+    ""
+   ],
+   "b5ecf9d91a3c": [
+    "LocalCorrespondence.LLC",
+    "agrees",
+    ""
+   ],
+   "b697179c64e6": [
+    "RamanujanSelberg.emb",
+    "agrees",
+    ""
+   ],
+   "b7fa9646108f": [
+    "LocalCorrespondence.IsLocalLanglandsCorrespondence",
+    "corrected",
+    "Line 189 puts the condition on the parameters: each `r x _ (σ i)` is an `IsEssentiallyDiscreteParameter` of exponent `t i`, with `t` antitone. The reading attaches essentially discrete and the exponents to the σ_i themselves."
+   ],
+   "bb78eb572d65": [
+    "ArtinAllFields.EF.Head",
+    "agrees",
+    ""
+   ],
+   "bbf8fcd78977": [
+    "AutomorphicRepresentation.adelicAbs",
+    "agrees",
+    ""
+   ],
+   "bc65292d16e2": [
+    "LocalCorrespondence.LF.K",
+    "agrees",
+    ""
+   ],
+   "bdc4221dba63": [
+    "RamanujanSelberg.infinitePlaceEmbedding",
+    "agrees",
+    ""
+   ],
+   "be8bbbb90b36": [
+    "RamanujanSelberg.infinitePlaceEmbedding",
+    "agrees",
+    ""
+   ],
+   "bf495118122b": [
+    "LocalCorrespondence.WD.WeilDeligneLFactorInv",
+    "agrees",
+    ""
+   ],
+   "c03790559a8b": [
+    "LocalCorrespondence.LF.G",
+    "agrees",
+    ""
+   ],
+   "c1177377e9f6": [
+    "LocalCorrespondence.Ms",
+    "agrees",
+    ""
+   ],
+   "c30bb84228dc": [
+    "ArtinGalois.Head.Main",
+    "agrees",
+    ""
+   ],
+   "c4f3d4ea7fee": [
+    "LocalCorrespondence.LLC",
+    "agrees",
+    ""
+   ],
+   "c52be26a66d7": [
+    "RamanujanSelberg.finitePlaceEmbedding",
+    "agrees",
+    ""
+   ],
+   "c6d506bbfaab": [
+    "ArtinGalois.Head.Main",
+    "agrees",
+    ""
+   ],
+   "c707ad5260c9": [
+    "LocalCorrespondence.Ext.Im",
+    "agrees",
+    ""
+   ],
+   "c7f14d97fd59": [
+    "AutomorphicRepresentation.Rep.RecAt",
+    "agrees",
+    ""
+   ],
+   "c8397d466529": [
+    "LocalCorrespondence.HasLocalFactors",
+    "agrees",
+    ""
+   ],
+   "cbeef37e7f1e": [
+    "card: Beside the usual names: the poster's reading",
+    "agrees",
+    ""
+   ],
+   "cc665a122141": [
+    "ArchimedeanLanglandsParameter.DiscreteSeriesBlockCondition",
+    "agrees",
+    ""
+   ],
+   "ccec2fccd477": [
+    "LocalCorrespondence.WD",
+    "agrees",
+    ""
+   ],
+   "cfe0b79c07a2": [
+    "AutomorphicRepresentation.Fam.Ind",
+    "agrees",
+    ""
+   ],
+   "d20a38b9efab": [
+    "AutomorphicRepresentation.Rep.Receives",
+    "agrees",
+    ""
+   ],
+   "d50cd99ca6fa": [
+    "AutomorphicRepresentation.HasLeviBlocks",
+    "agrees",
+    ""
+   ],
+   "d6986b91d571": [
+    "ArtinAllFields.EF.Head",
+    "agrees",
+    ""
+   ],
+   "d91d835a5c37": [
+    "LocalCorrespondence.Irr.IsCentralCharacter",
+    "agrees",
+    ""
+   ],
+   "dac9b05c59f0": [
+    "LocalCorrespondence.instFieldF",
+    "agrees",
+    ""
+   ],
+   "dbaa755f5e57": [
+    "AutomorphicRepresentation.Rep.RecAt",
+    "agrees",
+    ""
+   ],
+   "dbb8e63aed9b": [
+    "LocalCorrespondence.LLC",
+    "agrees",
+    ""
+   ],
+   "dcd685615017": [
+    "LocalCorrespondence.IsEps",
+    "agrees",
+    ""
+   ],
+   "de62c0414e6d": [
+    "AutomorphicRepresentation.InfiniteAdeleSpace",
+    "agrees",
+    ""
+   ],
+   "df7e0f1b838b": [
+    "LocalCorrespondence.Ms",
+    "agrees",
+    ""
+   ],
+   "e35e89cf2b32": [
+    "LocalCorrespondence.Rec",
+    "agrees",
+    ""
+   ],
+   "e3850c31c13f": [
+    "LocalCorrespondence.Natural",
+    "agrees",
+    ""
+   ],
+   "e4e187e195be": [
+    "LocalCorrespondence.WD.IsSum",
+    "agrees",
+    ""
+   ],
+   "e5cce6ed216c": [
+    "AutomorphicRepresentation.Rep.Quotient",
+    "agrees",
+    ""
+   ],
+   "e653d3e096bb": [
+    "LocalCorrespondence.hat",
+    "agrees",
+    ""
+   ],
+   "ee3b7e9993da": [
+    "RamanujanSelberg.Pl",
+    "agrees",
+    ""
+   ],
+   "f1e4b1df203f": [
+    "LocalCorrespondence.Irr.Wh",
+    "agrees",
+    ""
+   ],
+   "f237d922b986": [
+    "LocalCorrespondence.RankinSelbergIntegralLowerRank",
+    "corrected",
+    "Line 145 does not integrate over all of GL_m: the outer integral is `iwasawaIntegral₂`, the sum over diag(ϖ^a) times the integral over the integral matrices, that is, over the quotient by the unipotent matrices. The reading should say so, as #18 does."
+   ],
+   "f2b515788155": [
+    "ArchimedeanLanglandsParameter.W",
+    "agrees",
+    ""
+   ],
+   "f49ab9c51d38": [
+    "AutomorphicRepresentation.prods",
+    "agrees",
+    ""
+   ],
+   "f4e8f4db09a7": [
+    "ArchimedeanLanglandsParameter.principalSeries",
+    "agrees",
+    ""
+   ],
+   "f511197bb27d": [
+    "LocalCorrespondence.Ext.nm",
+    "agrees",
+    ""
+   ],
+   "f70282b63101": [
+    "LocalCorrespondence.HenniartUniqueness",
+    "agrees",
+    ""
+   ],
+   "f7fe81818c93": [
+    "AutomorphicRepresentation.WellDefined",
+    "agrees",
+    ""
+   ],
+   "f89c4f9f3167": [
+    "RamanujanSelberg.Ad",
+    "agrees",
+    ""
+   ],
+   "fbddc0f96030": [
+    "LocalCorrespondence.LLC",
+    "agrees",
+    ""
+   ],
+   "fc1a09ddffe9": [
+    "LocalCorrespondence.LF.instMeasurableSpaceSubtypeGeneralLinearGroupFinAdicCompletionRingOfIntegersFVMemSubgroupKO",
+    "agrees",
+    ""
+   ],
+   "fc67624f2b7a": [
+    "LocalCorrespondence.LocalDataNonempty",
+    "agrees",
+    ""
+   ],
+   "fce2903bed23": [
+    "LocalCorrespondence.IsEps",
+    "agrees",
+    ""
+   ],
+   "fe5ad59f2560": [
+    "AutomorphicRepresentation.Notion",
+    "agrees",
+    ""
+   ]
+  },
+  "T47": {
+   "0111f1074fab": [
+    "ArthurParameters.Split.points",
+    "agrees",
+    ""
+   ],
+   "03af5f1bd617": [
+    "ArthurParameters.Split.hecke",
+    "agrees",
+    ""
+   ],
+   "03eb8bdc3c56": [
+    "ArthurParameters.Chevalley.hecke",
+    "agrees",
+    ""
+   ],
+   "04d80b3ce58a": [
+    "ArthurParameters.Cartan",
+    "agrees",
+    ""
+   ],
+   "04fb31f1fa9e": [
+    "ArthurParameters.Chevalley.rational",
+    "agrees",
+    ""
+   ],
+   "0510479b41fc": [
+    "ArthurParameters.Chevalley.points",
+    "agrees",
+    ""
+   ],
+   "1086730e68be": [
+    "ArthurParameters.Chevalley",
+    "agrees",
+    ""
+   ],
+   "13cfc070cf8b": [
+    "ArthurParameters.Chevalley.exp",
+    "agrees",
+    ""
+   ],
+   "14b808c689d2": [
+    "ArthurParameters.matrixAt",
+    "agrees",
+    ""
+   ],
+   "1652aa7921c1": [
+    "card: What the poster did not read",
+    "agrees",
+    ""
+   ],
+   "1965525bba83": [
+    "ArthurParameters.Split",
+    "agrees",
+    ""
+   ],
+   "1e354dca1831": [
+    "ArthurParameters.Split.place",
+    "agrees",
+    ""
+   ],
+   "1f923a9620f0": [
+    "ArthurParameters.Split.IsUnipotent",
+    "agrees",
+    ""
+   ],
+   "2e356d5c2bfa": [
+    "ArthurParameters.ArthurRamanujanSplitReductive",
+    "agrees",
+    ""
+   ],
+   "304f0ffea07c": [
+    "ArthurParameters.Chevalley.InSpectrum",
+    "agrees",
+    ""
+   ],
+   "35d9eeb5e1e8": [
+    "ArthurParameters.Chevalley.Arthur",
+    "agrees",
+    ""
+   ],
+   "3b177818d29c": [
+    "ArthurParameters.Split",
+    "agrees",
+    ""
+   ],
+   "47a9d91838c5": [
+    "ArthurParameters.Chevalley.cochar",
+    "agrees",
+    ""
+   ],
+   "5022756f5159": [
+    "ArthurParameters.Split.InSpectrum",
+    "agrees",
+    ""
+   ],
+   "52ae2e8d163f": [
+    "ArthurParameters.Split",
+    "agrees",
+    ""
+   ],
+   "54bbc61d3a30": [
+    "ArthurParameters.Chevalley",
+    "agrees",
+    ""
+   ],
+   "59ea6aae4597": [
+    "ArthurParameters.ramanujan_conjecture_arthur_form",
+    "agrees",
+    ""
+   ],
+   "609c2eb22cf6": [
+    "ArthurParameters.matrixAt",
+    "agrees",
+    ""
+   ],
+   "641f364c0141": [
+    "ArthurParameters.Chevalley.Arthur",
+    "agrees",
+    ""
+   ],
+   "66818e9f09ea": [
+    "ArthurParameters.ArthurRamanujanSplitReductive",
+    "agrees",
+    ""
+   ],
+   "6a40aecfa0ad": [
+    "ArthurParameters.Split",
+    "agrees",
+    ""
+   ],
+   "6c61f8935941": [
+    "ArthurParameters.Split.Space",
+    "agrees",
+    ""
+   ],
+   "6d70053adb4c": [
+    "card: Beside the conjecture it is named for: the poster's reading",
+    "agrees",
+    ""
+   ],
+   "70e405cad3d6": [
+    "ArthurParameters.adeleAt",
+    "agrees",
+    ""
+   ],
+   "711beb76a395": [
+    "ArthurParameters.Chevalley.place",
+    "agrees",
+    ""
+   ],
+   "769184ca15e7": [
+    "ArthurParameters.Chevalley.InSpectrum",
+    "agrees",
+    ""
+   ],
+   "771da509253e": [
+    "ArthurParameters.Split.place",
+    "agrees",
+    ""
+   ],
+   "81a758f7bd66": [
+    "ArthurParameters.Datum",
+    "agrees",
+    ""
+   ],
+   "863153770532": [
+    "ArthurParameters.Split.Arthur",
+    "agrees",
+    ""
+   ],
+   "8933caaa4485": [
+    "ArthurParameters.Chevalley",
+    "agrees",
+    ""
+   ],
+   "89775bd739f5": [
+    "ArthurParameters.Chevalley.Space",
+    "agrees",
+    ""
+   ],
+   "89eff0edce89": [
+    "card: In a paragraph: the poster's reading",
+    "corrected",
+    "The last sentences fit the Chevalley case only. For a split group (Reductive.lean lines 77 to 79) the Arthur form is asked of the numbers ∏_k g_k^(coroot i k), not of `g`, and a first clause asks absolute value 1 on every `μ` orthogonal to the roots."
+   ],
+   "8a4c683aa3ea": [
+    "ArthurParameters.Chevalley",
+    "agrees",
+    ""
+   ],
+   "9a174bb529a3": [
+    "ArthurParameters.Chevalley.integral",
+    "agrees",
+    ""
+   ],
+   "9c173c9dce11": [
+    "ArthurParameters.Split.Arthur",
+    "agrees",
+    ""
+   ],
+   "a4f26f3e545c": [
+    "ArthurParameters.HasArthurForm",
+    "agrees",
+    ""
+   ],
+   "a7558a96ceb2": [
+    "ArthurParameters.HasArthurForm",
+    "agrees",
+    ""
+   ],
+   "a86788d3d803": [
+    "ArthurParameters.Split.InSpectrum",
+    "agrees",
+    ""
+   ],
+   "b55f11669920": [
+    "ArthurParameters.Split.integral",
+    "agrees",
+    ""
+   ],
+   "b7ca6136faf0": [
+    "ArthurParameters.Chevalley",
+    "agrees",
+    ""
+   ],
+   "c69b303e9a96": [
+    "ArthurParameters.adeleAt",
+    "agrees",
+    ""
+   ],
+   "c72aa28b5fc6": [
+    "ArthurParameters.Split.InSpectrum",
+    "agrees",
+    ""
+   ],
+   "cddcdddbde3f": [
+    "ArthurParameters.Split.IsPlaneWave",
+    "agrees",
+    ""
+   ],
+   "ce5436a13717": [
+    "ArthurParameters.Chevalley.IsPlaneWave",
+    "agrees",
+    ""
+   ],
+   "d022eb74b1fb": [
+    "ArthurParameters.Split.IsPlaneWave",
+    "agrees",
+    ""
+   ],
+   "d0d8923055b5": [
+    "ArthurParameters.Chevalley.IsPlaneWave",
+    "agrees",
+    ""
+   ],
+   "d1cbd7d4520f": [
+    "ArthurParameters.Split.torus",
+    "agrees",
+    ""
+   ],
+   "d317ad5254fc": [
+    "ArthurParameters.Chevalley.place",
+    "agrees",
+    ""
+   ],
+   "d457ec6ae412": [
+    "ArthurParameters.HasArthurForm",
+    "agrees",
+    ""
+   ],
+   "d5ae819b920e": [
+    "ArthurParameters.Split",
+    "agrees",
+    ""
+   ],
+   "dd75f9bbf649": [
+    "ArthurParameters.Split.Arthur",
+    "agrees",
+    ""
+   ],
+   "dff471380554": [
+    "ArthurParameters.HasArthurForm",
+    "agrees",
+    ""
+   ],
+   "e081754d28c9": [
+    "ArthurParameters.Split.rational",
+    "agrees",
+    ""
+   ],
+   "e2ef53b8bb9f": [
+    "ArthurParameters.HasArthurForm",
+    "agrees",
+    ""
+   ],
+   "e46192de19bb": [
+    "ArthurParameters.HasArthurForm",
+    "agrees",
+    ""
+   ],
+   "e668a6bf5157": [
+    "ArthurParameters.Split.IsPlaneWave",
+    "agrees",
+    ""
+   ],
+   "ea2dd655d1b5": [
+    "ArthurParameters.Split",
+    "agrees",
+    ""
+   ],
+   "f4493aacdb6c": [
+    "ArthurParameters.Chevalley.IsUnipotent",
+    "agrees",
+    ""
+   ],
+   "fb3d844cc892": [
+    "ArthurParameters.Chevalley",
+    "agrees",
+    ""
+   ]
+  },
+  "T48": {
+   "074492689af4": [
+    "ArthurParameters.Chevalley.Ramanujan",
+    "agrees",
+    ""
+   ],
+   "0e3ef65f71fc": [
+    "ArthurParameters.Split.Ramanujan",
+    "agrees",
+    ""
+   ],
+   "1706dc370337": [
+    "ArthurParameters.Split.Ramanujan",
+    "agrees",
+    ""
+   ],
+   "19d837bf9df9": [
+    "ArthurParameters.Split.Ramanujan",
+    "agrees",
+    ""
+   ],
+   "28899dfba2a6": [
+    "ArthurParameters.Split.Ramanujan",
+    "agrees",
+    ""
+   ],
+   "2a65465c4d93": [
+    "ArthurParameters.Unitary.IsIrreducible",
+    "agrees",
+    ""
+   ],
+   "512d7dc1d443": [
+    "ArthurParameters.Unitary.IsGeneric",
+    "agrees",
+    ""
+   ],
+   "5ab0bef96582": [
+    "ArthurParameters.GenericIwahoriTemperedness",
+    "agrees",
+    ""
+   ],
+   "5f15df42d17a": [
+    "ArthurParameters.Unitary.IsGeneric",
+    "agrees",
+    ""
+   ],
+   "6e8deae0fff0": [
+    "ArthurParameters.Unitary.IsSmooth",
+    "agrees",
+    ""
+   ],
+   "7f4220761ee7": [
+    "ArthurParameters.Unitary.IsTempered",
+    "agrees",
+    ""
+   ],
+   "8134115ec0d9": [
+    "ArthurParameters.Unitary.IsWeaklyIn",
+    "agrees",
+    ""
+   ],
+   "8a5e312790fa": [
+    "card: Beside the usual words: the poster's reading",
+    "agrees",
+    ""
+   ],
+   "8f3c78669009": [
+    "ArthurParameters.generic_tempered_of_iwahori_fixed",
+    "agrees",
+    ""
+   ],
+   "99de80a8cfdd": [
+    "ArthurParameters.Unitary.IsWeaklyIn",
+    "agrees",
+    ""
+   ],
+   "a8c5f511e21b": [
+    "ArthurParameters.Chevalley.Ramanujan",
+    "agrees",
+    ""
+   ],
+   "ad138d5a32ac": [
+    "ArthurParameters.Unitary.IsGeneric",
+    "agrees",
+    ""
+   ],
+   "c53722dcc05c": [
+    "ArthurParameters.Unitary.HasIwahoriVector",
+    "agrees",
+    ""
+   ],
+   "e7215f05402f": [
+    "ArthurParameters.GenericIwahoriTemperedness",
+    "agrees",
+    ""
+   ],
+   "eb30faf3e64c": [
+    "ArthurParameters.Chevalley.Ramanujan",
+    "agrees",
+    ""
+   ],
+   "f021899f15b1": [
+    "card: In a paragraph: the poster's reading",
+    "agrees",
+    ""
+   ],
+   "f4228533dc94": [
+    "card: What the poster did not read",
+    "agrees",
+    ""
+   ]
+  },
+  "T49": {
+   "026401b9cf89": [
+    "PadicHodge.instCommRingBdR",
+    "agrees",
+    ""
+   ],
+   "0ba2ff5ca8f4": [
+    "PadicHodge.Good",
+    "agrees",
+    ""
+   ],
+   "0e0579aeaedb": [
+    "PadicHodge.logT",
+    "agrees",
+    ""
+   ],
+   "0f3483398334": [
+    "PadicHodge.muMon",
+    "agrees",
+    ""
+   ],
+   "1241e7131742": [
+    "PadicHodge.Acris",
+    "agrees",
+    ""
+   ],
+   "13c788d2cae5": [
+    "PadicHodge.σD",
+    "agrees",
+    ""
+   ],
+   "16fa99db88bb": [
+    "PadicHodge.PadicComplexIntegers₃",
+    "agrees",
+    ""
+   ],
+   "1d6bb48aba49": [
+    "PadicHodge.compMap",
+    "agrees",
+    ""
+   ],
+   "1daf6d318b1f": [
+    "PadicHodge.factorPow_comp_completionLevel",
+    "agrees",
+    ""
+   ],
+   "1db0282d2684": [
+    "PadicHodge.padicCompletionMap₂",
+    "agrees",
+    ""
+   ],
+   "1e4a15dfcf62": [
+    "PadicHodge.deRhamSubmonoid",
+    "agrees",
+    ""
+   ],
+   "1fc7aaf8cfea": [
+    "PadicHodge.instAlgebraPadicIntAinf",
+    "agrees",
+    ""
+   ],
+   "2afa0d5eebe2": [
+    "PadicHodge.σA",
+    "agrees",
+    ""
+   ],
+   "2c80a666afbb": [
+    "PadicHodge.BdR",
+    "agrees",
+    ""
+   ],
+   "359cff736dca": [
+    "PadicHodge.Acris0",
+    "agrees",
+    ""
+   ],
+   "37047315c0a6": [
+    "PadicHodge.Bcris",
+    "agrees",
+    ""
+   ],
+   "388b5d1f0d15": [
+    "MainClauses.ArithmeticGeometry.Ring.St_words",
+    "agrees",
+    ""
+   ],
+   "3ea1d35981ff": [
+    "PadicHodge.IsLog",
+    "agrees",
+    ""
+   ],
+   "3f01d7980921": [
+    "PadicHodge.σF",
+    "agrees",
+    ""
+   ],
+   "42a3b75fe28f": [
+    "PadicHodge.extA",
+    "agrees",
+    ""
+   ],
+   "46673e85f6f9": [
+    "PadicHodge.IsLog",
+    "agrees",
+    ""
+   ],
+   "4fb854e038f8": [
+    "PadicHodge.factorPow_comp_completionLevel",
+    "agrees",
+    ""
+   ],
+   "4ff5f6da088e": [
+    "PadicHodge.coeffTensorMap",
+    "agrees",
+    ""
+   ],
+   "56a00d871c0f": [
+    "PadicHodge.extB",
+    "agrees",
+    ""
+   ],
+   "57304f894c38": [
+    "PadicHodge.dividedPowerGenerators",
+    "agrees",
+    ""
+   ],
+   "598a402a0807": [
+    "PadicHodge.Fl",
+    "agrees",
+    ""
+   ],
+   "599153efab37": [
+    "PadicHodge.σC",
+    "agrees",
+    ""
+   ],
+   "5b6883383bec": [
+    "PadicHodge.σB",
+    "agrees",
+    ""
+   ],
+   "5d1be06710e3": [
+    "PadicHodge.instAlgebraPadicIntBdR",
+    "agrees",
+    ""
+   ],
+   "5d32df8ed041": [
+    "MainClauses.ArithmeticGeometry.Ring.HasBasis",
+    "agrees",
+    ""
+   ],
+   "5d91f755c00b": [
+    "MainClauses.ArithmeticGeometry.Ring.IsRep",
+    "agrees",
+    ""
+   ],
+   "5f1844c75580": [
+    "MainClauses.ArithmeticGeometry.Ring.IsRep",
+    "agrees",
+    ""
+   ],
+   "64103ea1c8ea": [
+    "PadicHodge.good_σ",
+    "agrees",
+    ""
+   ],
+   "648b05000d93": [
+    "MainClauses.ArithmeticGeometry.Ring.St_monodromy",
+    "agrees",
+    ""
+   ],
+   "68a8d6909b2b": [
+    "PadicHodge.compLev",
+    "agrees",
+    ""
+   ],
+   "6c000cd0df05": [
+    "PadicHodge.good_σ",
+    "agrees",
+    ""
+   ],
+   "7350a5b53884": [
+    "PadicHodge.Γ",
+    "agrees",
+    ""
+   ],
+   "751ec871b64a": [
+    "PadicHodge.BdRPlus",
+    "agrees",
+    ""
+   ],
+   "77fc2f83eed9": [
+    "MainClauses.ArithmeticGeometry.Ring.St_words",
+    "agrees",
+    ""
+   ],
+   "7884795f67d7": [
+    "MainClauses.ArithmeticGeometry.Ring.St_words",
+    "agrees",
+    ""
+   ],
+   "7f0df601377f": [
+    "PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR",
+    "agrees",
+    ""
+   ],
+   "7f293697a8e4": [
+    "PadicHodge.muSet",
+    "agrees",
+    ""
+   ],
+   "7f7cd3028592": [
+    "PadicHodge.σO",
+    "agrees",
+    ""
+   ],
+   "82ea31582008": [
+    "MainClauses.ArithmeticGeometry.Ring.monodromy",
+    "agrees",
+    ""
+   ],
+   "84cc1248179f": [
+    "PadicHodge.IsLog",
+    "agrees",
+    ""
+   ],
+   "8594ddc8bdfa": [
+    "PadicHodge.σS",
+    "agrees",
+    ""
+   ],
+   "87bed0a54b4e": [
+    "card: Beside the theorem it is named for: the poster's reading",
+    "agrees",
+    ""
+   ],
+   "90313153073d": [
+    "MainClauses.ArithmeticGeometry.Ring.St_monodromy",
+    "agrees",
+    ""
+   ],
+   "914faf0351d1": [
+    "PadicHodge.Ainf",
+    "agrees",
+    ""
+   ],
+   "93e003a2555f": [
+    "card: What the poster did not read",
+    "corrected",
+    "The list of outside words omits `algClosureTensorMap` (line 31) and `PadicHodge.act` (lines 32-33), and lines 31-33 are equalities, not equivalences. The words do occur in the gate's statement, through `St_words p` at line 189; only the conclusion is free of them."
+   ],
+   "9cee54f1e5db": [
+    "PadicHodge.Good.mem",
+    "agrees",
+    ""
+   ],
+   "a1eb0dc16d61": [
+    "PadicHodge.extP",
+    "agrees",
+    ""
+   ],
+   "a25ba19dbf67": [
+    "PadicHodge.zpW",
+    "agrees",
+    ""
+   ],
+   "a432dc5dac64": [
+    "PadicHodge.pb",
+    "agrees",
+    ""
+   ],
+   "aed5ce5829e7": [
+    "PadicHodge.σP",
+    "agrees",
+    ""
+   ],
+   "af3a8e3b8d99": [
+    "PadicHodge.tm",
+    "agrees",
+    ""
+   ],
+   "b4c1e8fb5057": [
+    "MainClauses.ArithmeticGeometry.Ring.IsRep",
+    "agrees",
+    ""
+   ],
+   "b518ea3c9a99": [
+    "PadicHodge.θ",
+    "agrees",
+    ""
+   ],
+   "b6262a7ed30f": [
+    "PadicHodge.Qp",
+    "agrees",
+    ""
+   ],
+   "b6eb80fd8f91": [
+    "card: In a paragraph: the poster's reading",
+    "corrected",
+    "The gate at line 189 proves `St_monodromy p` only from the hypothesis `w : St_words p`; the paragraph gives the statement without that hypothesis."
+   ],
+   "bcc0fab44dec": [
+    "PadicHodge.extB",
+    "agrees",
+    ""
+   ],
+   "bda9611342f9": [
+    "PadicHodge.ker_σ",
+    "agrees",
+    ""
+   ],
+   "c053d732eb24": [
+    "PadicHodge.PadicCompletionRing₂",
+    "agrees",
+    ""
+   ],
+   "c184bfd8e3cb": [
+    "PadicHodge.kerP",
+    "agrees",
+    ""
+   ],
+   "c3ab2daba3d1": [
+    "PadicHodge.σD",
+    "agrees",
+    ""
+   ],
+   "c55040381333": [
+    "PadicHodge.instAlgebraBdRpBdR",
+    "agrees",
+    ""
+   ],
+   "c95040995ff3": [
+    "PadicHodge.PadicCoeffField",
+    "agrees",
+    ""
+   ],
+   "cb8d3aae8926": [
+    "MainClauses.ArithmeticGeometry.Ring.St_words",
+    "agrees",
+    ""
+   ],
+   "ce7a7541b099": [
+    "PadicHodge.Good.mem",
+    "agrees",
+    ""
+   ],
+   "d96bb4dac308": [
+    "PadicHodge.σO",
+    "agrees",
+    ""
+   ],
+   "dabb783db15c": [
+    "PadicHodge.instAlgebraAinfPBdRp",
+    "agrees",
+    ""
+   ],
+   "db66474dbbc2": [
+    "PadicHodge.kummerCocycle₃",
+    "agrees",
+    ""
+   ],
+   "e4efe922f293": [
+    "MainClauses.ArithmeticGeometry.Ring.HasBasis",
+    "agrees",
+    ""
+   ],
+   "e8ad4052ef43": [
+    "PadicHodge.AinfP",
+    "agrees",
+    ""
+   ],
+   "e9581422187e": [
+    "PadicHodge.σDp",
+    "agrees",
+    ""
+   ],
+   "ee9bb930123e": [
+    "PadicHodge.Bst",
+    "agrees",
+    ""
+   ],
+   "f143e82757fa": [
+    "MainClauses.ArithmeticGeometry.Ring.St_words",
+    "agrees",
+    ""
+   ],
+   "f31158129efb": [
+    "PadicHodge.Good",
+    "agrees",
+    ""
+   ],
+   "f4e56054d714": [
+    "PadicHodge.Good",
+    "agrees",
+    ""
+   ],
+   "fbb1dce863cf": [
+    "PadicHodge.σS",
+    "agrees",
+    ""
+   ],
+   "fedee347611e": [
+    "PadicHodge.ker_σ",
+    "agrees",
+    ""
+   ]
+  },
+  "T50": {
+   "00950be917a5": [
+    "GaussianFoundations.Points.H1.TheoremB",
+    "agrees",
+    ""
+   ],
+   "00ff15a9ed46": [
+    "GaussianFoundations.Integers.Cover",
+    "agrees",
+    ""
+   ],
+   "015b587c8a30": [
+    "GaussianFoundations.Points.Point.HasCoords",
+    "agrees",
+    ""
+   ],
+   "048a06614c0d": [
+    "GaussianFoundations.Places",
+    "agrees",
+    ""
+   ],
+   "068d0b09dd48": [
+    "GaussianFoundations.Galois.SubField.instCompleteLattice",
+    "agrees",
+    ""
+   ],
+   "0ab3394588ba": [
+    "GaussianFoundations.Points.Point",
+    "agrees",
+    ""
+   ],
+   "0bdb874ffad4": [
+    "GaussianFoundations.Degrees",
+    "agrees",
+    ""
+   ],
+   "0d3e007d70eb": [
+    "GaussianFoundations.Integers.Theta",
+    "agrees",
+    ""
+   ],
+   "0ebf7279568c": [
+    "GaussianFoundations.Ranked",
+    "agrees",
+    ""
+   ],
+   "11d032456c8a": [
+    "GaussianFoundations.Points.Scalars",
+    "agrees",
+    ""
+   ],
+   "14b0e728eec2": [
+    "GaussianFoundations.Points.ZerosArePoints",
+    "agrees",
+    ""
+   ],
+   "164a3a7340ef": [
+    "GaussianFoundations.Integers.Theta",
+    "corrected",
+    "The quantifiers of lines 38 to 39 are left out: there is one `C` such that for every h > 0, for all but finitely many primes `p` (the exceptions may depend on `h`), for every `t` and every j ≥ 1 the bound C * h holds."
+   ],
+   "1678701d946a": [
+    "GaussianFoundations.Hom",
+    "agrees",
+    ""
+   ],
+   "1917cd81a585": [
+    "GaussianFoundations.Neutral",
+    "agrees",
+    ""
+   ],
+   "1a1ae4b98600": [
+    "GaussianFoundations.Points.H1.RationalPointsDuality",
+    "agrees",
+    ""
+   ],
+   "1cf4be44118b": [
+    "GaussianFoundations.Tensor",
+    "agrees",
+    ""
+   ],
+   "1d6f1e79ee7d": [
+    "GaussianFoundations.Points.RationalPointsTheorem",
+    "agrees",
+    ""
+   ],
+   "1ebdbfda4fb5": [
+    "GaussianFoundations.Points.HardFlag",
+    "agrees",
+    ""
+   ],
+   "1f89ecddc3ce": [
+    "GaussianFoundations.Class.instCompleteLattice",
+    "agrees",
+    ""
+   ],
+   "2134169ad83d": [
+    "GaussianFoundations.exc",
+    "agrees",
+    ""
+   ],
+   "2136bb26e472": [
+    "GaussianFoundations.Sheaves",
+    "agrees",
+    ""
+   ],
+   "24ba7bd1b23e": [
+    "GaussianFoundations.Points.IsExample",
+    "agrees",
+    ""
+   ],
+   "2593128bc959": [
+    "GaussianFoundations.Points.RationalPointsTheorem",
+    "agrees",
+    ""
+   ],
+   "2cb2cf23f05d": [
+    "GaussianFoundations.Class",
+    "agrees",
+    ""
+   ],
+   "315131a122f6": [
+    "GaussianFoundations.Mat.app",
+    "agrees",
+    ""
+   ],
+   "32438fdd8c48": [
+    "GaussianFoundations.Integers.Cover",
+    "agrees",
+    ""
+   ],
+   "38a179fc5300": [
+    "GaussianFoundations.Points.RationalPointsTheorem",
+    "agrees",
+    ""
+   ],
+   "3e17e75b66bc": [
+    "GaussianFoundations.Lin",
+    "agrees",
+    ""
+   ],
+   "3ecd86c66d81": [
+    "GaussianFoundations.Integers.Above",
+    "agrees",
+    ""
+   ],
+   "3eecbed89f94": [
+    "GaussianFoundations.RankLattice.metric",
+    "agrees",
+    ""
+   ],
+   "40f347781b76": [
+    "GaussianFoundations.Class.Closed",
+    "agrees",
+    ""
+   ],
+   "412b55e8ce6f": [
+    "GaussianFoundations.Points.Hard",
+    "agrees",
+    ""
+   ],
+   "414de058831d": [
+    "GaussianFoundations.Places",
+    "agrees",
+    ""
+   ],
+   "49923599edce": [
+    "GaussianFoundations.Points.Point",
+    "corrected",
+    "The fields quoted (lines 47 to 52) are about products on `ι ⊕ κ`, that is direct sums, and images and kernels by matrices over `k`; no field mentions a tensor product, so the word tensor in the poster's reading is an inference, not something the lines say."
+   ],
+   "4b478d22def5": [
+    "GaussianFoundations.Points.RationalPointsTheorem",
+    "agrees",
+    ""
+   ],
+   "4cbf5e05c1c9": [
+    "GaussianFoundations.Points.H1.RationalPointsDuality",
+    "agrees",
+    ""
+   ],
+   "4cfaad6c01ec": [
+    "GaussianFoundations.Points.HardFlag",
+    "agrees",
+    ""
+   ],
+   "5415f7bd8a84": [
+    "GaussianFoundations.Points.PointsAreZeros",
+    "agrees",
+    ""
+   ],
+   "5455ea50f48c": [
+    "GaussianFoundations.Points.HardExampleExists",
+    "agrees",
+    ""
+   ],
+   "54c30feba5d5": [
+    "GaussianFoundations.Points.ScalarsExist",
+    "agrees",
+    ""
+   ],
+   "56fd05cbaaf1": [
+    "GaussianFoundations.Points.PointsAreZeros",
+    "agrees",
+    ""
+   ],
+   "5738b901cddd": [
+    "GaussianFoundations.Points.H1",
+    "agrees",
+    ""
+   ],
+   "59c803088247": [
+    "GaussianFoundations.Class",
+    "agrees",
+    ""
+   ],
+   "5c2cb316af4d": [
+    "GaussianFoundations.Points.rational",
+    "agrees",
+    ""
+   ],
+   "5c8e122ec4e3": [
+    "GaussianFoundations.Ranked.rank_bot",
+    "agrees",
+    ""
+   ],
+   "5d76e40be7b3": [
+    "GaussianFoundations.Points.HardFlag",
+    "agrees",
+    ""
+   ],
+   "5efaa243a40d": [
+    "GaussianFoundations.Points.ZerosArePoints",
+    "agrees",
+    ""
+   ],
+   "61f730afefb2": [
+    "GaussianFoundations.World",
+    "corrected",
+    "`IsPacking Φ` (lines 86 to 90) says the first projection of `Φ` is `Q.pow ι` for some subobject `Q` of `M`, the second is all of `M`, and `Φ` is functional and injective: a bijection from a power of `Q` onto `M`, not a map of the power of `M` into `M`."
+   ],
+   "62e891ab33fe": [
+    "GaussianFoundations.Flow",
+    "agrees",
+    ""
+   ],
+   "633f51b8bae9": [
+    "GaussianFoundations.Points.line",
+    "agrees",
+    ""
+   ],
+   "6407e4de2254": [
+    "GaussianFoundations.Integers.constants",
+    "agrees",
+    ""
+   ],
+   "666c2bb8e55b": [
+    "GaussianFoundations.Galois.SubField.instCompleteLattice",
+    "agrees",
+    ""
+   ],
+   "682ff3a983bd": [
+    "GaussianFoundations.Ranked",
+    "agrees",
+    ""
+   ],
+   "684a0275f79d": [
+    "GaussianFoundations.Points.H1",
+    "agrees",
+    ""
+   ],
+   "696a79f40bd0": [
+    "GaussianFoundations.Sited",
+    "agrees",
+    ""
+   ],
+   "698ee19a430b": [
+    "GaussianFoundations.Points.H1",
+    "agrees",
+    ""
+   ],
+   "6cdefac1b6bf": [
+    "GaussianFoundations.Points.H1.ZerosArePoints₂",
+    "agrees",
+    ""
+   ],
+   "6d783a4fb32e": [
+    "GaussianFoundations.Places",
+    "agrees",
+    ""
+   ],
+   "6e8d1cc12c0b": [
+    "GaussianFoundations.Degrees",
+    "agrees",
+    ""
+   ],
+   "70b87e753755": [
+    "GaussianFoundations.Places",
+    "corrected",
+    "`wordOrder k` (Places/Defs.lean line 20) is the infimum over the `k`-element subsets of the sum of the draws, the sum of the `k` smallest, not an order statistic. The common tail is a hypothesis of `tail_sorted` only; `law_words` (line 114) does not ask it."
+   ],
+   "71fd4933051e": [
+    "GaussianFoundations.Points.H1",
+    "agrees",
+    ""
+   ],
+   "73a14524c7d1": [
+    "GaussianFoundations.Flow",
+    "agrees",
+    ""
+   ],
+   "78e6130111a3": [
+    "GaussianFoundations.Flow",
+    "agrees",
+    ""
+   ],
+   "7d034cf7850d": [
+    "GaussianFoundations.Points.RationalPointsTheorem",
+    "agrees",
+    ""
+   ],
+   "8109fdad435d": [
+    "GaussianFoundations.Points.H1",
+    "agrees",
+    ""
+   ],
+   "828fe138e722": [
+    "GaussianFoundations.Sheaves",
+    "agrees",
+    ""
+   ],
+   "852a075f2571": [
+    "GaussianFoundations.Points.Point",
+    "agrees",
+    ""
+   ],
+   "86a86555951c": [
+    "GaussianFoundations.RankLattice.metric",
+    "agrees",
+    ""
+   ],
+   "887569842795": [
+    "GaussianFoundations.Integers.Theta",
+    "agrees",
+    ""
+   ],
+   "8a467b5a728c": [
+    "GaussianFoundations.Degrees",
+    "agrees",
+    ""
+   ],
+   "8cb6b36fae97": [
+    "GaussianFoundations.Points.H1",
+    "agrees",
+    ""
+   ],
+   "8e5caa111cb3": [
+    "GaussianFoundations.Galois.SubField",
+    "agrees",
+    ""
+   ],
+   "8e8036491d51": [
+    "GaussianFoundations.Lin.Sub.map",
+    "agrees",
+    ""
+   ],
+   "9b318742851a": [
+    "GaussianFoundations.Places",
+    "agrees",
+    ""
+   ],
+   "9e61a9001bb6": [
+    "GaussianFoundations.Integers.Theta",
+    "agrees",
+    ""
+   ],
+   "a037ece5529c": [
+    "GaussianFoundations.Points.Ground",
+    "agrees",
+    ""
+   ],
+   "a239263deb2c": [
+    "GaussianFoundations.Neutral",
+    "agrees",
+    ""
+   ],
+   "a2cc3ea9da2d": [
+    "GaussianFoundations.Places",
+    "corrected",
+    "Every one of lines 125 to 129 has the hypothesis 0 ≤ V (and 0 ≤ V', 0 ≤ c): the statements are for divisors that are not negative and a scalar that is not negative."
+   ],
+   "a39a8390cda3": [
+    "GaussianFoundations.Points.coord",
+    "agrees",
+    ""
+   ],
+   "a961516b3e4f": [
+    "GaussianFoundations.Points.H1.ZerosArePoints₂",
+    "agrees",
+    ""
+   ],
+   "a997a4040fa9": [
+    "GaussianFoundations.Degrees",
+    "agrees",
+    ""
+   ],
+   "a99e70344e37": [
+    "GaussianFoundations.Mat.app",
+    "agrees",
+    ""
+   ],
+   "ab10dbc10ae8": [
+    "GaussianFoundations.Points.HardFlag",
+    "agrees",
+    ""
+   ],
+   "ab8b4681b2ea": [
+    "GaussianFoundations.Lin.Sub",
+    "agrees",
+    ""
+   ],
+   "b2fa2920e9e4": [
+    "GaussianFoundations.World",
+    "agrees",
+    ""
+   ],
+   "b4b20344c05a": [
+    "GaussianFoundations.Points.Point.Over",
+    "agrees",
+    ""
+   ],
+   "b4d7562f87e6": [
+    "GaussianFoundations.Points.M",
+    "agrees",
+    ""
+   ],
+   "bc44d2dc8a27": [
+    "GaussianFoundations.Lax",
+    "agrees",
+    ""
+   ],
+   "bd9a88a58486": [
+    "GaussianFoundations.Lax",
+    "agrees",
+    ""
+   ],
+   "be5dfaecbc58": [
+    "GaussianFoundations.Points.RationalPointsTheorem",
+    "agrees",
+    ""
+   ],
+   "be784234a34f": [
+    "GaussianFoundations.Points.main",
+    "agrees",
+    ""
+   ],
+   "bf210f8f6afe": [
+    "GaussianFoundations.Class.instCompleteLattice",
+    "agrees",
+    ""
+   ],
+   "c0b79f83284a": [
+    "GaussianFoundations.Lin.Sub.comap",
+    "agrees",
+    ""
+   ],
+   "c2cf73a57a94": [
+    "GaussianFoundations.RankLattice",
+    "agrees",
+    ""
+   ],
+   "c66d95555ea8": [
+    "GaussianFoundations.Integers.Theta.field",
+    "agrees",
+    ""
+   ],
+   "c933857b6376": [
+    "card: What the poster did not read",
+    "agrees",
+    ""
+   ],
+   "ca1cef392efd": [
+    "GaussianFoundations.Sited",
+    "agrees",
+    ""
+   ],
+   "cc5ef8468cb0": [
+    "GaussianFoundations.Emb",
+    "agrees",
+    ""
+   ],
+   "cdf563e5f736": [
+    "GaussianFoundations.Points.HardFlag",
+    "agrees",
+    ""
+   ],
+   "cfd7d9fc8ba2": [
+    "GaussianFoundations.Mat",
+    "agrees",
+    ""
+   ],
+   "d22b65d1aca1": [
+    "GaussianFoundations.Points.H1.ZerosArePoints₂",
+    "corrected",
+    "As at `TheoremB`: `h.eigen s` is (line 101) the dimension of the span of the vectors `v` with √(Z.exp z) • h.U z v = exp(s * Z.pos z) • v for every `z`, and the reading only names it."
+   ],
+   "d2d74ea35d75": [
+    "GaussianFoundations.Points.Point",
+    "agrees",
+    ""
+   ],
+   "d43eb9bc4ddb": [
+    "GaussianFoundations.RankLattice",
+    "agrees",
+    ""
+   ],
+   "d7f96d18c8ba": [
+    "card: What the poster can and cannot say",
+    "agrees",
+    ""
+   ],
+   "dc31ebe8e76a": [
+    "GaussianFoundations.Points.H1.RationalPointsDuality",
+    "agrees",
+    ""
+   ],
+   "dcac41e74a22": [
+    "GaussianFoundations.Places",
+    "agrees",
+    ""
+   ],
+   "dd0f0164db87": [
+    "GaussianFoundations.Points.PointsAreZeros",
+    "agrees",
+    ""
+   ],
+   "ddcec88e897d": [
+    "GaussianFoundations.Points.HardFlag",
+    "agrees",
+    ""
+   ],
+   "de5aa489d13e": [
+    "GaussianFoundations.World",
+    "agrees",
+    ""
+   ],
+   "df377e68efd4": [
+    "GaussianFoundations.Sheaves",
+    "corrected",
+    "Lines 81 and 82 hold only for sheaves that are apart (`Apart F G`, `Apart (sheaf X) G`), and line 83 only for 0 ≤ V and 0 ≤ V'; there the product is the power `Unit × Unit` of the ideal sheaf of V + V'."
+   ],
+   "e229e31a5bdb": [
+    "GaussianFoundations.Integers.Cover",
+    "agrees",
+    ""
+   ],
+   "e240a42fbede": [
+    "card: In a paragraph: the poster's reading",
+    "corrected",
+    "`ZerosArePoints` also asks `CharZero k` (line 158), which `PointsAreZeros` does not. `PointsAreZeros` also contains `ScalarsExist`, `PairsSpan` and `RationalPointsDuality`, and the classes span a dense subspace of `H`, not all of it."
+   ],
+   "e63f217bdf18": [
+    "GaussianFoundations.Points.H1.RationalPointsDuality",
+    "corrected",
+    "In line 134 `P` is not one point: `Sharp` (line 103) takes `P : ℕ → Point k L`, a sequence of rational points whose classes tend to `u` and whose naive heights tend to ‖u‖ ^ 2 along `hyperfilter ℕ`."
+   ],
+   "e6c22f8e0dc0": [
+    "GaussianFoundations.Site",
+    "corrected",
+    "Sets of sites are quoted too: line 17 of `Sited` asks for a countable `S : Set Site`, and `On S`, `On Sᶜ`, `On ∅` appear in `Tensor`, `World` and `Scalars`. What is not used is the structure of the real numbers."
+   ],
+   "e6efda4644a8": [
+    "GaussianFoundations.Points.H1.PairsSpan",
+    "agrees",
+    ""
+   ],
+   "e700c2268b48": [
+    "GaussianFoundations.Sheaves",
+    "agrees",
+    ""
+   ],
+   "e84a18f7787e": [
+    "GaussianFoundations.Degrees",
+    "agrees",
+    ""
+   ],
+   "e94ecfc3a37e": [
+    "GaussianFoundations.Integers.Large",
+    "agrees",
+    ""
+   ],
+   "e9c73eef0d9c": [
+    "GaussianFoundations.Points.H1.TheoremB",
+    "corrected",
+    "What the order is can be said: `HasOrder N π m` (lines 61 to 62) says `m` is the order of vanishing at 1/2 - π.t * I of a function `F` that `IsLFunction` makes an L-function of the phases of Frobenius elements `Fr p` for the cover."
+   ],
+   "ed770e4d89ce": [
+    "GaussianFoundations.Points.H1.TheoremB",
+    "corrected",
+    "`eigen` can be said: line 101 defines `h.eigen s` as the dimension (a cardinal) of the span of the vectors `v` with √(Z.exp z) • h.U z v = exp(s * Z.pos z) • v for every `z`, the eigenvectors of the scaled flow for the character `s`."
+   ],
+   "ed7ae5490d46": [
+    "GaussianFoundations.Points.curve",
+    "agrees",
+    ""
+   ],
+   "edc0bf809912": [
+    "GaussianFoundations.Points.Point",
+    "agrees",
+    ""
+   ],
+   "ee66bc52d669": [
+    "GaussianFoundations.Lin",
+    "agrees",
+    ""
+   ],
+   "f0e915a406aa": [
+    "GaussianFoundations.Flow.Lie",
+    "agrees",
+    ""
+   ],
+   "f35ff437b4c5": [
+    "GaussianFoundations.Sited",
+    "agrees",
+    ""
+   ],
+   "f538aedcd7b7": [
+    "GaussianFoundations.Integers.fieldOf",
+    "agrees",
+    ""
+   ],
+   "f5394d75e51b": [
+    "GaussianFoundations.World",
+    "agrees",
+    ""
+   ],
+   "f9d6d4550a70": [
+    "GaussianFoundations.Integers.Large",
+    "agrees",
+    ""
+   ],
+   "fa32a49e55af": [
+    "GaussianFoundations.Integers.Above",
+    "agrees",
+    ""
+   ],
+   "fd1c2b40d2cd": [
+    "GaussianFoundations.Galois.SubField.single",
+    "agrees",
+    ""
+   ]
+  },
+  "T51": {
+   "01830665ab1b": [
+    "ShtukaTheory.Spaces.Boxes",
+    "agrees",
+    ""
+   ],
+   "01ef79a2de11": [
+    "GaussianFoundations.Flag.IsJoint",
+    "agrees",
+    ""
+   ],
+   "03edbff3427e": [
+    "ShtukaTheory.Index.SizeLE",
+    "agrees",
+    ""
+   ],
+   "04dd8b5771d5": [
+    "ShtukaTheory.ModelOverPrimes.Zones",
+    "agrees",
+    ""
+   ],
+   "070a214535eb": [
+    "ShtukaTheory.Shtuka.resEquiv",
+    "agrees",
+    ""
+   ],
+   "0899203a56a0": [
+    "ShtukaTheory.System",
+    "agrees",
+    ""
+   ],
+   "0dc1e37c2e40": [
+    "ShtukaTheory.Statement.ShtukaOf",
+    "corrected",
+    "Line 35 asks this for every family of depths Δ: the fibre is `W.fibre I ω Δ` with Δ arbitrary. The reading does not say which fibre at the places, or that the depths are free."
+   ],
+   "0e207109d78b": [
+    "GaussianFoundations.Flag.Score.memLp",
+    "agrees",
+    ""
+   ],
+   "0e35f61ce689": [
+    "ShtukaTheory.Scaling.horizontal",
+    "agrees",
+    ""
+   ],
+   "0f007923f984": [
+    "ShtukaTheory.Galois.window",
+    "agrees",
+    ""
+   ],
+   "0fd382975103": [
+    "GaussianFoundations.Flag.IsLaw",
+    "agrees",
+    ""
+   ],
+   "108f087207d7": [
+    "ShtukaTheory.HeightedPlaceSystem",
+    "agrees",
+    ""
+   ],
+   "11420b928770": [
+    "ShtukaTheory.Statement.ShtukaOf",
+    "agrees",
+    ""
+   ],
+   "123dafd76cb8": [
+    "ShtukaTheory.Fibre.IsLattice",
+    "agrees",
+    ""
+   ],
+   "123f9a3a7beb": [
+    "ShtukaTheory.Fibre",
+    "agrees",
+    ""
+   ],
+   "13de2a12793f": [
+    "ShtukaTheory.AlgebraicPrime.frob",
+    "agrees",
+    ""
+   ],
+   "1682d61c0f39": [
+    "ShtukaTheory.Fibre.IsLattice",
+    "agrees",
+    ""
+   ],
+   "16fa835c7cb7": [
+    "ShtukaTheory.Statement.RepresentationHasShtuka",
+    "agrees",
+    ""
+   ],
+   "1a482195e015": [
+    "ShtukaTheory.Spaces",
+    "agrees",
+    ""
+   ],
+   "1b64413d3f44": [
+    "ShtukaTheory.Spaces.β",
+    "agrees",
+    ""
+   ],
+   "1d52331e6399": [
+    "ShtukaTheory.ModelOverPrimes.oneOver",
+    "agrees",
+    ""
+   ],
+   "1f49778f5257": [
+    "ShtukaTheory.Shtuka.Small",
+    "corrected",
+    "Lines 109 and 110 ask this only of algebraic primes `v` whose Frobenius lies in the group `G` of V_i (`v.frob ∈ (V i).G`), eventually in `i`, and the same `C` is the bound on `p` and the exponent; the reading leaves out the condition on the Frobenius."
+   ],
+   "212ba8cee5ac": [
+    "ShtukaTheory.GalRep.spread",
+    "agrees",
+    ""
+   ],
+   "222bc0d2be7a": [
+    "ShtukaTheory.Positive.Motive",
+    "agrees",
+    ""
+   ],
+   "255f66889212": [
+    "GaussianFoundations.Flag.instZero",
+    "agrees",
+    ""
+   ],
+   "25919e5cce30": [
+    "GaussianFoundations.Flag.joint",
+    "agrees",
+    ""
+   ],
+   "2620dbbaf525": [
+    "ShtukaTheory.Statement.RepresentationHasShtuka",
+    "agrees",
+    ""
+   ],
+   "26580cb3bfba": [
+    "GaussianFoundations.Flag.instAdd",
+    "agrees",
+    ""
+   ],
+   "280c550cb1a5": [
+    "ShtukaTheory.System.Hom",
+    "agrees",
+    ""
+   ],
+   "29c923ab61b8": [
+    "GaussianFoundations.Flag.ind",
+    "agrees",
+    ""
+   ],
+   "2a6fbed18e08": [
+    "ShtukaTheory.Shtuka.Z",
+    "agrees",
+    ""
+   ],
+   "2b1623ad26a2": [
+    "ShtukaTheory.Res.map",
+    "agrees",
+    ""
+   ],
+   "2b3423178ef2": [
+    "ShtukaTheory.Preworld",
+    "agrees",
+    ""
+   ],
+   "2d11a9ad4f3a": [
+    "Weights.Statement.Place",
+    "agrees",
+    ""
+   ],
+   "2d93c6a5b44e": [
+    "Weights.Statement.IsFrobeniusAt",
+    "agrees",
+    ""
+   ],
+   "2e1e40360fd3": [
+    "ShtukaTheory.Adic",
+    "agrees",
+    ""
+   ],
+   "2e3976e9d8c5": [
+    "GaussianFoundations.Flag.comp",
+    "agrees",
+    ""
+   ],
+   "2e5f70ed5413": [
+    "FiniteCoverTheory.Flags.flagImage₂",
+    "agrees",
+    ""
+   ],
+   "2f3e3ae35cc0": [
+    "ShtukaTheory.Index.Null",
+    "agrees",
+    ""
+   ],
+   "2f5d42392790": [
+    "ShtukaTheory.Fibre.Same",
+    "agrees",
+    ""
+   ],
+   "30a808a3fc74": [
+    "Weights.Statement.SmallTrace",
+    "agrees",
+    ""
+   ],
+   "3308ad2d3033": [
+    "GaussianFoundations.Flag.law_univ",
+    "agrees",
+    ""
+   ],
+   "34a6a55f0dd2": [
+    "Weights.Statement.ResidueFieldSize",
+    "agrees",
+    ""
+   ],
+   "36194a663ca4": [
+    "ShtukaTheory.GalRep.win",
+    "agrees",
+    ""
+   ],
+   "374f9a3908d1": [
+    "ShtukaTheory.Spaces.along",
+    "agrees",
+    ""
+   ],
+   "37c2b1c9a7a3": [
+    "ShtukaTheory.HeightedPlaceSystem",
+    "corrected",
+    "Lines 57-58 say more than right continuity: for every Δ not above 0 the limit as the depth decreases to 0 is the value at Δ, so the value is the same at all depths not above 0 and is the right limit at 0."
+   ],
+   "39d92c503ace": [
+    "GaussianFoundations.Flag.exists_tendsto_finset_inf",
+    "agrees",
+    ""
+   ],
+   "3a9f134c755c": [
+    "ShtukaTheory.Noises",
+    "agrees",
+    ""
+   ],
+   "3c798187f64c": [
+    "ShtukaTheory.Positive.Motive.Fixed",
+    "agrees",
+    ""
+   ],
+   "3d67caace0b9": [
+    "ShtukaTheory.ModelOverPrimes.natOf",
+    "agrees",
+    ""
+   ],
+   "3f42c659fc40": [
+    "ShtukaTheory.Scaling.TheoremC",
+    "agrees",
+    ""
+   ],
+   "3fc74cb2c464": [
+    "GaussianFoundations.PrimeDivisors",
+    "agrees",
+    ""
+   ],
+   "40424ef52627": [
+    "ShtukaTheory.System.Hom.flag",
+    "agrees",
+    ""
+   ],
+   "40931434903f": [
+    "ShtukaTheory.LangTheoremOverIntegers",
+    "agrees",
+    ""
+   ],
+   "46d62f3ef631": [
+    "ShtukaTheory.ModelOverPrimes.Zones.D",
+    "agrees",
+    ""
+   ],
+   "47bf8124cc5f": [
+    "ShtukaTheory.Weight",
+    "agrees",
+    ""
+   ],
+   "47bf913af7f5": [
+    "ShtukaTheory.GalRep",
+    "agrees",
+    ""
+   ],
+   "491ddb45b476": [
+    "ShtukaTheory.Spot",
+    "agrees",
+    ""
+   ],
+   "4ba32f904629": [
+    "ShtukaTheory.Positive.Motive",
+    "agrees",
+    ""
+   ],
+   "4c1a91e75c6c": [
+    "ShtukaTheory.System",
+    "agrees",
+    ""
+   ],
+   "4d05ece7aca6": [
+    "GaussianFoundations.Flag.law",
+    "agrees",
+    ""
+   ],
+   "4ddd20475e7b": [
+    "ShtukaTheory.HeightedPlaceSystem.In",
+    "agrees",
+    ""
+   ],
+   "4deb27922d0c": [
+    "ShtukaTheory.Spaces.Flag",
+    "agrees",
+    ""
+   ],
+   "51916b6854ea": [
+    "ShtukaTheory.Fibre.Closed",
+    "agrees",
+    ""
+   ],
+   "53174cd6475a": [
+    "ShtukaTheory.HeightedPlaceSystem.fibre",
+    "agrees",
+    ""
+   ],
+   "575a32828b35": [
+    "GaussianFoundations.Divisors",
+    "agrees",
+    ""
+   ],
+   "5b69f59834e3": [
+    "ShtukaTheory.System",
+    "agrees",
+    ""
+   ],
+   "5d9c2bfc799a": [
+    "ShtukaTheory.GalQ",
+    "agrees",
+    ""
+   ],
+   "60ce81135938": [
+    "ShtukaTheory.Fibre",
+    "agrees",
+    ""
+   ],
+   "6140ad41d2ec": [
+    "GaussianFoundations.Flag.d2",
+    "agrees",
+    ""
+   ],
+   "629111438542": [
+    "GaussianFoundations.Flag",
+    "agrees",
+    ""
+   ],
+   "63fcdaa9455d": [
+    "ShtukaTheory.HeightedPlaceSystem.fibre",
+    "agrees",
+    ""
+   ],
+   "643b3603b184": [
+    "ShtukaTheory.Shtuka.Small",
+    "agrees",
+    ""
+   ],
+   "6466529482f8": [
+    "ShtukaTheory.Adic",
+    "agrees",
+    ""
+   ],
+   "64701b6cd5f5": [
+    "ShtukaTheory.mults",
+    "agrees",
+    ""
+   ],
+   "64aff85c68f1": [
+    "ShtukaTheory.Shtuka.resEquiv",
+    "agrees",
+    ""
+   ],
+   "64b245a2054f": [
+    "ShtukaTheory.Statement.ShtukaOf",
+    "agrees",
+    ""
+   ],
+   "64d8f3410733": [
+    "ShtukaTheory.Preworld",
+    "agrees",
+    ""
+   ],
+   "6762dcc4ed6a": [
+    "ShtukaTheory.Positive.Motive.Fixed",
+    "agrees",
+    ""
+   ],
+   "68380b578064": [
+    "ShtukaTheory.Fibre.Spans",
+    "agrees",
+    ""
+   ],
+   "68c9fc713ccb": [
+    "AbelianMotives.Base",
+    "agrees",
+    ""
+   ],
+   "695ebb6977e2": [
+    "ShtukaTheory.Noises",
+    "agrees",
+    ""
+   ],
+   "6a43e8d2ae61": [
+    "ShtukaTheory.Qbar",
+    "agrees",
+    ""
+   ],
+   "6c6142748b39": [
+    "ShtukaTheory.Spaces.Exact",
+    "agrees",
+    ""
+   ],
+   "6d0800dc60e0": [
+    "AbelianMotives.Shtukas",
+    "agrees",
+    ""
+   ],
+   "72b84c16c557": [
+    "ShtukaTheory.Shtuka.GoodPlace",
+    "agrees",
+    ""
+   ],
+   "73d367996eb5": [
+    "ShtukaTheory.System",
+    "agrees",
+    ""
+   ],
+   "784d51197290": [
+    "ShtukaTheory.Scaling.TheoremC",
+    "agrees",
+    ""
+   ],
+   "7cdd3aa1d1c3": [
+    "ShtukaTheory.Formula",
+    "agrees",
+    ""
+   ],
+   "7d64278c01d7": [
+    "ShtukaTheory.Fibre.N",
+    "agrees",
+    ""
+   ],
+   "7e18ea2aa3cf": [
+    "ShtukaTheory.GalRep.IsFrame",
+    "agrees",
+    ""
+   ],
+   "7e839950d642": [
+    "ShtukaTheory.LangTheoremOverIntegers",
+    "corrected",
+    "Lines 11 and 13 fix a level `t` as well: for every T > 0 there is a threshold ν₀ (depending on T) such that for `n` of size ν ≥ ν₀ and `t` ≤ `n` of size T the parts at (n, t) agree. The reading leaves out `t`, T and that the threshold depends on T."
+   ],
+   "7f1009f44f55": [
+    "ShtukaTheory.Scaling.mean",
+    "agrees",
+    ""
+   ],
+   "80b90f6a8764": [
+    "AbelianMotives.Base",
+    "agrees",
+    ""
+   ],
+   "815eda03a104": [
+    "ShtukaTheory.Fibre.E",
+    "agrees",
+    ""
+   ],
+   "8191989f7d0e": [
+    "GaussianFoundations.Flag.Score",
+    "agrees",
+    ""
+   ],
+   "84272c5de71d": [
+    "ShtukaTheory.LangTheoremOverIntegers",
+    "agrees",
+    ""
+   ],
+   "843e984de89d": [
+    "ShtukaTheory.Shtuka.Small",
+    "agrees",
+    ""
+   ],
+   "84e29276e8f8": [
+    "ShtukaTheory.Index.HasSize",
+    "agrees",
+    ""
+   ],
+   "869e853bdf14": [
+    "ShtukaTheory.GalRep",
+    "agrees",
+    ""
+   ],
+   "86ac7cdb69a9": [
+    "ShtukaTheory.Positive.Motive.Fixed",
+    "agrees",
+    ""
+   ],
+   "87c9fb73d085": [
+    "ShtukaTheory.Statement.ShtukaOf",
+    "agrees",
+    ""
+   ],
+   "89668486b854": [
+    "ShtukaTheory.ModelOverPrimes.exists_label",
+    "agrees",
+    ""
+   ],
+   "899de8e03966": [
+    "ShtukaTheory.GalRep.mark",
+    "agrees",
+    ""
+   ],
+   "8a0090fa29d8": [
+    "ShtukaTheory.Index.Modulus",
+    "agrees",
+    ""
+   ],
+   "8af11e7e80ec": [
+    "ShtukaTheory.LangTheoremOverIntegers",
+    "agrees",
+    ""
+   ],
+   "8b8df19cb49f": [
+    "GaussianFoundations.Flag.memLp_add",
+    "agrees",
+    ""
+   ],
+   "8caeb29c1cf0": [
+    "ShtukaTheory.GalRep.shtuka",
+    "agrees",
+    ""
+   ],
+   "8e71ea998f16": [
+    "GaussianFoundations.Lin.Div",
+    "agrees",
+    ""
+   ],
+   "90868e5acccd": [
+    "ShtukaTheory.Spaces",
+    "agrees",
+    ""
+   ],
+   "914e8be0d6ca": [
+    "ShtukaTheory.HeightedPlaceSystem",
+    "agrees",
+    ""
+   ],
+   "915d9bbf55cc": [
+    "ShtukaTheory.HeightedPlaceSystem",
+    "agrees",
+    ""
+   ],
+   "917dfc5bb07f": [
+    "ShtukaTheory.Noises",
+    "agrees",
+    ""
+   ],
+   "9221c5585d27": [
+    "ShtukaTheory.Fibre",
+    "agrees",
+    ""
+   ],
+   "9322c113334e": [
+    "ShtukaTheory.Noises",
+    "agrees",
+    ""
+   ],
+   "93505a29e82e": [
+    "ShtukaTheory.HeightedPlaceSystem",
+    "agrees",
+    ""
+   ],
+   "94364bf388b5": [
+    "GaussianFoundations.Flag.ind",
+    "agrees",
+    ""
+   ],
+   "95ea1f36eb4e": [
+    "ShtukaTheory.System.Hom",
+    "agrees",
+    ""
+   ],
+   "9748a73db299": [
+    "ShtukaTheory.System.Hom",
+    "agrees",
+    ""
+   ],
+   "9881614620dd": [
+    "ShtukaTheory.Index.IntSize",
+    "agrees",
+    ""
+   ],
+   "98a7eec6578a": [
+    "GaussianFoundations.Flag.glb",
+    "agrees",
+    ""
+   ],
+   "98e17420ab5b": [
+    "GaussianFoundations.ddeg",
+    "agrees",
+    ""
+   ],
+   "9b2e1352d5bf": [
+    "ShtukaTheory.Fibre.Spans",
+    "agrees",
+    ""
+   ],
+   "9c7fd4c02660": [
+    "ShtukaTheory.Statement.ShtukaOf",
+    "agrees",
+    ""
+   ],
+   "9cadc9704ac8": [
+    "ShtukaTheory.HeightedPlaceSystem.In",
+    "agrees",
+    ""
+   ],
+   "9f21586a59d8": [
+    "ShtukaTheory.Formula.eval",
+    "agrees",
+    ""
+   ],
+   "a09562d86ce4": [
+    "ShtukaTheory.Fibre.IsLattice",
+    "agrees",
+    ""
+   ],
+   "a137ca2ebbff": [
+    "ShtukaTheory.Index",
+    "agrees",
+    ""
+   ],
+   "a2a019f87b6f": [
+    "ShtukaTheory.GalRep.tensor",
+    "agrees",
+    ""
+   ],
+   "a389d3c57aab": [
+    "ShtukaTheory.shear",
+    "agrees",
+    ""
+   ],
+   "a3b5128e6600": [
+    "ShtukaTheory.GalRep.cls",
+    "agrees",
+    ""
+   ],
+   "a3ec2f8d1232": [
+    "ShtukaTheory.HeightedPlaceSystem",
+    "agrees",
+    ""
+   ],
+   "a4eea63095c2": [
+    "card: What the poster can and cannot say",
+    "agrees",
+    ""
+   ],
+   "a56a6c8cc680": [
+    "ShtukaTheory.System",
+    "agrees",
+    ""
+   ],
+   "a5da6a4d599d": [
+    "GaussianFoundations.Flag.map",
+    "agrees",
+    ""
+   ],
+   "a62f96722448": [
+    "card: What the poster did not read",
+    "agrees",
+    ""
+   ],
+   "a8a03086906c": [
+    "ShtukaTheory.Spaces.oplus",
+    "agrees",
+    ""
+   ],
+   "aa5f3c1d3138": [
+    "ShtukaTheory.Statement.Spanned",
+    "agrees",
+    ""
+   ],
+   "ac0a13f967d6": [
+    "ShtukaTheory.GalRep.frame",
+    "agrees",
+    ""
+   ],
+   "acd4046547f7": [
+    "ShtukaTheory.Preworld.height",
+    "agrees",
+    ""
+   ],
+   "ad86de5c5e3c": [
+    "GaussianFoundations.Flag.Sq",
+    "agrees",
+    ""
+   ],
+   "aeebd6fcab0b": [
+    "ShtukaTheory.Scaling.Level.Sees",
+    "agrees",
+    ""
+   ],
+   "af2f9d1a66df": [
+    "ShtukaTheory.shear",
+    "agrees",
+    ""
+   ],
+   "b0283f61fdc0": [
+    "ShtukaTheory.ModelOverPrimes.exists_label",
+    "agrees",
+    ""
+   ],
+   "b21a85b62ac2": [
+    "GaussianFoundations.Flag.Map",
+    "agrees",
+    ""
+   ],
+   "b22808b4d649": [
+    "ShtukaTheory.ModelOverPrimes.Sites",
+    "agrees",
+    ""
+   ],
+   "b2471ed51d22": [
+    "ShtukaTheory.haar",
+    "agrees",
+    ""
+   ],
+   "b25568096119": [
+    "ShtukaTheory.Positive.Motive.Fixed",
+    "agrees",
+    ""
+   ],
+   "b274c7ab9ec8": [
+    "ShtukaTheory.Positive.Motive",
+    "agrees",
+    ""
+   ],
+   "b38207f5934a": [
+    "FiniteCoverTheory.Flags.meanSquare",
+    "agrees",
+    ""
+   ],
+   "b400d46e5633": [
+    "ShtukaTheory.AlgebraicPrime.exists_over",
+    "agrees",
+    ""
+   ],
+   "b434f1aa18f5": [
+    "Weights.Statement.NumberFieldGaloisGroup",
+    "agrees",
+    ""
+   ],
+   "b544ca9ee4bc": [
+    "GaussianFoundations.Flag.ofVar",
+    "agrees",
+    ""
+   ],
+   "b5a9cb457140": [
+    "ShtukaTheory.HeightedPlaceSystem",
+    "agrees",
+    ""
+   ],
+   "b7248d0f916c": [
+    "GaussianFoundations.Flag.Score.memLp",
+    "agrees",
+    ""
+   ],
+   "b82ae2283fcb": [
+    "ShtukaTheory.AlgebraicPrime.base",
+    "agrees",
+    ""
+   ],
+   "b934d1034848": [
+    "ShtukaTheory.Preworld.frob",
+    "agrees",
+    ""
+   ],
+   "b9cf89aed246": [
+    "ShtukaTheory.Index.PowSize",
+    "agrees",
+    ""
+   ],
+   "bb025e7d9872": [
+    "ShtukaTheory.AlgebraicPrime",
+    "agrees",
+    ""
+   ],
+   "bb15ee165139": [
+    "ShtukaTheory.System",
+    "agrees",
+    ""
+   ],
+   "bc0e05e67628": [
+    "ShtukaTheory.AlgebraicPrime.IsFrob",
+    "agrees",
+    ""
+   ],
+   "bd4b5f1b1907": [
+    "AbelianMotives.Base",
+    "corrected",
+    "Line 42 is `mx : Mx zones`: `Mx` takes only the zones and names neither the curve nor `E`. Only `Tied` (line 43) takes `R.curve` and `E.galois`."
+   ],
+   "be2747f15b1e": [
+    "ShtukaTheory.GalRep.expo",
+    "agrees",
+    ""
+   ],
+   "be4d489bee32": [
+    "GaussianFoundations.Flag.const",
+    "agrees",
+    ""
+   ],
+   "c01ec1dccd1a": [
+    "ShtukaTheory.Statement.ShtukaOf",
+    "agrees",
+    ""
+   ],
+   "c28972b12ed5": [
+    "ShtukaTheory.Spaces.move",
+    "agrees",
+    ""
+   ],
+   "c3f0adfa8fcf": [
+    "ShtukaTheory.Fibre.Closed",
+    "agrees",
+    ""
+   ],
+   "c80b89a3f757": [
+    "ShtukaTheory.Fibre.Mor",
+    "agrees",
+    ""
+   ],
+   "c9006b04b11e": [
+    "ShtukaTheory.countPrimes",
+    "agrees",
+    ""
+   ],
+   "c9c29aaba675": [
+    "Weights.Statement.IsNumberFieldGaloisRepresentation",
+    "agrees",
+    ""
+   ],
+   "cc35f4c42623": [
+    "ShtukaTheory.Fibre.noises",
+    "agrees",
+    ""
+   ],
+   "cd157a6a374a": [
+    "AbelianMotives.shtukas",
+    "agrees",
+    ""
+   ],
+   "cd6a18b8f47f": [
+    "ShtukaTheory.Preworld",
+    "agrees",
+    ""
+   ],
+   "d1ffad25a842": [
+    "ShtukaTheory.Fibre.Spans",
+    "agrees",
+    ""
+   ],
+   "d27319cc80af": [
+    "GaussianFoundations.Flag.on",
+    "agrees",
+    ""
+   ],
+   "d2d622fa3195": [
+    "ShtukaTheory.AlgebraicPrime",
+    "agrees",
+    ""
+   ],
+   "d2e05519b405": [
+    "ShtukaTheory.Res.val",
+    "agrees",
+    ""
+   ],
+   "d36787bef7bb": [
+    "ShtukaTheory.HeightedPlaceSystem",
+    "agrees",
+    ""
+   ],
+   "d5366a527571": [
+    "ShtukaTheory.HeightedPlaceSystem.In",
+    "agrees",
+    ""
+   ],
+   "d6157199bd8d": [
+    "GaussianFoundations.Flag.joint_real_le_add_eq_rk_glb",
+    "agrees",
+    ""
+   ],
+   "d785ef5f9469": [
+    "ShtukaTheory.System.Hom",
+    "agrees",
+    ""
+   ],
+   "d83920461796": [
+    "AbelianMotives.Shtukas",
+    "agrees",
+    ""
+   ],
+   "d8fca3229401": [
+    "GaussianFoundations.Flag.joint_real_le_add_eq_rk_glb",
+    "agrees",
+    ""
+   ],
+   "d92f7a0cab5a": [
+    "ShtukaTheory.Fibre.hom",
+    "agrees",
+    ""
+   ],
+   "da2a20e06256": [
+    "ShtukaTheory.GalRep.raw",
+    "agrees",
+    ""
+   ],
+   "da7c85d75dd9": [
+    "ShtukaTheory.Noises",
+    "agrees",
+    ""
+   ],
+   "ddfab13267e0": [
+    "ShtukaTheory.Adic",
+    "agrees",
+    ""
+   ],
+   "de954bc521df": [
+    "AbelianMotives.Base",
+    "agrees",
+    ""
+   ],
+   "debd8925ef12": [
+    "ShtukaTheory.NoisesExist",
+    "agrees",
+    ""
+   ],
+   "df926a939691": [
+    "ShtukaTheory.Positive.Motive",
+    "agrees",
+    ""
+   ],
+   "dfad9b0deb5e": [
+    "ShtukaTheory.GalRep",
+    "agrees",
+    ""
+   ],
+   "dfc62d753f83": [
+    "ShtukaTheory.Preworld",
+    "agrees",
+    ""
+   ],
+   "dfdb1e01cdf4": [
+    "ShtukaTheory.Fibre.partMod",
+    "agrees",
+    ""
+   ],
+   "e049740504e8": [
+    "ShtukaTheory.Positive.Motive",
+    "agrees",
+    ""
+   ],
+   "e1e130763a46": [
+    "GaussianFoundations.Flag.Score.const",
+    "agrees",
+    ""
+   ],
+   "e243b756e5b2": [
+    "ShtukaTheory.HeightedPlaceSystem.Fibre",
+    "agrees",
+    ""
+   ],
+   "e428d2628f0b": [
+    "ShtukaTheory.Res",
+    "agrees",
+    ""
+   ],
+   "e6d1e130ed97": [
+    "ShtukaTheory.Fibre.Bdd",
+    "agrees",
+    ""
+   ],
+   "e8d158118f7b": [
+    "ShtukaTheory.Scaling.Level.Good",
+    "agrees",
+    ""
+   ],
+   "e913581b3658": [
+    "ShtukaTheory.Noises",
+    "agrees",
+    ""
+   ],
+   "ec0dd90f02f0": [
+    "ShtukaTheory.HeightedPlaceSystem",
+    "agrees",
+    ""
+   ],
+   "ecf5c4e5d787": [
+    "ShtukaTheory.Scaling.Level",
+    "agrees",
+    ""
+   ],
+   "ede4589606b7": [
+    "ShtukaTheory.ModelOverPrimes.Zones",
+    "agrees",
+    ""
+   ],
+   "eed8a2eafc1a": [
+    "ShtukaTheory.Spaces.inr",
+    "agrees",
+    ""
+   ],
+   "f047bfccff13": [
+    "GaussianFoundations.Divisors",
+    "agrees",
+    ""
+   ],
+   "f09faffcb53c": [
+    "ShtukaTheory.Statement.ShtukaOf",
+    "agrees",
+    ""
+   ],
+   "f19009390806": [
+    "ShtukaTheory.Positive.Motive.IsPositive",
+    "agrees",
+    ""
+   ],
+   "f29d34ece2ed": [
+    "GaussianFoundations.Flag.ofVar",
+    "agrees",
+    ""
+   ],
+   "f2a3dd4bae38": [
+    "ShtukaTheory.AlgebraicPrime.exists_over",
+    "agrees",
+    ""
+   ],
+   "f3dda84d3357": [
+    "ShtukaTheory.Shtuka.Small",
+    "agrees",
+    ""
+   ],
+   "f4a133ddee8b": [
+    "ShtukaTheory.Statement.RepresentationHasShtuka",
+    "agrees",
+    ""
+   ],
+   "fc9553f8bc45": [
+    "card: In a paragraph: the poster's reading",
+    "corrected",
+    "Line 7 of `Shtukas` is `∃ (_ : NoisesExist) (B : Base) ...`: that noises exist is part of what is asserted, not a hypothesis, as readings #2 and #204 say. The card says given that noises exist."
+   ]
+  }
+ },
+ "verdicts": [
+  "agrees",
+  "limited",
+  "corrected"
+ ]
+}

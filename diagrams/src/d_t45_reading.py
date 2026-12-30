@@ -10,6 +10,7 @@ them. What the build does check is that they are still readings of this text: ea
 by their numbers, the hash of each declaration's text is recorded, and every piece of Lean a reading quotes must
 occur in the lines it reads. If the text changes, the build stops until the readings are re-read."""
 import gating
+import interpreting
 import gln
 import lib
 import reading
@@ -132,6 +133,11 @@ def build():
     GA = gln.load_gates(g, A)
     d, quoted, others, th, theorems, order = read(g, A, GA)
     check(d, quoted, others, th, theorems)
+    seen = gln.load_readings(g)
+    mine = [(interpreting.key(n, a, b, t), n, a, b, t) for n, rows in READING.items() for a, b, _, t in rows]
+    bad = interpreting.unread(ID, mine, seen)
+    if bad:
+        raise ValueError("T45: " + "; ".join(bad))
     IDS = tracing.ids(g)
     n_lines = sum(len(b.lines) for b in quoted.values())
     c = Canvas(ID, "One statement interpreted: `PCurvatureTheory.Grothendieck`, read clause by clause",
@@ -141,7 +147,8 @@ def build():
                "mathematical words. **Band 2** works out what the sequence of matrices is. **Band 3** sets the "
                "statement beside the conjecture it is named for. **Every reading here is this poster's own: no "
                "source read at build time says it, and neither Lean nor a mathematician has checked it. The build "
-               "checks only that it is still a reading of this text.** " + gln.NOT_BUILT,
+               "checks only that it is still a reading of this text. Each line's reading was read a second time "
+               "against the text (`T52`).** " + gln.NOT_BUILT,
                W, f"The text: the files of `{gln.REPO}` at {gln.short(g.commit)}, {gln.LEXICAL}; which "
                "declarations the gate is stated in: `diagrams/src/lean-gates.json`. The readings: "
                "`READING` in `diagrams/src/d_t45_reading.py`, the poster's own.",
@@ -166,10 +173,14 @@ def build():
         for first, last, pieces, text in READING[name]:
             lines = b.lines[first - 1:last]
             hr = c.para(0, 0, WW - LW - G, text, 13.5, draw=False)
-            h = max(len(lines) * LEAD + 8, hr + 4) + 10
+            said = interpreting.second(seen, ID, interpreting.key(name, first, last, text))
+            hs = c.para(0, 0, WW - LW - G, said, 12.5, draw=False) + 4 if said else 0
+            h = max(len(lines) * LEAD + 8, hr + hs + 4) + 10
             gating.well(c, X0, y, LW, len(lines))
             gating.quote(c, X0 + 12, y + 16, b.path, b.line + first - 1, lines, LW - 24)
             c.para(X0 + LW + G, y + 15, WW - LW - G, text, 13.5, "ink")
+            if said:
+                c.para(X0 + LW + G, y + 15 + hr + 2, WW - LW - G, said, 12.5, "amber")
             y += h
         y += 16
     y += 10

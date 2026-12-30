@@ -87,7 +87,19 @@ are stated in (1,649 lines) beside the poster's own reading, 683 readings; 31 de
 read once and named on the other poster (`READ_IN`). `interpreting.py` checks each reading against its lines.
 T45's third band now names the poster each gate is read on. 56 posters.
 
+## Done (2026-12-30, T52)
+
+T52, the readings read a second time: a language model that had not seen them read each of the 712 readings and
+cards of T45 to T51 against its lines (`tools/check-readings.py`, `readings-checked.json`, `READINGS_SHA256`).
+It agreed with 688 as written; 24 were rewritten (7 it found wrong, 17 leaving something out) and agreed with
+then. Its note is under each of the 24 on its poster. A reading changed afterwards has no answer and stops the
+build. 57 posters.
+
 ## Decided
+
+- **A second reading is recorded, not trusted.** What a second reader says of a reading is a derived file like
+  the others: pinned, tied to the reading's words by a hash, drawn with the reader named. A reading the reader
+  objects to is rewritten and put to it again, never left with the objection dropped.
 
 - **A reading is the poster's, tied to its text.** An interpretation of Lean text is written by hand in the
   module (`READING`), marked as the poster's own, and guarded by the lines it reads, the Lean it quotes and the
@@ -121,10 +133,13 @@ T45's third band now names the poster each gate is read on. 56 posters.
 
 ## Not done
 
-- **The readings checked.** T45 to T51 are written by hand and checked by no one who knows the mathematics; the
-  build guards only that a reading stays beside the text it was written for. T50 and T51 read a setting that is
-  the repository's own and say the form of a line more often than its meaning. A name of the library, or of
-  the project outside a gate's tree, is read as its name suggests and not opened.
+- **The readings checked by a mathematician.** T52 records a second reading of T45 to T51 by a language model,
+  the same model the readings were written with: it found 7 of 712 wrong and 17 leaving something out, and
+  agrees with them as rewritten. It can share the first reading's mistakes. No one who knows the mathematics
+  has read them. T50 and T51 read a setting that is the repository's own, where agreement is mostly about the
+  form of a line. Names in the fields of structures (`IsAut`, `Irr.Generic` and others under T46; the words of
+  `St_words` under T49) are not among the declarations it takes to state a gate, yet what the gate means
+  depends on them: they are read as names, as the library's are.
 - **Mathlib read.** The library's part of a statement is counted by the first part of each name; Mathlib's
   sources are not read, and the export does not say which file a name is in.
 - **Lean built.** T44 reads the export a second way and stops there: that a line is an instance, and which

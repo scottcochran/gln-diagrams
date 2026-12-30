@@ -257,8 +257,9 @@ SUMMARY = [
         "fixing `K`. The poster reads this as: ρ is `B`-admissible over `K`.",
         "Three rings are built from the Witt vectors of the tilt of the integers of ℂ_p: `Bcris`, `Bst` "
         "(polynomials in one variable over `Bcris`) and `BdR`, each with its action of `Γ p`.",
-        "**The statement:** a representation that is `BdR`-admissible over `K` is `Bst`-admissible over some "
-        "finite extension `L` of `K` that `Γ p` carries into itself. De Rham implies potentially semistable.",
+        "**The statement**, which the gate proves from one hypothesis, `St_words p` (third card): a "
+        "representation that is `BdR`-admissible over `K` is `Bst`-admissible over some finite extension `L` "
+        "of `K` that `Γ p` carries into itself. De Rham implies potentially semistable.",
     ]),
     ("Beside the theorem it is named for: the poster's reading", "blue", [
         "The p-adic monodromy theorem, as it is usually told: every de Rham representation of the Galois "
@@ -277,9 +278,10 @@ SUMMARY = [
         "make.",
     ]),
     ("What the poster did not read", "grey", [
-        "The gate has a hypothesis, `St_words p`: a bundle of equivalences between this file's spellings and "
-        "words declared elsewhere (`Deg`, `Crys`, `SSt`, `DeR`, `IsRepL`, `IsWeilDeligneRepOf`). Those words "
-        "are not needed to state the gate, so they are not among the 57 and only their names are read.",
+        "The gate has a hypothesis, `St_words p`: a bundle of equalities and equivalences between this file's"
+        " spellings and words declared elsewhere (`Deg`, `Crys`, `SSt`, `DeR`, `IsRepL`, "
+        "`IsWeilDeligneRepOf`, `algClosureTensorMap`, `PadicHodge.act`). Through that hypothesis the gate's "
+        "statement speaks of those words; they are not among the 57 and only their names are read.",
         "The library's own definitions are read by their names: `WittVector`, `PreTilt`, `fontaineTheta`, "
         "`BDeRhamPlus`, `BDeRham`, `AdicCompletion`, `Localization`, `PadicAlgCl`.",
         "Some of the 57 are theorems or carry proofs in their lines. Each proof is named as a proof and not "

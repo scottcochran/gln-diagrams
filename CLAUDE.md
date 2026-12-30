@@ -8,12 +8,12 @@ what is decided and not done.
 
 1. Every fact drawn is read at build time from the gln checkout at `GLN_COMMIT` or from one of the two pinned
    derived files (`diagrams/src/gln-tree.json`, `diagrams/src/sutherland.json`, `diagrams/src/lean-uses.json`,
-   `diagrams/src/lean-traces.json`, `diagrams/src/lean-gates.json`). A poster's own words are marked as
+   `diagrams/src/lean-traces.json`, `diagrams/src/lean-gates.json`, `diagrams/src/readings-checked.json`). A poster's own words are marked as
    its own.
 2. Each poster records what it expects as module-level literals and the build compares both ways. A source change
    is a failing check, never a silent redraw.
 3. The pins are in `diagrams/src/gln.py`: `GLN_COMMIT`, `CHECKED_COMMIT`, `CHANGED_SINCE_CHECKED`, `TREE_SHA256`,
-   `PAGE_SHA256`, `USES_SHA256`, `TRACE_SHA256`, `GATES_SHA256`. Moving one is deliberate.
+   `PAGE_SHA256`, `USES_SHA256`, `TRACE_SHA256`, `GATES_SHA256`, `READINGS_SHA256`. Moving one is deliberate.
 4. The output is byte-deterministic.
 5. No Lean is built. What is read from Lean files is read as text by a rule written down in `gln.py` and
    `diagrams/README.md`, and the poster says so.
@@ -48,4 +48,6 @@ The trace posters T2 to T30 share `diagrams/src/tracing.py`; each has a module o
 by `tools/lean-deps/record-traces.py`, which is run only after `lean-traces.json` is rebuilt on purpose. T36 to T42 share `diagrams/src/reading.py` in the
 same way, with `tools/lean-deps/record-readings.py` and `lean-gates.json`. T46 to T51 share `diagrams/src/interpreting.py`; their
 readings are written by hand, and a change of the text a reading is beside means re-reading it, not re-recording
-the hash alone.
+the hash alone. A reading written or changed has no second reading in `readings-checked.json` and stops the
+build: have it read again (`tools/check-readings.py dump`, a reader that has not seen it, then `record`), and
+re-read T52.

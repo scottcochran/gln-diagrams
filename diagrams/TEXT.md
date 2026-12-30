@@ -52,6 +52,9 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T46 | a sentence that begins "The poster reads:" infers what a name stands for from how the text uses it | the lines it reads; marked where it stands |
 | T50, T51 | the setting is the repository's own: a reading says the form of a line (a structure with these fields, an equation between these terms) and names what it does not open | the same guards; said on the poster as a limit |
 | T46 to T51 | a name of the library, or of the project outside the gate's tree, is read as its name suggests and not opened | none; said in the card "What a reading leaves out" |
+| T45 to T51 | the amber line under a reading, "Second reading (`T52`) …": the second reader's note, in its words | `readings-checked.json` under the reading's hash; `READINGS_SHA256` |
+| T52 | every note of band 2: the second reader's words on what was wrong with a first reading, not the poster's | quoted from `readings-checked.json`; the counts are `COUNTS`, `TOTALS` |
+| T52 | that the readings were written with the same language model as read them a second time, and that agreement between the two is not proof; said on the poster as its limit | none: the poster's own account of how it was made; the reader's name is the file's `by` |
 | T34 | every gate a proof's text names is one reference below by the export | checked for each step; `CALLS` |
 | T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |
 

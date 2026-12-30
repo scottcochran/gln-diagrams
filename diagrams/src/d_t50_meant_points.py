@@ -232,14 +232,16 @@ SUMMARY = [
         "real-valued rank, an action of the permutations of a set of sites, tensor products, and heights and "
         "degrees. `Sheaves`, `Places`, `Large`, a curve `Θ` of subobjects and a group `Z` acting on a cover of "
         "it are further structure.",
-        "Over such a world, and a field `k` acting on `M`, a **point** of the elliptic curve y² = x³ − x is an "
-        "assignment of subobjects to families of subspaces over the curve, compatible with products, images "
-        "and kernels. The rational points have a Hilbert space `H1`: their classes span it, the inner product "
-        "gives a height, and `Z` acts on it unitarily.",
-        "**The statement** has three parts. `PointsAreZeros`: in every such setting the rational points form "
-        "what the text calls the rational points theorem, and in `H1` the multiplicity `eigen s` is at most "
-        "the order of vanishing of the completed Riemann zeta function at `s`. `ZerosArePoints`: when the "
-        "world is `Hard`, it is equal to it. `HardExampleExists`: a hard example exists.",
+        "Over such a world, and a field `k` acting on `M`, a **point** of the elliptic curve y² = x³ − x is "
+        "an assignment of subobjects to families of subspaces over the curve, compatible with products, "
+        "images and kernels. The rational points have a Hilbert space `H1`: their classes span a dense "
+        "subspace of it, the inner product gives a height, and `Z` acts on it unitarily.",
+        "**The statement** has three parts. `PointsAreZeros`: scalars exist, and in every such setting whose "
+        "flow is `Lie` the rational points form what the text calls the rational points theorem, and every "
+        "`H1` has `PairsSpan`, `RationalPointsDuality` and `TheoremB`, in which the multiplicity `eigen s` is"
+        " at most the order of vanishing of the completed Riemann zeta function at `s`. `ZerosArePoints`: "
+        "when moreover `k` has characteristic 0 and the world is `Hard`, it is equal to it. "
+        "`HardExampleExists`: a hard example exists.",
     ]),
     ("What the poster can and cannot say", "blue", [
         "**What it can say.** What each line asks, in the words of the line. Which lines are axioms of the "
@@ -314,7 +316,8 @@ READING = {
     ],
     "GaussianFoundations.Site": [
         (1, 1, ["def Site : Type := ℝ"],
-         "The set of sites is the set of real numbers. Only its permutations are used in what is quoted."),
+         "The set of sites is the set of real numbers. Only its permutations, its subsets and which of them "
+         "are countable are used in what is quoted."),
     ],
     "GaussianFoundations.Integers.constants": [
         (1, 1, ["SubField L", "Neutral, closed_neutral"],
@@ -517,13 +520,14 @@ READING = {
          "when a matrix over `k` carries the bundle `E` onto `F` at every point of the curve, it carries what "
          "`E` goes to onto what `F` goes to;"),
         (9, 10, ["v ∈ E p ∧ act f v = 0", "x ∈ pull E ∧ act f x = 0"],
-         "and likewise for kernels. The poster reads: an exact tensor functor from bundles on the curve to "
-         "`L`, said without categories."),
+         "and likewise for kernels. The poster reads: an exact additive functor from bundles on the curve to "
+         "`L`, said without categories. The fields speak of sums, images and kernels; none mentions a tensor "
+         "product."),
     ],
     "GaussianFoundations.Points.H1.RationalPointsDuality": [
         (1, 3, ["structure RationalPointsDuality : Prop", "Nonempty (CurveOf k N)", "∃ P, h.Sharp P u"],
-         "A property of an `H1` structure `h`: a `CurveOf k N` exists; every vector `u` has a point sharp "
-         "for it;"),
+         "A property of an `H1` structure `h`: a `CurveOf k N` exists; every vector `u` has a sequence of "
+         "points sharp for it (`Sharp` takes a sequence `P`, not one point);"),
         (4, 5, ["∃ ω ε, h.IsCup ω ε", "‖a‖ = 1 ∧ ω' = a • ω"],
          "a cup pairing ω with a sign ε exists, and two of them differ by a complex number of absolute "
          "value 1;"),
@@ -541,10 +545,12 @@ READING = {
          "A property of an `H1` structure `h`: the parts of `H` belonging to the irreducible representations "
          "π of the flow together span a dense subspace;"),
         (3, 4, ["∃! m, HasOrder N π m", "h.mult π ≤ m"],
-         "each π has exactly one order `m` for the cover `N`, and the multiplicity of π in `H` is at most "
-         "it;"),
+         "each π has exactly one order `m` for the cover `N` (`HasOrder`: the order of vanishing at 1/2 − "
+         "π.t·I of an L-function of the phases of Frobenius elements for the cover), and the multiplicity of π"
+         " in `H` is at most it;"),
         (5, 5, ["h.eigen s ≤ analyticOrderNatAt completedRiemannZeta s"],
-         "and for every `s` the number `h.eigen s` is at most the order of vanishing of the library's "
+         "and for every `s` the number `h.eigen s` (the dimension of the span of the vectors that the scaled "
+         "flow multiplies by the character of `s`) is at most the order of vanishing of the library's "
          "completed Riemann zeta function at `s`."),
     ],
     "GaussianFoundations.Points.H1": [
@@ -622,9 +628,9 @@ READING = {
          "interpolation between two tails."),
         (8, 11, ["tail (sorted I m k) v a = 1 - binTail (1 - s) m k",
                  "(Measure.pi fun i : Fin m => law (I i) v).map (wordOrder k)"],
-         "For `m` separate ideal sheaves with one common tail: the tail of the `k`-th of them sorted is a "
-         "binomial tail, and the law of the `k`-th word is the law of an order statistic of independent "
-         "draws."),
+         "For `m` separate ideal sheaves: when they have one common tail, the tail of the `k`-th of them "
+         "sorted is a binomial tail; and the law of the `k`-th word is the law of the least sum of `k` of `m` "
+         "independent draws, one from each law."),
         (12, 15, ["hid (F ⊔ I.pow ι) = sheafCorank I * hid F + sheafCorank F * hid I",
                   "hid (sorted I m k) ≤", "hid (words I m k) = hid (sorted I m k)"],
          "Three statements about the hidden length: of a join with a power of an ideal sheaf, a bound for "
@@ -637,9 +643,10 @@ READING = {
         (21, 25, ["order (V + V') v = order V v + order V' v", "min (order V v) (order V' v)",
                   "order (c • V) v = c * order V v", ".dirac (ENNReal.ofReal (order V v))",
                   "lenMod (order V) F = len F ((ideal V).pow ι)"],
-         "At almost every place the order is additive, takes meets to minima and respects scaling; the law "
-         "of the ideal sheaf of a divisor is the point mass at its order; and a length modulo the order is a "
-         "length against the ideal sheaf."),
+         "For divisors that are not negative, and a scalar that is not negative: at almost every place the "
+         "order is additive, takes meets to minima and respects scaling; the law of the ideal sheaf of a "
+         "divisor is the point mass at its order; and a length modulo the order is a length against the ideal "
+         "sheaf."),
         (26, 30, ["fibre : L.Place → Fibre L", "rk ((fibre v).image F)", "Nat.card ι - tail F v 0",
                   "{e | e.1 < e.2}"],
          "Each place has a fibre. The rank of the image of a sheaf in the fibre is continuous in the place "
@@ -663,7 +670,8 @@ READING = {
         (4, 5, ["UniformContinuous A", "Bdl (A t) ∧ ht (A t) ≤ C * Real.exp t"],
          "uniformly continuous, each `A t` a bundle of height at most a constant times e^t,"),
         (6, 7, ["∀ᶠ p : Nat.Primes in cofinite", "A (t + j * Real.log p)", "≤ C * h"],
-         "such that for all but finitely many primes `p`, `A` at t + j·log p is within C·h of `A` at `t` in a "
+         "such that, with one `C`, for every h > 0, for all but finitely many primes `p` (which ones may "
+         "depend on `h`), every `t` and every j ≥ 1, `A` at t + j·log p is within C·h of `A` at `t` in a "
          "distance taken at a multiple, h·e^t·log p, of the divisor of `p`: moving by log p changes the curve "
          "little near `p`,"),
         (8, 8, ["∃ s t, A s ≠ A t"],
@@ -685,16 +693,17 @@ READING = {
          "product is increasing in its first argument."),
         (14, 17, ["product (F.map f) G = (product F G).map (f.left κ)",
                   "product (sheaf X) G = (sheaf X).tens G", "(ideal (V + V')).pow (Unit × Unit)"],
-         "The product commutes with images by matrices, agrees with the tensor product when the first is "
-         "the sheaf of a subobject, and takes the ideal sheaves of two divisors to that of their sum."),
+         "For sheaves that are apart, the product commutes with images by matrices and agrees with the tensor "
+         "product when the first is the sheaf of a subobject; for two divisors that are not negative it takes "
+         "their ideal sheaves to the power `Unit × Unit` of the ideal sheaf of their sum."),
     ],
     "GaussianFoundations.World": [
         (1, 1, ["class World (L : Lin) extends Tensor L, Complete L, Degrees L, Invariant L"],
          "A world: a `Lin` with tensor products, completeness, degrees and invariance (the second and fourth "
          "are not quoted), and three more axioms."),
         (2, 2, ["∃ Φ : L.Sub (ι ⊕ Unit), IsPacking Φ ∧ Bdl Φ ∧ ht Φ = 0"],
-         "For every finite nonempty `ι` there is a packing of the power `ι` of `M` into `M` that is a bundle "
-         "of height 0."),
+         "For every finite nonempty `ι` there is a packing, the graph of a bijection from the power `ι` of "
+         "some subobject `Q` of `M` onto `M`, that is a bundle of height 0."),
         (3, 4, ["On S X → On Sᶜ Y → Bdl X → Bdl Y",
                 "deg (fun p => D p.1 + E p.2) (X.tens Y) = rk Y * deg D X + rk X * deg E Y"],
          "For bundles on complementary sets of sites, the degree of the tensor product is rank times degree "
@@ -744,8 +753,9 @@ READING = {
          "A property of an `H1` structure `h`: the multiplicity of each irreducible representation π of the "
          "flow in `H` is equal to its order, where `TheoremB` said at most;"),
         (3, 3, ["h.eigen s = analyticOrderNatAt completedRiemannZeta s"],
-         "for every `s` the number `h.eigen s` is equal to the order of vanishing of the completed Riemann "
-         "zeta function at `s`;"),
+         "for every `s` the number `h.eigen s` (the dimension of the span of the vectors that the scaled flow "
+         "multiplies by the character of `s`) is equal to the order of vanishing of the completed Riemann zeta"
+         " function at `s`;"),
         (4, 4, ["∃ J : H ≃ₗᵢ⋆[ℂ] H", "∀ u, J (J u) = -u"],
          "and a cup pairing is ω(u, v) = ⟨J u, v⟩ for a conjugate-linear isometry `J` of all of `H` with "
          "J² = −1: a quaternionic structure."),

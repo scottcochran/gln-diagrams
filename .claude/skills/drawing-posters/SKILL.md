@@ -23,7 +23,7 @@ shared rules are in `CLAUDE.md`.
   a count matrix and owners with what
   each makes (`gln.field_line`, `gln.find_instance`), `d_t43_made.py`; text set beside the export's
   `mentions`, `d_t44_export.py`; Lean lines beside hand-written
-  readings that are tied to them (`READING`), `d_t45_reading.py`, and for a whole gate `interpreting.py` (shared by T46 to T51: change the checks and the drawing there, the readings in the modules; a declaration read on another poster goes in `READ_IN`); `reading.py` (shared by T36 to T42; change it there, and rewrite their modules only with
+  readings that are tied to them (`READING`), `d_t45_reading.py`, and for a whole gate `interpreting.py` (shared by T46 to T51: change the checks and the drawing there, the readings in the modules; a declaration read on another poster goes in `READ_IN`; a reading written or changed needs a second reading recorded by `tools/check-readings.py` before the build passes, and T52's `COUNTS` then change); `reading.py` (shared by T36 to T42; change it there, and rewrite their modules only with
   `tools/lean-deps/record-readings.py` after a deliberate rebuild).
 - A character the embedded fonts lack is a WARNING: add it to `WANT` in `tools/build-fonts.py` and rebuild
   (its docstring says how); every poster's bytes change.

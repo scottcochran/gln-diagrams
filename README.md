@@ -41,6 +41,7 @@ does not say that anything is proved.
 | [T49](diagrams/T49-meant-monodromy-2026.12.30.svg) | A statement interpreted: the 57 declarations `MainClauses.ArithmeticGeometry.Ring.monodromy` is stated in (154 lines), each line beside the poster's own reading; de Rham and potentially semistable as the text states them, and the hypothesis the statement takes |
 | [T50](diagrams/T50-meant-points-2026.12.30.svg) | A statement interpreted: the 60 declarations `GaussianFoundations.Points.main` is stated in (309 lines), each line beside the poster's own reading; the setting is the repository's own, so the readings say the form of each line and name what lies outside it |
 | [T51](diagrams/T51-meant-shtukas-2026.12.30.svg) | A statement interpreted: the 143 declarations `AbelianMotives.shtukas` is stated in (651 lines), each line beside the poster's own reading; 11 of them are read in T50 and only named here; read for form, as T50 is |
+| [T52](diagrams/T52-checked-2026.12.30.svg) | The readings read a second time: what a second reader, a language model that had not seen them, says of each of the 712 readings and cards of T45 to T51 against the lines it reads (688 agreed with as written, 24 rewritten after it and agreed with then), and its note on each of the 24 |
 
 Each adapts to a light or dark colour scheme and links its names to the source at the pinned commit.
 

@@ -36,18 +36,56 @@ def read(g, A, GA, gate):
     return d, blocks, theorems, texts
 
 
+def key(name, first, last, text):
+    """What a second reading of a reading is kept under: the declaration, the lines and the words read."""
+    return gating.digest([name, f"{first}-{last}", text])
+
+
+def own(m):
+    """A poster's readings and cards as a second reader is given them: [(key, name, first, last, text)]."""
+    out = [(key(n, a, b, t), n, a, b, t) for n, rows in m.READING.items() for a, b, _, t in rows]
+    for title, _, body in m.SUMMARY:
+        out.append((key("card: " + title, 0, 0, " ".join(body)), "card: " + title, 0, 0, " ".join(body)))
+    return out
+
+
+def unread(ident, mine, seen):
+    """How a poster's readings differ from those the second reader read, as sentences."""
+    out = []
+    theirs = seen["posters"].get(ident, {})
+    for k, name, a, b, _ in mine:
+        if k not in theirs:
+            out.append(f"the reading of lines {a} to {b} of {name} is not one src/readings-checked.json has a "
+                       "second reading of: it was written or changed since; have it read again "
+                       "(tools/check-readings.py) before recording")
+    gone = sorted(set(theirs) - {k for k, *_ in mine})
+    if gone:
+        out.append(f"src/readings-checked.json has second readings of {[theirs[k][0] for k in gone]} that are "
+                   "of no reading here")
+    return out
+
+
+SAID = {"limited": "true as far as it goes", "corrected": "the first reading was rewritten"}
+
+
+def second(seen, ident, k):
+    """What is drawn under a reading the second reader did not simply agree with; nothing if it agreed."""
+    name, verdict, note = seen["posters"][ident][k]
+    return "" if verdict == "agrees" else f"Second reading (`T52`), {SAID[verdict]}: {note}"
+
+
 def recorded(texts):
     return {n: (p, ln, len(ls), gating.digest(ls)) for n, (p, ln, ls) in texts.items()}
 
 
-def problems(m, texts):
+def problems(m, texts, seen):
     """Every way the module's record and readings differ from the text, as sentences; none if they agree."""
     out = []
     got = recorded(texts)
-    own = {n: v for n, v in got.items() if n not in m.READ_IN}
-    if own != m.STATEMENTS:
-        diff = sorted(n for n in set(own) | set(m.STATEMENTS) if own.get(n) != m.STATEMENTS.get(n))
-        out.append(f"the declarations {diff} are now {[own.get(n) for n in diff]}, STATEMENTS says "
+    here = {n: v for n, v in got.items() if n not in m.READ_IN}
+    if here != m.STATEMENTS:
+        diff = sorted(n for n in set(here) | set(m.STATEMENTS) if here.get(n) != m.STATEMENTS.get(n))
+        out.append(f"the declarations {diff} are now {[here.get(n) for n in diff]}, STATEMENTS says "
                    f"{[m.STATEMENTS.get(n) for n in diff]}: the text READING reads has changed; re-read every "
                    "reading of them against it before recording the new text")
     if set(m.READING) != set(m.STATEMENTS):
@@ -74,6 +112,7 @@ def problems(m, texts):
         if covered != list(range(1, len(lines) + 1)):
             out.append(f"the readings of {name} cover lines {covered}, the declaration has {len(lines)}: every "
                        "line is to be read once, in order")
+    out += unread(m.ID, own(m), seen)
     counts = (len(texts) - 1, sum(len(ls) for n, (_, _, ls) in texts.items() if n != m.GATE), len(m.READ_IN),
               sum(len(r) for r in m.READING.values()))
     if counts != m.COUNTS:
@@ -87,12 +126,15 @@ def build(m):
     A = gln.load_traces(g)
     GA = gln.load_gates(g, A)
     d, blocks, theorems, texts = read(g, A, GA, m.GATE)
-    bad = problems(m, texts)
+    seen = gln.load_readings(g)
+    bad = problems(m, texts, seen)
     if bad:
         raise ValueError(f"{m.ID}: " + "; ".join(bad[:6]) + (f"; and {len(bad) - 6} more" if len(bad) > 6 else ""))
     IDS = tracing.ids(g)
     last = m.GATE.split(".")[-1]
     n_decl, n_lines, n_else, n_read = m.COUNTS
+    mine = own(m)
+    tally = {v: sum(seen['posters'][m.ID][k][1] == v for k, *_ in mine) for v in seen['verdicts']}
     n_pieces = sum(len(p) for rows in m.READING.values() for _, _, p, _ in rows)
     quoted = QUOTED[m.ID]
     c = Canvas(m.ID, f"A statement interpreted: `{last}`, its {num(n_decl)} declarations each beside a reading",
@@ -102,7 +144,8 @@ def build(m):
                "statement and what the poster takes it to say. **Band 2** is every declaration, in the order of "
                "`T35`'s outline. **Every reading here is this poster's own: no source read at build time says "
                "it, and neither Lean nor a mathematician has checked it. The build checks only that it is still "
-               "a reading of this text.** " + gln.NOT_BUILT,
+               "a reading of this text. Each was read a second time against the text (`T52`); where that reader "
+               "did not simply agree, its note is under the reading.** " + gln.NOT_BUILT,
                W, f"The text: the files of `{gln.REPO}` at {gln.short(g.commit)}, {gln.LEXICAL}; which "
                "declarations the gate is stated in: `diagrams/src/lean-gates.json`. The readings: `READING` in "
                f"`diagrams/src/{MODULES[m.ID]}.py`, the poster's own.",
@@ -116,10 +159,14 @@ def build(m):
         for first, last_, pieces, text in m.READING[name]:
             part = lines[first - 1:last_]
             hr = c.para(0, 0, RW, text, 13.5, draw=False)
-            h = max(len(part) * LEAD + 8, hr + 4) + 10
+            said = second(seen, m.ID, key(name, first, last_, text))
+            hs = c.para(0, 0, RW, said, 12.5, draw=False) + 4 if said else 0
+            h = max(len(part) * LEAD + 8, hr + hs + 4) + 10
             gating.well(c, X0, y, LW, len(part))
             gating.quote(c, X0 + 12, y + 16, path, line + first - 1, part, LW - 24)
             c.para(X0 + LW + G, y + 15, RW, text, 13.5, "ink")
+            if said:
+                c.para(X0 + LW + G, y + 15 + hr + 2, RW, said, 12.5, "amber")
             y += h
         return y
 
@@ -136,7 +183,12 @@ def build(m):
     h = max(c.card(0, 0, cw, tt, bb, acc, draw=False, size=13.5) for tt, acc, bb in m.SUMMARY)
     for i, (tt, acc, bb) in enumerate(m.SUMMARY):
         c.card(X0 + i * (cw + G), y, cw, tt, bb, acc, h=h, size=13.5)
-    y += h + 34
+    y += h + 12
+    for tt, acc, bb in m.SUMMARY:
+        said = second(seen, m.ID, key("card: " + tt, 0, 0, " ".join(bb)))
+        if said:
+            y += c.para(X0, y, WW, f"**{tt}.** {said}", 12.5, "amber") + 4
+    y += 22
 
     # ---- band 2: the declarations
     y += c.heading(X0, y, f"2. The {num(n_decl)} declarations: the text, and the poster's reading")
@@ -182,8 +234,11 @@ def build(m):
             "file are not part of what is quoted; a field of a structure may name a declaration that is not "
             "needed to state the gate, and then only its name is read. Proofs inside a definition are named as "
             "proofs and not followed.",
-            "A reading is checked by a reader who knows the mathematics, against the text on the left. None "
-            "has done so.",
+            f"A reading is checked by a reader who knows the mathematics, against the text on the left. None "
+            f"has done so. A second reading was made by {seen['by']}: of the {num(len(mine))} readings and "
+            f"cards here it agreed with {num(tally['agrees'])} as first written, {num(tally['corrected'])} "
+            f"were rewritten after it and agreed with then, and {num(tally['limited'])} are left with a note "
+            "of what they leave out (`T52`).",
         ]),
     ]
     h = max(c.card(0, 0, third, tt, bb, acc, draw=False, size=13.5) for tt, acc, bb in notes)

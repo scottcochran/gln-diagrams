@@ -131,9 +131,12 @@ SUMMARY = [
         "measure on that quotient and functions of L² norm 1, fixed by the integral points at `v`, that are "
         "eigenfunctions of every Hecke operator at `v` up to any ε, with the eigenvalues of the plane wave of "
         "parameters `g`.",
-        "**The statement:** every such `g` has Arthur form. g_i = u_i·(√q)^(d_i), where q is the norm of `v`, "
-        "each u_i has absolute value 1, and the integers d_i are the weights of an sl₂-triple in the complex "
-        "Lie algebra of the dual type, a triple fixed by an automorphism that scales the generators by the u_i.",
+        "**The statement:** for a Chevalley group every such `g` has Arthur form: g_i = u_i·(√q)^(d_i), where"
+        " q is the norm of `v`, each u_i has absolute value 1, and the integers d_i are the weights of an "
+        "sl₂-triple in the complex Lie algebra of the dual type, a triple fixed by an automorphism that "
+        "scales the generators by the u_i. For a split group the form is asked of the products of the g_k to "
+        "the powers of the `i`-th coroot, not of `g` itself, and a first clause comes before it: the product "
+        "of the g_k to the powers μ_k has absolute value 1 for every `μ` orthogonal to the roots.",
     ]),
     ("Beside the conjecture it is named for: the poster's reading", "blue", [
         "The Ramanujan conjecture in Arthur's form, as it is usually told: the Satake parameter of an unramified "

@@ -38,6 +38,7 @@ PAGE_SHA256 = "8a6d4ec7d4f92d52b9a9a38dc02818f6ea41a9cc30a78933c66cf76722097277"
 USES_SHA256 = "a9e729232cf32812c530b0562cad5710f31e532e19a8710c0768c77cf018eea2"       # src/lean-uses.json, written by tools/lean-deps from the solution export
 TRACE_SHA256 = "504a07c7d2a3d31673dbd7882623a5925fd500eec921eb14e61cba63258ecb83"      # src/lean-traces.json, written by tools/lean-deps/trace.py
 GATES_SHA256 = "d405dab779b8723a8c354f513798dc7209022cbb9f78e543df6e70e9e5652532"      # src/lean-gates.json, written by tools/lean-deps/gates.py
+READINGS_SHA256 = "a20141e185a6f0919b25d328b920820afa59d34c9ac5aae9fd0d5fd7441a02a4"   # src/readings-checked.json, written by tools/check-readings.py from a second reading of T45 to T51
 
 ROOT = pathlib.Path(os.environ.get("GLN_CHECKOUT") or HERE.parents[2] / "gln").resolve()
 BLOB = f"https://github.com/{REPO}/blob/{GLN_COMMIT}/"
@@ -408,6 +409,21 @@ def load_gates(g, traces):
     if a["order"] != order or set(a["gates"]) != set(order):
         raise ValueError("src/lean-gates.json lists other gates than the chains of src/lean-traces.json: rebuild it")
     return a
+
+
+def load_readings(g):
+    """src/readings-checked.json, checked: its hash, the commit whose text was read, and that it says who read.
+    What it holds is a second reader's verdict on each hand-written reading of T45 to T51, under the hash of the
+    reading: the posters compare those hashes with their readings both ways."""
+    raw = (HERE / "readings-checked.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != READINGS_SHA256:
+        raise ValueError("src/readings-checked.json does not hash to READINGS_SHA256: read what "
+                         "tools/check-readings.py changed, re-read T52, and update the pin")
+    r = json.loads(raw)
+    if r["commit"] != g.commit or not r["by"].strip():
+        raise ValueError(f"src/readings-checked.json is a second reading at {short(r['commit'])} by {r['by']!r}; "
+                         f"the posters are drawn from {short(g.commit)}: have the readings read again")
+    return r
 
 
 def load_traces(g):

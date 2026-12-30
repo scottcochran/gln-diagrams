@@ -432,10 +432,10 @@ SUMMARY = [
         "operation `hn` that averages flags over the primes.",
         "Families are taken along an **index**: a set with an ultrafilter and a scale tending to infinity. A "
         "Galois representation with values in a ring gives **boxes** of flags, its shtuka.",
-        "**The statement:** given that noises exist, there are a base, sites over it and a heighted place "
-        "system realised in those sites for which four things hold: a scaling identity (`TheoremC`); every "
-        "semisimple ℓ-adic Galois representation of a number field with small integral Frobenius traces has "
-        "a shtuka (`RepresentationHasShtuka`); a finiteness statement the text calls Lang's theorem over the "
+        "**The statement:** noises exist, and there are a base, sites over it and a heighted place system "
+        "realised in those sites for which four things hold: a scaling identity (`TheoremC`); every "
+        "semisimple ℓ-adic Galois representation of a number field with small integral Frobenius traces has a"
+        " shtuka (`RepresentationHasShtuka`); a finiteness statement the text calls Lang's theorem over the "
         "integers; and every positive motive is positive.",
     ]),
     ("What the poster can and cannot say", "blue", [
@@ -498,8 +498,9 @@ READING = {
          "fibre at the places;"),
         (6, 8, ["∀ T > 0, ∃ ν₀", "I.PowSize R n ν", "(∀ᶠ i in I.𝒰, s i ≤ W.char (ω i))",
                 "(W.fibre I ω 0).partMod (Z W V s) g n t = (W.fibre I ω 0).partMod (Z W V 1) g n t"],
-         "and, for moduli of large enough size, the part of the shtuka killed by `g` is the same at every "
-         "scale `s` between 1 and the prime of the place as at scale 1;"),
+         "and, for every size T > 0, from some size of modulus on (depending on T): for a modulus `n` of that "
+         "size and a level `t` ≤ `n` of size T, the part of the shtuka killed by `g` at (n, t) is the same at "
+         "every scale `s` between 1 and the prime of the place as at scale 1;"),
         (9, 9, ["∃ (k : ℕ) (x : Fin k → I → O) (τ : Fin k → ℝ)", "(W.fibre I ω 0).Spans (Z W V 1) g x τ T"],
          "then finitely many families of elements x_j of `O`, with exponents τ_j, span that part, for every "
          "bound `T`. The poster reads: a finite generation statement."),
@@ -846,8 +847,8 @@ READING = {
          "the sum of the logarithms of the ramified primes grows polynomially in the scale;"),
         (8, 9, ["v.p.Prime → C ≤ v.p → v.p ∉ (V i).S → v.frob ∈ (V i).G",
                 "m ≠ 0 ∧ |m| ≤ v.p ^ C ∧ |u| ≤ v.p ^ C ∧ m * tr ((V i).ρ v.frob) = u"],
-         "and at unramified primes `p` from some bound on, the trace of Frobenius is a rational number with "
-         "numerator and denominator at most p^C."),
+         "and at unramified primes `p` from the bound `C` on whose Frobenius lies in the group of V_i, the "
+         "trace of Frobenius is a rational number with numerator and denominator at most p^C."),
     ],
     ST + "mults": [
         (1, 1, ["LinearMap.range ((Adic.L R : R) ^ n • LinearMap.id : M →ₗ[R] M)"],
@@ -1147,7 +1148,7 @@ READING = {
         (4, 5, ["I.HasSize m 0", "(W.generic I).Same (fun i => Z (m i * s i) (n i) (t i)) fun i => Z (s i) (n i) (t i)"],
          "changing the scales by factors of size 0 gives the same boxes in the generic fibre;"),
         (6, 6, ["FrobAt W ρ ω F → (W.fibre I ω Δ).IsLattice (Z ∘ s)"],
-         "they are a lattice in the fibre at places with Frobenius elements `F`;"),
+         "they are a lattice in the fibre, at every family of depths Δ, at places with Frobenius elements `F`;"),
         (7, 11, ["let s' i := (W.char (ω i) : ℝ) ^ j i * s i", "LinearMap.mulLeftRight",
                  "(W.fibre I ω s).Bdd (Z ∘ s') (Z ∘ s) (fun i => conj (F i ^ j i)) 0"],
          "conjugation by a power of Frobenius is bounded with exponent 0, in both directions, between the "
@@ -1292,9 +1293,9 @@ READING = {
         (13, 17, ["L : Lin", "[world : World L]", "R : Integers.Realisation E.toCover L"],
          "a second world `L` with sheaves and places, and a realisation in it of the cover that `E` gives;"),
         (18, 20, ["zones : Zones L", "mx : Mx zones", "tied : Tied zones R.curve E.galois"],
-         "and zones on `L`, with the structures `Mx` and `Tied` binding them to the curve of the "
-         "realisation and the Galois side of `E`. All but `Lin`, `World`, `Sheaves`, `Places`, `Theta`, `Flow` "
-         "and `Zones` are declared outside what is quoted and are read as names."),
+         "and zones on `L`, with a structure `Mx` on the zones and a structure `Tied` binding them to the "
+         "curve of the realisation and the Galois side of `E`. All but `Lin`, `World`, `Sheaves`, `Places`, "
+         "`Theta`, `Flow` and `Zones` are declared outside what is quoted and are read as names."),
     ],
     ST + "HeightedPlaceSystem": [
         (1, 1, ["structure HeightedPlaceSystem extends Preworld"],
@@ -1310,11 +1311,11 @@ READING = {
          "times Haar measure on the Galois group."),
         (13, 21, ["Measurable fun x : Place × ℝ => toPreworld.meet x.1 x.2 X Y", "Antitone fun Δ => toPreworld.meet ω Δ X Y",
                   "ht X = 0 → ht Y = 0 →", "≤ ht X + ht Y"],
-         "The rank of the meet of two elements after reduction at a place to depth Δ is measurable, "
-         "decreasing in Δ, continuous from the right at depths not above 0, equal to the rank of the meet "
-         "for elements of height 0; and the integral over the places of depth times its excess over the "
-         "rank of the meet is at most the sum of the two heights. The poster reads the last as a product "
-         "formula in the form of an inequality."),
+         "The rank of the meet of two elements after reduction at a place to depth Δ is measurable, decreasing"
+         " in Δ, at every depth not above 0 equal to its limit as the depth decreases to 0 (so the same at all"
+         " those depths), equal to the rank of the meet for elements of height 0; and the integral over the "
+         "places of depth times its excess over the rank of the meet is at most the sum of the two heights. "
+         "The poster reads the last as a product formula in the form of an inequality."),
         (22, 29, ["exact : toSpaces.Exact", "Δ ≤ 0 → (R ω Δ).Exact", "(𝒰 : Ultrafilter I)", "≤ ε"],
          "The system is exact, its reductions to depths not above 0 are exact, and along any ultrafilter "
          "the reductions are asymptotically exact: the axiom that makes `fibre` a fibre."),
