@@ -130,6 +130,15 @@ most 48 references from the nearest, the most at 12; a cell is a ring and a dire
 145 names on the traces' routes and chains are dots, and the 29 paths are traced. `lean-traces.json` was not
 rebuilt. 60 posters.
 
+## Done (2026-12-30, v0.2.1)
+
+**v0.2.1**: signed tag on `5dbc14dd4c04`, release run 52899147988 (tag, regenerate, release, pages build and deploy
+all passed), 60 posters with `SHA256SUMS` and `pins.json`. `verify-release.py v0.2.1`: the 60 assets match the tree
+at the tag, `pins.json` names the tag, and the site serves it. The tag **v0.2.0** (on `949d6f75b316`) has no
+release: its run 52898404966 regenerated the posters and then failed writing the notes, since
+`tools/release-notes.py` had no line for the two new derived files. The tag is left as it is; the posters workflow
+now runs the release tools on every push.
+
 ## Releases
 
 A release is an annotated, signed `vMAJOR.MINOR.PATCH` tag on `main`, pushed by the custodian and never moved.
