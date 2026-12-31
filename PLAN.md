@@ -2,7 +2,7 @@
 
 ## Done (2026-12-30)
 
-Five posters, drawn from constantterm/gln at `9924a353b78b` and from the page as updated 2026-12-29 15:31 UTC:
+Five posters, drawn from constantterm/gln at `9924a353b78b` and from the page as updated 2026-12-30 15:40 UTC:
 R1 results, R2 clauses, F1 checks, F2 challenge, F3 library. The build checks 25 recorded expectations under 20
 names. `check-expectations.py`, `check-links.py` (435 links) and `determinism.py` (two rounds) pass. Nothing is
 committed or released.
@@ -104,6 +104,24 @@ library under the seven first gates, 39,811 are placed in a file; the statements
 library's doc comment, and a name of the library on T45 to T51 links to it. Mathlib's tag `v4.34.1` was the pinned
 revision when the file was made, which F1 now says. The fonts gained one character. 58 posters.
 
+## Releases
+
+A release is an annotated, signed `vMAJOR.MINOR.PATCH` tag on `main`, pushed by the custodian and never moved.
+`.github/workflows/release.yml` regenerates the posters at the tag and compares them byte for byte
+(`posters.yml`), writes `pins.json` (`tools/release-pins.py`) and `SHA256SUMS`, and publishes the SVGs as the
+release's assets with notes (`tools/release-notes.py`); `pages.yml` then serves that release's posters as a Pages
+site, under an index made from `README.md` (`tools/pages-index.py`). A published release is not edited: one found
+wrong gets a successor tag. The numbers mean:
+
+| Part | When it changes | What a reader of a cited poster has to do |
+|---|---|---|
+| MAJOR | The checks change: what a poster is verified against, or a derived file is replaced by one made another way (Lean built, a second reading of the export) | Re-read every poster: a count or an arrow may mean something else |
+| MINOR | `GLN_COMMIT` or `CHECKED_COMMIT` moves, a derived file's hash moves, the page is re-read, a poster is added or removed, or a recorded expectation of `minor_names` changes | Re-read the posters the tag message names |
+| PATCH | Layout, wording or library changes; every pin and every recorded expectation unchanged | Nothing: the same facts, drawn again |
+
+Before 1.0, releases stay at `0.x`. Not in CI: the plugin's three checks (the plugin is not in this repository),
+and a scheduled check that gln or the page has moved past the pins (`tools/read-page.py` is run by hand).
+
 ## Decided
 
 - **The library is read at the revisions the checkout pins, outside the build.** Its sources are not in the gln
@@ -169,6 +187,7 @@ revision when the file was made, which F1 now says. The fonts gained one charact
   The companion procedure page is linked, not drawn.
 - **What the statements mean.** No poster reads the 4,483 definitions of `Challenge.lean`. R2 links each clause to
   its declaration and stops there.
-- **A later reading of the page.** comparator was still running at the reading. When it ends, run
-  `tools/read-page.py --update` and re-read F1 and R1.
-- **CI, releases, a Pages site.** None set up.
+- **A later reading of the page.** The reading is of 2026-12-30 15:40 UTC, after comparator ended: 6 of 8 passed,
+  2 gave no verdict. The page says checking the whole export with con-ron needs it split, which has not been done;
+  if that changes, run `tools/read-page.py --update` and re-read F1 and R1.
+- **CI, releases, a Pages site.** Written (`.github/workflows/`, "Releases" above); no release has been tagged.

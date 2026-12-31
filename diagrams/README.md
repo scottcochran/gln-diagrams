@@ -6,7 +6,7 @@
 |---|---|---|
 | constantterm/gln: `Challenge.lean`, `comparator.json`, `Results/{Main,Definitions,Beyond,All}.lean`, `lean-toolchain`, `lakefile.toml` | `GLN_COMMIT`; the build fails if the checkout is elsewhere or these files are modified | `src/gln.py`, at build time |
 | `src/gln-tree.json`: sizes and imports of all 129,496 files | `TREE_SHA256`, and the commit it records | `tools/scan-tree.py`, outside the build |
-| `src/sutherland.json`: the facts of <https://math.mit.edu/~drew/gln/> as updated 2026-12-29 15:31 UTC | `PAGE_SHA256` | `tools/read-page.py`, outside the build |
+| `src/sutherland.json`: the facts of <https://math.mit.edu/~drew/gln/> as updated 2026-12-30 15:40 UTC | `PAGE_SHA256` | `tools/read-page.py`, outside the build |
 | `src/lean-library.json`: where the library's part of each first gate's statement is, in the sources of the ten packages `lake-manifest.json` and `lean-toolchain` pin, and the doc comments of what the project refers to directly | `LIBRARY_SHA256`; the revision of every package against the checkout's `lake-manifest.json`; `MATHLIB_COMMIT`, `BATTERIES_COMMIT`, `LEAN_COMMIT` | `tools/lean-deps/library.py`, outside the build |
 
 `CHECKED_COMMIT` is the commit the page names. The build fails unless `git diff --name-only` between it and
@@ -81,7 +81,7 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 |---|---|
 | R1 | the theorems are not `N_THEOREMS`; a clause count differs from `COUNTS`; the restatements differ from `EXPECTED` or the proof citations from `CITES`, either way; a statement differs by one character between `Challenge.lean` and `Results/*.lean`; the challenge gives a theorem anything but `sorry`; the page's line, clause count or parts for any theorem differ from the checkout's; the page's verdicts differ from `VERDICTS`, or its summary from its own table |
 | R2 | the clauses are not `N_CLAUSES`; those with a declaration found are not `N_DECLARED`; those without differ from `ABSENT` |
-| F1 | a verdict differs from `VERDICTS`; any of 16 quantities compares otherwise than `AGREEMENT` says; the line gap is not `LINES_GAP` or not the page's count of removed lines; con-ron's share is not `PERCENT`; the tag of mathlib4 that `lean-library.json` resolved is not the page's, or its commit is not the revision `lakefile.toml` pins |
+| F1 | a verdict differs from `VERDICTS`; any of 16 quantities compares otherwise than `AGREEMENT` says; the line gap is not `LINES_GAP` or not the page's count of removed lines; con-ron's share is not `PERCENT`; the page's summary does not count its own table; what the page says of comparator's two runs is not `RUNS`; the tag of mathlib4 that `lean-library.json` resolved is not the page's, or its commit is not the revision `lakefile.toml` pins |
 | F2 | the names, their kinds, the number of first components or the largest twelve differ from `N_NAMES`, `COUNTS`, `N_ROOTS`, `TOP`; the declarations by keyword differ from `KINDS`; lines, `new_file`, `sorry` or the first line of `Results` differ from `TOTALS`; the file imports anything but Mathlib |
 | F3 | a directory's files differ from `COUNTS`; files, lines, imports, reach or depth differ from `TOTALS`; a directory is not wholly reached (`UNREACHED`); the files nothing imports differ from `TOPS`; the most imported differ from `TOP`; the largest cross-directory imports differ from `HEAVIEST` |
 | T1 | the export's counts differ from `COUNTS`; what lies under a theorem differs from `CLOSURE`; the theorems reached differ from `REACHES`, or from what R1 reads in the sources; a reached theorem is not mentioned by the proof itself; the theorems several proofs cite differ from `SHARED`; the axioms differ from `AXIOMS`, under any theorem, or from those `comparator.json` permits; the common body differs from `CORE`, `SMALL`; `N_UNREACHED` |
@@ -156,4 +156,5 @@ python3 tools/scan-tree.py        # does the tree file still hold?
 | `src/interpreting.py` | what T46 to T51 share: the checks of a reading against its lines, and the drawing; the readings themselves are written by hand in each module |
 | `src/lean-gates.json` | what each gate's statement mentions and what it takes to state it, by `tools/lean-deps/gates.py`; pinned by `GATES_SHA256` |
 | `src/d_<id>_<slug>.py` | one poster each |
+| `../tools/release-pins.py`, `release-notes.py`, `pages-index.py` | what `.github/workflows/release.yml` and `pages.yml` run: the release's record of its pins, its notes, the site's index |
 | `manifest.json` | every poster's anchors and counts: the registry of links between posters |

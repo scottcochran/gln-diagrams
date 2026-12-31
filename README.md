@@ -15,7 +15,7 @@ does not say that anything is proved.
 |---|---|
 | [R1](diagrams/R1-results-2026.12.30.svg) | The 29 theorems of `Results`: 5 that restate others with an arrow from each of the 8 restated, the other 16, each with its clause count and lines; the 8 checks and their verdicts |
 | [R2](diagrams/R2-clauses-2026.12.30.svg) | Every clause of the 24 theorems that restate no other: 251 clauses, 237 linked to the line of `Challenge.lean` that declares the proposition named |
-| [F1](diagrams/F1-checks-2026.12.30.svg) | The verification: build machine, export, check machine, the 8 checks (5 passed, 1 running, 2 no verdict at 2026-12-29 15:31 UTC), and 16 quantities the page states beside what the checkout gives |
+| [F1](diagrams/F1-checks-2026.12.30.svg) | The verification: build machine, export, check machine, the 8 checks (6 passed, 2 no verdict at 2026-12-30 15:40 UTC), and 16 quantities the page states beside what the checkout gives |
 | [F2](diagrams/F2-challenge-2026.12.30.svg) | The challenge: the 3,858 names of `comparator.json` by kind and namespace; the 37,779 lines and 5,230 declarations of `Challenge.lean` |
 | [F3](diagrams/F3-library-2026.12.30.svg) | The library: 129,496 files and 18,164,368 lines in 15 directories, the matrix of 372,423 imports, and what `Results.All` reaches |
 | [T1](diagrams/T1-uses-2026.12.30.svg) | Which theorem uses which, read from the 99.7 GB solution export: the declarations under each of the 29 theorems, how much of that each pair shares, the theorems reached from others, the project's theorems several proofs cite, the axioms |
@@ -58,6 +58,13 @@ It needs Python 3.12 or later, git, and a checkout of constantterm/gln beside th
 
 `diagrams/README.md` says what is checked and by which rule each count is made, `diagrams/TEXT.md` which
 sentences are whose, `PLAN.md` what is not done.
+
+## Releases
+
+A release is a signed tag `vMAJOR.MINOR.PATCH`. Its posters are the assets of the GitHub release, with
+`SHA256SUMS` and a `pins.json` that names every commit and derived file they were drawn from, and they are served
+as SVG at <https://scottcochran.github.io/gln-diagrams/>. A release is never changed; `PLAN.md` says what the
+three numbers mean. Cite a poster by its id and the tag.
 
 ## Method
 

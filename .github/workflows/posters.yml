@@ -1,0 +1,83 @@
+# Regenerate every poster from the pinned sources and fail if the committed SVGs differ.
+#
+# The pin is read from diagrams/src/gln.py: GLN_COMMIT, the commit of constantterm/gln every poster reads. The
+# generator itself checks that the checkout is at the pin, that only CHANGED_SINCE_CHECKED differs from the commit
+# Sutherland's page checked, that each derived file hashes to its pin and was read from this commit and export,
+# and that the sources say what each poster expects; any WARNING or ERROR line makes it exit 1. The byte
+# comparison then says whether the committed posters are the ones these sources produce.
+#
+# gln is checked out with its last two commits (the pin and the commit the page checked) and all their files in
+# git's store, since the generator quotes declarations with `git show` and `git grep` at the pin; only the files it
+# opens from the working tree are written out, as gln has 129,496 files.
+#
+# The derived files (diagrams/src/*.json) are not rebuilt here: the 12.2 GB export, the library's sources and
+# Sutherland's page are read outside the build, by the tools under tools/, and pinned by hash. No Lean is built.
+# The plugin's three scripts (check-expectations.py, determinism.py, check-links.py) are not run here either: the
+# plugin is not in this repository.
+name: posters
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:          # release.yml runs this check on the tag before it publishes
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out gln-diagrams
+        uses: actions/checkout@v5
+        with:
+          path: gln-diagrams
+
+      - name: Read the pin
+        id: pin
+        shell: bash
+        run: |
+          cd gln-diagrams
+          value=$(python3 -c "import re; print(re.search(r'^GLN_COMMIT = \"([0-9a-f]{40})\"', open('diagrams/src/gln.py').read(), re.M).group(1))")
+          echo "GLN_COMMIT=$value" | tee -a "$GITHUB_OUTPUT"
+
+      # Beside gln-diagrams, where the generator looks for it (../gln).
+      - name: Check out gln at its pin, with the commit before it
+        uses: actions/checkout@v5
+        with:
+          repository: constantterm/gln
+          ref: ${{ steps.pin.outputs.GLN_COMMIT }}
+          path: gln
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.lean
+            /*.json
+            /*.toml
+            /lean-toolchain
+            /Results/*.lean
+
+      - name: Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate the posters
+        shell: bash
+        run: |
+          cd gln-diagrams
+          python3 diagrams/gen-diagrams.py
+
+      - name: The committed posters are the regenerated ones
+        shell: bash
+        run: |
+          cd gln-diagrams
+          git status --porcelain -- diagrams
+          if [ -n "$(git status --porcelain -- diagrams)" ]; then
+            echo "::error::a poster differs from its sources, or is not committed; regenerate and commit"
+            git diff --stat -- diagrams
+            git diff -- diagrams | grep -E '^[-+][^-+]' | cut -c1-300 | head -40
+            exit 1
+          fi

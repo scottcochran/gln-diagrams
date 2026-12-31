@@ -27,7 +27,7 @@ expected_names = ["EXPECTED", "CITES", "COUNTS", "VERDICTS", "AGREEMENT", "ABSEN
                   "HEAVIEST", "UNREACHED", "N_THEOREMS", "N_CLAUSES", "N_DECLARED", "N_NAMES", "N_ROOTS",
                   "N_SELF_CONTAINED", "LINES_GAP", "PERCENT", "AXIOMS", "CLOSURE", "REACHES", "SHARED", "CORE", "SMALL",
                   "N_UNREACHED", "THEOREM", "UNDER", "DIRECT", "ROUTE", "CHAIN", "GATES", "LEVELS", "DIRECTORIES", "PLACED", "CITED", "MIDDLE",
-                  "FIRST_GATE", "CHAINS", "ENTRIES", "ROUTES", "DEPTHS", "TOP_DIRECTORY", "STATEMENTS", "CALLS", "N_SHARED", "GATE", "READ_IN"]
+                  "FIRST_GATE", "CHAINS", "ENTRIES", "ROUTES", "DEPTHS", "TOP_DIRECTORY", "STATEMENTS", "CALLS", "N_SHARED", "GATE", "READ_IN", "RUNS"]
 # A change to these makes a release MINOR: the arrows of R1, and the verdicts of the checks.
 minor_names = ["EXPECTED", "CITES", "VERDICTS", "REACHES", "SHARED", "ROUTE", "CHAIN"]
 
@@ -108,6 +108,20 @@ name = "READINGS_SHA256"
 file = "diagrams/src/readings-checked.json"
 meta = "diagrams/src/readings-checked.json"  # it records the commit whose text was read and who read
 refresh = "python3 tools/check-readings.py dump DIR; a reader that has not seen the readings answers each; python3 tools/check-readings.py record DIR --by WHO; then re-read T52"
+
+[release]
+classification = "PLAN.md, Releases: the MAJOR / MINOR / PATCH table"
+tag = "vMAJOR.MINOR.PATCH, annotated and signed (git tag -s), on main, pushed by the custodian"
+tag_match = "v*"                                   # the glob that finds the last release tag (git describe --match)
+workflow = ".github/workflows/release.yml"
+pages_workflow = ".github/workflows/pages.yml"
+pages_url = "https://scottcochran.github.io/gln-diagrams/"
+assets = ["diagrams/*.svg"]                        # each is in the release's checksum file under its file name
+generated_assets = ["pins.json"]                   # written by the workflow (tools/release-pins.py), not in the tree
+checksums = "SHA256SUMS"                           # the release asset with the SHA-256 of every other asset
+metadata = "pins.json"                             # the workflow's record of the release; the site serves it too
+metadata_tag = "tag"                               # the key in metadata that names the release's tag
+done_note = "a Done paragraph in PLAN.md: tag, commit, run id, asset count, checksums against the tree"
 
 [links]
 require_targets = true

@@ -30,22 +30,25 @@
   {
    "exit": 0,
    "name": "challenge export",
+   "note": null,
    "reason": null,
    "time": "28 Dec 19:19 UTC",
    "tool": "lean4export v4.34.0, Lean v4.34.1",
    "verdict": "pass"
   },
   {
-   "exit": null,
+   "exit": 0,
    "name": "comparator",
+   "note": "with an allocator setting for Lean’s kernel (see below)",
    "reason": null,
-   "time": null,
+   "time": "30 Dec 13:01 UTC",
    "tool": "v4.36.0",
-   "verdict": "running"
+   "verdict": "pass"
   },
   {
    "exit": 0,
    "name": "con-leche --compare",
+   "note": null,
    "reason": null,
    "time": "28 Dec 19:29 UTC",
    "tool": "v4.37.0-rc2",
@@ -54,6 +57,7 @@
   {
    "exit": 2,
    "name": "con-ron --compare",
+   "note": null,
    "reason": "the export is too large for con-ron (see below)",
    "time": "28 Dec 19:29 UTC",
    "tool": "v4.37.0-rc2",
@@ -62,6 +66,7 @@
   {
    "exit": 0,
    "name": "Lean paranoid",
+   "note": null,
    "reason": null,
    "time": "29 Dec 15:27 UTC",
    "tool": "v4.36.0",
@@ -70,6 +75,7 @@
   {
    "exit": 0,
    "name": "nanoda",
+   "note": null,
    "reason": null,
    "time": "28 Dec 21:01 UTC",
    "tool": "v4.36.0",
@@ -78,6 +84,7 @@
   {
    "exit": 0,
    "name": "con-leche",
+   "note": null,
    "reason": null,
    "time": "28 Dec 19:29 UTC",
    "tool": "v4.37.0-rc2",
@@ -86,6 +93,7 @@
   {
    "exit": 2,
    "name": "con-ron",
+   "note": null,
    "reason": "the export is too large for con-ron (see below)",
    "time": "28 Dec 19:29 UTC",
    "tool": "v4.37.0-rc2",
@@ -97,19 +105,30 @@
   "3,858 theorems"
  ],
  "comparator_run": {
-  "at": "29 Dec 15:25 UTC",
-  "free": "1153 GB",
-  "lean_kernel": "105 GB",
-  "paranoid_kernel": "132 GB",
-  "started": "28 Dec 19:22 UTC"
+  "first": {
+   "kernel": "110 GB",
+   "removed_after": "42 h 02 min",
+   "started": "28 Dec 19:22 UTC"
+  },
+  "second": {
+   "ended": "30 Dec 13:01 UTC",
+   "messages": [
+    "Lean default kernel accepts the solution",
+    "Your solution is okay!"
+   ],
+   "started": "29 Dec 18:31 UTC",
+   "took": "18 h 30 min"
+  },
+  "setting": "MIMALLOC_GENERIC_COLLECT=1000000",
+  "stopped_attempt_exit": 143
  },
  "con_ron": {
-  "accepted_declarations": 1598150,
-  "accepted_lines": 1071000000,
-  "accepted_size": "61.3 GB",
-  "declined_at_lines": 1285000000,
+  "accepted_declarations": 1662498,
+  "accepted_lines": 1178000000,
+  "accepted_size": "67.6 GB",
+  "declined_at_lines": 1232000000,
   "message": "declined: arena: expr constructor at capacity",
-  "percent": 69
+  "percent": 72
  },
  "declined_v436": {
   "lean": "v4.36.0",
@@ -117,8 +136,12 @@
  },
  "export": {
   "challenge": {
-   "posted": false,
-   "sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+   "compressed": "137 MB",
+   "posted": true,
+   "sha256": {
+    "compressed": "803c1bed10f74e2dff278e6162e6cc042814573a882150335451a0e18b9c2748",
+    "uncompressed": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803"
+   },
    "uncompressed": "1.08 GB"
   },
   "compressed": "12.2 GB",
@@ -149,17 +172,16 @@
    "zone": "us-east-1f"
   }
  },
- "page_sha256": "6d20338f923813f890ab97b39b92b094269b445ec4fcc4084fbd39f9a2198392",
+ "page_sha256": "ea1c6721c0130a36fa2e3795a45b3e706253c7154e7a81cb10a5c24fa73adf13",
  "procedure_url": "https://math.mit.edu/~drew/abc-lean/procedure/index.html",
  "status": {
   "no_verdict": 2,
   "of": 8,
-  "passed": 5,
+  "passed": 6,
+  "passed_note": "comparator with a changed memory-allocator setting for Lean’s kernel",
   "rejected": 0,
-  "running": 1,
-  "running_names": [
-   "comparator"
-  ]
+  "running": 0,
+  "running_names": []
  },
  "theorems": [
   {
@@ -353,6 +375,6 @@
   }
  ],
  "title": "Verification files for Lean proofs of Langlands reciprocity for GLn and related results",
- "updated": "2026-12-29 15:31 UTC",
+ "updated": "2026-12-30 15:40 UTC",
  "url": "https://math.mit.edu/~drew/gln/"
 }

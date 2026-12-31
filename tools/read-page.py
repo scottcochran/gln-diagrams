@@ -82,11 +82,13 @@ def read(page):
         sys.exit(f"read-page: procedure link: {sorted(set(href))}")
     d["procedure_url"] = href[0]
 
-    passed, of, running, running_names, no_verdict = p.first(
-        "status", r"Status: (\d+) of (\d+) checks passed; (\d+) still running \(([^)]*)\); (\d+) gave no verdict")
-    d["status"] = {"passed": int(passed), "of": int(of), "running": int(running),
-                   "running_names": [s.strip() for s in running_names.split(",")], "no_verdict": int(no_verdict),
-                   "rejected": 0 if "Nothing has been rejected." in p.text else None}
+    # No check is still running: the sentence has no such clause, and one that comes back is a failed match.
+    passed, of, note, no_verdict = p.first(
+        "status", r"Status: (\d+) of (\d+) checks passed \(([^)]*)\); (\d+) gave no verdict \([^)]*\)\. "
+                  r"Nothing was rejected\.")
+    d["status"] = {"passed": int(passed), "of": int(of), "passed_note": note.replace(", see below", ""),
+                   "running": 0, "running_names": [], "no_verdict": int(no_verdict),
+                   "rejected": 0 if "Nothing was rejected." in p.text else None}
     if d["status"]["rejected"] is None:
         sys.exit("read-page: status: the page no longer says that nothing has been rejected; re-read it")
 
@@ -134,12 +136,13 @@ def read(page):
         sys.exit(f"read-page: check table: {len(ck)} rows")
     d["checks_row"] = ck[1][0].split("\n")
     for name, cell in zip(ck[0][1:], ck[1][1:]):
-        m = re.fullmatch(r"(pass|fail|rejected|running|no verdict)(?:: (.*?))?(?:\nexit (\d+), (.*? UTC))?", cell,
+        m = re.fullmatch(r"(pass|fail|rejected|running|no verdict)(?:: (.*?))?(?:\nexit (\d+), (.*? UTC)(?:, (.*))?)?", cell,
                          flags=re.S)
         if not m:
             sys.exit(f"read-page: check table: {name}: {cell!r}")
         d["checks"].append({"name": name, "verdict": m.group(1), "reason": m.group(2),
-                            "exit": None if m.group(3) is None else int(m.group(3)), "time": m.group(4)})
+                            "exit": None if m.group(3) is None else int(m.group(3)), "time": m.group(4),
+                            "note": m.group(5)})
 
     # which Lean release each check's tool comes from: the list above the table
     tools = {}
@@ -163,12 +166,30 @@ def read(page):
     d["machines"] = {"build": {"zone": bz, "terminated": bt},
                      "check": {"zone": cz, "created": ct,
                                "memory": p.one("memory", r"in a network of its own \(([\d.]+ TB) of memory\)")}}
-    at, lean_gb, para_gb, free_gb, started = p.one(
-        "kernel memory", r"At (.*? UTC) comparator.s run of Lean.s kernel was using (\d+ GB) and the paranoid kernel "
-                         r"(\d+ GB), both steady, with (\d+ GB) of the machine.s memory free; they started at "
-                         r"(.*? UTC)\.")
-    d["comparator_run"] = {"at": at, "lean_kernel": lean_gb, "paranoid_kernel": para_gb, "free": free_gb,
-                           "started": started}
+    # comparator ran twice: the first run gave no verdict, the second is the one in the table
+    started, steady, removed = p.one(
+        "comparator, first run", r"the run that started with the other checks \((.*? UTC)\) was still going, its "
+                                 r"kernel steady at about (\d+ GB), when the check machine was removed "
+                                 r"(\d+ h \d+ min) later, and it gave no verdict")
+    setting = p.one("allocator setting", r"with the environment variable (MIMALLOC_\w+=\d+),")
+    again, ended, took, said, okay = p.one(
+        "comparator, second run", r"at (\d+ \w+ [\d:]+ UTC) we started comparator a second time on the same machine with a "
+                                  r"four-line wrapper in the place of bwrap that adds this one variable to the "
+                                  r"sandbox.s environment.*?comparator, its config, the two exports and Lean.s "
+                                  r"kernel were the same\. It ended at (.*? UTC), after (\d+ h \d+ min), with "
+                                  r"(Lean default kernel accepts the solution) and (Your solution is okay!)", re.S)
+    stopped = int(p.one("comparator, stopped attempt", r"An attempt an hour earlier, .*? was stopped .*?; the "
+                                                       r"timeline has it with exit code (\d+), and it is not a "
+                                                       r"verdict\."))
+    if "The Lean paranoid kernel in the table was run with it" not in p.text:
+        sys.exit("read-page: allocator setting: the page no longer says the paranoid kernel ran with it; re-read")
+    d["comparator_run"] = {"first": {"started": started, "kernel": steady, "removed_after": removed},
+                           "setting": setting,
+                           "second": {"started": again, "ended": ended, "took": took, "messages": [said, okay]},
+                           "stopped_attempt_exit": stopped}
+    cmp_row = next(c for c in d["checks"] if c["name"] == "comparator")
+    if cmp_row["time"] != ended:
+        sys.exit(f"read-page: comparator: the table says {cmp_row['time']}, the paragraph {ended}")
 
     sol, chal = ex[1], ex[2]
     decls = num(re.search(r"\(([\d,]+) declarations\)", sol[0]).group(1))
@@ -179,9 +200,12 @@ def read(page):
         sys.exit(f"read-page: export: sizes {gb} and {uncomp}, hashes {h}")
     d["export"] = {"declarations": decls, "compressed": comp, "uncompressed": uncomp, "lines": num(n_lines),
                    "sha256": {"compressed": h[0], "uncompressed": h[1]},
-                   "challenge": {"uncompressed": re.search(r"([\d.]+ GB) uncompressed", chal[1]).group(1),
-                                 "sha256": re.search(r"[0-9a-f]{64}", chal[2]).group(0),
+                   "challenge": {"compressed": re.search(r"([\d.]+ MB) compressed", chal[1]).group(1),
+                                 "uncompressed": re.search(r"([\d.]+ GB) uncompressed", chal[1]).group(1),
+                                 "sha256": dict(re.findall(r"(compressed|uncompressed) ([0-9a-f]{64})", chal[2])),
                                  "posted": "to be posted" not in chal[1]}}
+    if sorted(d["export"]["challenge"]["sha256"]) != ["compressed", "uncompressed"]:
+        sys.exit(f"read-page: challenge export: hashes {chal[2]!r}")
 
     acc, acc_gb, acc_decl, of_decl, declined = p.one(
         "con-ron prefix", r"it accepted the first ([\d,]+) lines \(([\d.]+ GB), ([\d,]+) of the ([\d,]+) declarations\) "

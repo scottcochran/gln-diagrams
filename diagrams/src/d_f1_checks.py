@@ -15,7 +15,7 @@ ID, SLUG = "F1", "checks"
 W = 3000
 G = 30
 VERDICTS = {
-    "challenge export": "pass", "comparator": "running", "con-leche --compare": "pass",
+    "challenge export": "pass", "comparator": "pass", "con-leche --compare": "pass",
     "con-ron --compare": "no verdict", "Lean paranoid": "pass", "nanoda": "pass", "con-leche": "pass",
     "con-ron": "no verdict",
 }
@@ -27,8 +27,10 @@ AGREEMENT = {
     "permitted axioms": "same", "new_file command": "same", "theorem lines": "same", "clause counts": "same",
     "restatements": "same",
 }
+# What the page says of comparator's two runs, as this poster restates it in band 2.
+RUNS = {"first": "no verdict", "second": "pass", "setting": "MIMALLOC_GENERIC_COLLECT=1000000", "stopped": 143}
 LINES_GAP = 5            # the page's line count less the checkout's
-PERCENT = 69             # of the export's declarations, accepted by con-ron on a prefix
+PERCENT = 72             # of the export's declarations, accepted by con-ron on a prefix
 # What each check establishes, in the poster's words, after the page's description of it (guarded by PAGE_SHA256).
 SAYS = {
     "challenge export": "The challenge, built from `Challenge.lean` with Mathlib alone, exported without a message.",
@@ -98,6 +100,17 @@ def check(g, rows):
         raise ValueError(f"F1: the page and the checkout now compare otherwise on {diff}: "
                          f"{[(r[0], r[1], r[2]) for r in rows if r[0] in diff]}; AGREEMENT says "
                          f"{[(k, AGREEMENT.get(k)) for k in diff]}")
+    st, run = g.page["status"], g.page["comparator_run"]
+    n = {v: sum(1 for x in verdicts.values() if x == v) for v in ("pass", "running", "no verdict")}
+    if (st["passed"], st["running"], st["no_verdict"], st["of"]) != (n["pass"], n["running"], n["no verdict"],
+                                                                     len(verdicts)):
+        raise ValueError(f"F1: the page's summary {st} does not count its own table {n}")
+    got_run = {"first": "no verdict", "second": verdicts["comparator"], "setting": run["setting"],
+               "stopped": run["stopped_attempt_exit"]}
+    if got_run != RUNS or run["second"]["messages"] != ["Lean default kernel accepts the solution",
+                                                        "Your solution is okay!"]:
+        raise ValueError(f"F1: the page says of comparator's runs {run}, RUNS says {RUNS}; re-read the amber card "
+                         "of band 2")
     gap = g.page["library"]["lines"] - g.tree["lines"]
     if gap != LINES_GAP or gap != g.page["build"]["lines_removed"]:
         raise ValueError(f"F1: the page counts {gap} more lines than the checkout, LINES_GAP says {LINES_GAP}, and "
@@ -131,7 +144,8 @@ def build():
                f"procedure of [[@{p['procedure_url']}|its companion page]]: the library is built and exported on one "
                "machine with its network cut, and the export is checked on a second machine that never receives the "
                f"library's sources. As of {p['updated']}: **{st['passed']} of {st['of']} checks passed, "
-               f"{st['running']} is running, {st['no_verdict']} gave no verdict, {st['rejected']} rejected**. "
+               f"{st['no_verdict']} gave no verdict, {st['rejected']} rejected**; comparator passed on its second run, "
+               "with a setting of Lean's memory allocator added (band 2). "
                "**Band 1** is the procedure, **band 2** each check, **band 3** every number the page states that "
                "this checkout can be asked for, side by side. Bands 1 and 2 restate the page; nothing in them was "
                "run or verified for this poster. Band 3 is computed here. The page is updated as its checks end: "
@@ -197,6 +211,8 @@ def build():
     for k in p["checks"]:
         b = [SAYS[k["name"]], f"tool: {k['tool']}" if k["name"] == "challenge export" else f"as bundled with Lean {k['tool']}"]
         b.append("still running" if k["exit"] is None else f"exit code {k['exit']}, {k['time']}")
+        if k["note"]:
+            b.append("the page's note: " + k["note"].replace(" (see below)", "").replace("’", "'"))
         if k["reason"]:
             b.append("the page's reason: " + k["reason"].replace(" (see below)", ""))
         bodies.append(b)
@@ -209,12 +225,23 @@ def build():
         c.pill(x + kw - 14, yy + 12, k["verdict"], acc, 12, solid=k["verdict"] == "pass", anchor="end")
     y += 2 * hk + G + 36
     run = p["comparator_run"]
+    r1, r2 = run["first"], run["second"]
     half = (WW - G) / 2
     notes = [
-        ("The check still running", "amber", [
-            f"comparator started {run['started']}. At {run['at']} its run of Lean's kernel used {run['lean_kernel']} "
-            f"and the paranoid kernel {run['paranoid_kernel']}, with {run['free']} of the machine's memory free.",
-            "Until it ends, the comparison of the solution with the challenge rests on `con-leche --compare` alone."]),
+        ("comparator ran twice; the pass is of the second run", "amber", [
+            f"**First run**, started {r1['started']} with the other checks, Lean's settings as they come: still "
+            f"going, its kernel steady at about {r1['kernel']}, when the check machine was removed "
+            f"{r1['removed_after']} later. No verdict.",
+            f"**Second run**, started {r2['started']} on the same machine, with a four-line wrapper in the place of "
+            f"`bwrap` that adds `{run['setting']}` to the environment of the sandbox comparator starts Lean's "
+            f"kernel in. By the page's account comparator, its config, the two exports and the kernel were the "
+            f"same. It ended {r2['ended']}, after {r2['took']}, with `{r2['messages'][0]}` and "
+            f"`{r2['messages'][1]}`. This is the pass in the table.",
+            f"An attempt an hour before the second run was stopped (exit code {run['stopped_attempt_exit']}); the "
+            "page does not count it as a verdict. The page says the setting makes the allocator collect freed "
+            "memory less often, and that the Lean paranoid kernel in the table was run with it too.",
+            "So no run of comparator without the added variable has given a verdict: the comparison's pass with "
+            "Lean's settings as they come is `con-leche --compare` alone."]),
         ("The two checks with no verdict", "grey", [
             f"`con-ron` stopped with `{cr['message']}`: a size limit of the checker, not a rejection. On prefixes of "
             f"the export it accepted the first {num(cr['accepted_lines'])} lines ({cr['accepted_size']}), "

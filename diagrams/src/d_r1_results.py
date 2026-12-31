@@ -45,7 +45,7 @@ EXPECTED = [
 # (cited, citing): the proof term of the second names the first, and its statement does not restate it.
 CITES = [("purity_and_riemann_hypothesis", "arithmetic_representations_de_rham")]
 VERDICTS = {
-    "challenge export": "pass", "comparator": "running", "con-leche --compare": "pass",
+    "challenge export": "pass", "comparator": "pass", "con-leche --compare": "pass",
     "con-ron --compare": "no verdict", "Lean paranoid": "pass", "nanoda": "pass", "con-leche": "pass",
     "con-ron": "no verdict",
 }
@@ -231,12 +231,12 @@ def build():
                           ("arrow", "grey", "the proof term at the head names the theorem at the tail", "6 4")]) + 40
 
     # ---- band 3
-    y += c.heading(X0, y, f"3. What has been checked: {st['passed']} of {st['of']} checks passed, {st['running']} "
-                   f"running, {st['no_verdict']} gave no verdict, {st['rejected']} rejected")
+    y += c.heading(X0, y, f"3. What has been checked: {st['passed']} of {st['of']} checks passed, "
+                   f"{st['no_verdict']} gave no verdict, {st['rejected']} rejected")
     cols = [("Check", 330), ("Tool, as bundled with", 330), ("Verdict", 170), ("Exit code", 130),
-            ("Ended (December 2026)", 300), ("The page's reason", 640)]
+            ("Ended (December 2026)", 300), ("The page's reason or note", 640)]
     rows = [{"cells": [k["name"], k["tool"], f"**{k['verdict']}**", "" if k["exit"] is None else str(k["exit"]),
-                       k["time"] or "", (k["reason"] or "").replace(" (see below)", "")], "accent": gln.verdict_accent(k["verdict"])}
+                       k["time"] or "", (k["reason"] or k["note"] or "").replace(" (see below)", "").replace("’", "'")], "accent": gln.verdict_accent(k["verdict"])}
             for k in page["checks"]]
     th = c.table(X0, y, cols, rows)
     tw = sum(w for _, w in cols)

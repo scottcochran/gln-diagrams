@@ -16,7 +16,7 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | R1, band 3; F1, bands 1 and 2 | what the procedure is and what each check establishes: a paraphrase of the page | `PAGE_SHA256`: a new reading stops the build until re-read; `SAYS` must name exactly the page's checks |
 | F1, band 3 | every Lean file is the one the page built | `CHANGED_SINCE_CHECKED` |
 | F1, band 3 | the 5-line gap equals the page's count of removed lines; that this is the cause is marked as inference | `LINES_GAP`, compared with the page's `lines_removed` |
-| F1 | until comparator ends, the comparison rests on `con-leche --compare` alone | `VERDICTS` |
+| F1 | comparator ran twice and the pass is of the second run, with an allocator variable added to its sandbox; no run without it gave a verdict, so with Lean's settings as they come the comparison's pass is `con-leche --compare` alone | `VERDICTS`, `RUNS` |
 | F2 | what the theorems say is what the challenge file's definitions say | the file imports only Mathlib (checked) |
 | F2 | `sorry` count and written names are close, not equal | a range check on the count |
 | F3 | the whole library is below the solution module; it is the only file nothing imports | `UNREACHED`, `TOPS`, `TOTALS` |
