@@ -1,0 +1,6533 @@
+{
+ "about": {
+  "what": "tactic steps counted from Lean source text by a lexical rule; nothing was elaborated or built",
+  "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "rule": 2,
+  "script_sha256": "d7fa6786fa3542e798fc43b4890388a1653c04dafdfc3dc3a5bb12aa2295b82a",
+  "families_sha256": "6213060713fe8341a1a2bfe6d4bdb75053c87da8b8316a433cb2f2c9ed2fbb79",
+  "files_sha256": "644701fc58cce1c5a65445c8be469dcb899b8c3844e9f4cc0e91c00fa2567e10",
+  "files": "every .lean file git tracks, Challenge.lean included",
+  "sources": {
+   "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+   "LeanSearchClient": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+   "Qq": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+   "aesop": "355695d523e41d0554926416cba2a2b3544fbbc9",
+   "batteries": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+   "importGraph": "e928b72544873815af278d38681b31c0293588e3",
+   "lean4": "5045d0056413266e57c625dcd7c365b10e377c52",
+   "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+   "plausible": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+   "proofwidgets": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+  }
+ },
+ "totals": {
+  "files": 129497,
+  "declarations": 1564949,
+  "with_by": 997015,
+  "with_by_and_no_step": 22,
+  "steps": 11905091,
+  "classified": 11860378,
+  "unclassified": 44713,
+  "unclassified_words": 7875,
+  "sorry_tokens": 516
+ },
+ "kinds": {
+  "abbrev": {
+   "declarations": 27102,
+   "with_by": 1615,
+   "steps": 11706
+  },
+  "class": {
+   "declarations": 1365,
+   "with_by": 1,
+   "steps": 1
+  },
+  "def": {
+   "declarations": 282353,
+   "with_by": 33026,
+   "steps": 221082
+  },
+  "example": {
+   "declarations": 660,
+   "with_by": 157,
+   "steps": 843
+  },
+  "inductive": {
+   "declarations": 778,
+   "with_by": 3,
+   "steps": 3
+  },
+  "instance": {
+   "declarations": 19807,
+   "with_by": 5694,
+   "steps": 35968
+  },
+  "lemma": {
+   "declarations": 48173,
+   "with_by": 40403,
+   "steps": 387397
+  },
+  "opaque": {
+   "declarations": 2,
+   "with_by": 0,
+   "steps": 0
+  },
+  "structure": {
+   "declarations": 33353,
+   "with_by": 100,
+   "steps": 359
+  },
+  "theorem": {
+   "declarations": 1151356,
+   "with_by": 916016,
+   "steps": 11247732
+  }
+ },
+ "families": {
+  "structure": {
+   "say": "the skeleton of a proof: introduces, applies, splits, names an intermediate fact",
+   "steps": 6693770,
+   "words": 61,
+   "listed": 64
+  },
+  "rewriting": {
+   "say": "rewrites with named equations, unfolds a definition, or restates the goal",
+   "steps": 2138260,
+   "words": 25,
+   "listed": 25
+  },
+  "simp": {
+   "say": "rewrites to a normal form with the simp set, or closes the goal that way",
+   "steps": 1508617,
+   "words": 6,
+   "listed": 7
+  },
+  "order": {
+   "say": "proves an inequality or a sign: linear and nonlinear arithmetic, positivity, monotone congruence",
+   "steps": 548694,
+   "words": 14,
+   "listed": 14
+  },
+  "algebra": {
+   "say": "normalises or decides an identity in a commutative ring, a field, a group or a module",
+   "steps": 271109,
+   "words": 20,
+   "listed": 21
+  },
+  "logic": {
+   "say": "reshapes the goal as logic: negation, contrapositive, contradiction, cases on a proposition, choice",
+   "steps": 239489,
+   "words": 19,
+   "listed": 19
+  },
+  "search": {
+   "say": "closes the goal by a search or a decision procedure the author does not spell out",
+   "steps": 139191,
+   "words": 15,
+   "listed": 15
+  },
+  "combinators": {
+   "say": "runs other tactics: on every goal, repeatedly, or as alternatives",
+   "steps": 124384,
+   "words": 18,
+   "listed": 19
+  },
+  "analysis": {
+   "say": "discharges a side condition of analysis (continuity, measurability, differentiability) or works with filters",
+   "steps": 90461,
+   "words": 5,
+   "listed": 5
+  },
+  "casts": {
+   "say": "moves coercions, or lifts a goal from one number type to a larger one",
+   "steps": 77270,
+   "words": 7,
+   "listed": 8
+  },
+  "project": {
+   "say": "a tactic the project declares for itself: a macro, an elaborator or a syntax in its own files",
+   "steps": 29129,
+   "words": 152,
+   "listed": 152
+  },
+  "left-in": {
+   "say": "a search or a suggestion request left in the source: it asks the editor for a proof and is normally replaced by the answer",
+   "steps": 4,
+   "words": 1,
+   "listed": 8
+  },
+  "trust": {
+   "say": "closes a goal without a kernel-checked proof term, or by trusting the compiler",
+   "steps": 0,
+   "words": 0,
+   "listed": 3
+  }
+ },
+ "words": [
+  {
+   "word": "have",
+   "family": "structure",
+   "steps": 2424379,
+   "declarations": 505625,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 869,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "rw",
+   "family": "rewriting",
+   "steps": 1899136,
+   "declarations": 648265,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 612,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "exact",
+   "family": "structure",
+   "steps": 1153755,
+   "declarations": 537707,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 237,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "simp",
+   "family": "simp",
+   "steps": 1146484,
+   "declarations": 509093,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 685,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "obtain",
+   "family": "structure",
+   "steps": 1039301,
+   "declarations": 373065,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/RCases.lean",
+    "line": 172,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "refine",
+   "family": "structure",
+   "steps": 679876,
+   "declarations": 376486,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 244,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "simpa",
+   "family": "simp",
+   "steps": 342870,
+   "declarations": 212953,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 783,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "intro",
+   "family": "structure",
+   "steps": 263554,
+   "declarations": 139738,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 50,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "let",
+   "family": "structure",
+   "steps": 185724,
+   "declarations": 98762,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 937,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "omega",
+   "family": "order",
+   "steps": 163813,
+   "declarations": 72375,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1529,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "linarith",
+   "family": "order",
+   "steps": 154455,
+   "declarations": 68847,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Linarith/Frontend.lean",
+    "line": 477,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "ring",
+   "family": "algebra",
+   "steps": 127496,
+   "declarations": 87562,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Ring/RingNF.lean",
+    "line": 208,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "positivity",
+   "family": "order",
+   "steps": 117330,
+   "declarations": 51679,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Positivity/Core.lean",
+    "line": 593,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "rfl",
+   "family": "search",
+   "steps": 110162,
+   "declarations": 88861,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 426,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "<;>",
+   "family": "combinators",
+   "steps": 107123,
+   "declarations": 67978,
+   "origin": null
+  },
+  {
+   "word": "rintro",
+   "family": "structure",
+   "steps": 102024,
+   "declarations": 71209,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/RCases.lean",
+    "line": 194,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "ext",
+   "family": "structure",
+   "steps": 98936,
+   "declarations": 77820,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Ext.lean",
+    "line": 63,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "by_cases",
+   "family": "logic",
+   "steps": 85455,
+   "declarations": 63668,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/ByCases.lean",
+    "line": 20,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "show",
+   "family": "structure",
+   "steps": 83237,
+   "declarations": 53739,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 538,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "induction",
+   "family": "structure",
+   "steps": 74174,
+   "declarations": 66887,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1008,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "rwa",
+   "family": "rewriting",
+   "steps": 66721,
+   "declarations": 55179,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 620,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "choose",
+   "family": "logic",
+   "steps": 65376,
+   "declarations": 48489,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Choose.lean",
+    "line": 279,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "set",
+   "family": "structure",
+   "steps": 62776,
+   "declarations": 33133,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Set.lean",
+    "line": 52,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "apply",
+   "family": "structure",
+   "steps": 62084,
+   "declarations": 43142,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 232,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "unfold",
+   "family": "rewriting",
+   "steps": 61658,
+   "declarations": 52140,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 833,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "congr",
+   "family": "structure",
+   "steps": 56522,
+   "declarations": 46586,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1261,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "filter_upwards",
+   "family": "analysis",
+   "steps": 56155,
+   "declarations": 42749,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Order/Filter/Defs.lean",
+    "line": 545,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "rcases",
+   "family": "structure",
+   "steps": 50664,
+   "declarations": 38863,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/RCases.lean",
+    "line": 153,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "funext",
+   "family": "structure",
+   "steps": 44831,
+   "declarations": 34828,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/NotationExtra.lean",
+    "line": 279,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "grw",
+   "family": "order",
+   "steps": 44410,
+   "declarations": 26441,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/GRewrite/Elab.lean",
+    "line": 217,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "change",
+   "family": "rewriting",
+   "steps": 42634,
+   "declarations": 30332,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 532,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "split_ifs",
+   "family": "structure",
+   "steps": 42449,
+   "declarations": 33751,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/SplitIfs.lean",
+    "line": 151,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "classical",
+   "family": "logic",
+   "steps": 38121,
+   "declarations": 37965,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1166,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "push_cast",
+   "family": "casts",
+   "steps": 37318,
+   "declarations": 27794,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1625,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "linear_combination",
+   "family": "algebra",
+   "steps": 35812,
+   "declarations": 24683,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/LinearCombination.lean",
+    "line": 294,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "exact_mod_cast",
+   "family": "casts",
+   "steps": 34609,
+   "declarations": 24970,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/TacticsExtra.lean",
+    "line": 91,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "nlinarith",
+   "family": "order",
+   "steps": 33985,
+   "declarations": 22134,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Linarith/Frontend.lean",
+    "line": 505,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "subst",
+   "family": "rewriting",
+   "steps": 33939,
+   "declarations": 27953,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 171,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "fun_prop",
+   "family": "analysis",
+   "steps": 33821,
+   "declarations": 21929,
+   "origin": null
+  },
+  {
+   "word": "haveI",
+   "family": "structure",
+   "steps": 31184,
+   "declarations": 13623,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1376,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "by_contra",
+   "family": "logic",
+   "steps": 31163,
+   "declarations": 26108,
+   "origin": {
+    "where": "batteries",
+    "file": "Batteries/Tactic/Init.lean",
+    "line": 56,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "replace",
+   "family": "structure",
+   "steps": 31048,
+   "declarations": 21472,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1344,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "field_simp",
+   "family": "algebra",
+   "steps": 30822,
+   "declarations": 23138,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/FieldSimp.lean",
+    "line": 707,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "gcongr",
+   "family": "order",
+   "steps": 30707,
+   "declarations": 20806,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/GCongr/Core.lean",
+    "line": 873,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "calc",
+   "family": "structure",
+   "steps": 29683,
+   "declarations": 22820,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/NotationExtra.lean",
+    "line": 142,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "convert",
+   "family": "structure",
+   "steps": 29664,
+   "declarations": 23862,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Convert.lean",
+    "line": 221,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "constructor",
+   "family": "structure",
+   "steps": 25139,
+   "declarations": 23067,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 259,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "norm_num",
+   "family": "algebra",
+   "steps": 24400,
+   "declarations": 14417,
+   "origin": null
+  },
+  {
+   "word": "generalize",
+   "family": "structure",
+   "steps": 22875,
+   "declarations": 17708,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1021,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "exacts",
+   "family": "structure",
+   "steps": 22253,
+   "declarations": 18668,
+   "origin": {
+    "where": "batteries",
+    "file": "Batteries/Tactic/Init.lean",
+    "line": 31,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "group",
+   "family": "algebra",
+   "steps": 20719,
+   "declarations": 12990,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Group.lean",
+    "line": 70,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "cases",
+   "family": "structure",
+   "steps": 18382,
+   "declarations": 13832,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1046,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "grind",
+   "family": "search",
+   "steps": 13796,
+   "declarations": 8854,
+   "origin": null
+  },
+  {
+   "word": "abel",
+   "family": "algebra",
+   "steps": 13560,
+   "declarations": 9992,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Abel.lean",
+    "line": 73,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "dsimp",
+   "family": "simp",
+   "steps": 12515,
+   "declarations": 9303,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 700,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "fin_cases",
+   "family": "structure",
+   "steps": 11770,
+   "declarations": 6357,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/FinCases.lean",
+    "line": 91,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "sites",
+   "family": "project",
+   "steps": 10787,
+   "declarations": 2902,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/MaassForms/RichFields/SiteRelations.lean",
+    "line": 129,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "letI",
+   "family": "structure",
+   "steps": 9984,
+   "declarations": 6831,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1379,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "module",
+   "family": "algebra",
+   "steps": 8497,
+   "declarations": 5312,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Module.lean",
+    "line": 763,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "suffices",
+   "family": "structure",
+   "steps": 8291,
+   "declarations": 7999,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 908,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "conv_lhs",
+   "family": "rewriting",
+   "steps": 8245,
+   "declarations": 7703,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Conv.lean",
+    "line": 32,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "push",
+   "family": "rewriting",
+   "steps": 7876,
+   "declarations": 7016,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Push.lean",
+    "line": 249,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "clear",
+   "family": "structure",
+   "steps": 6003,
+   "declarations": 4869,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 127,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "infer_instance",
+   "family": "search",
+   "steps": 5690,
+   "declarations": 4792,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 475,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "by_contra!",
+   "family": "logic",
+   "steps": 5581,
+   "declarations": 5302,
+   "origin": null
+  },
+  {
+   "word": "swap",
+   "family": "combinators",
+   "steps": 5152,
+   "declarations": 4680,
+   "origin": {
+    "where": "batteries",
+    "file": "Batteries/Tactic/PermuteGoals.lean",
+    "line": 58,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "conv_rhs",
+   "family": "rewriting",
+   "steps": 4920,
+   "declarations": 4669,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Conv.lean",
+    "line": 48,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "beta_reduce",
+   "family": "rewriting",
+   "steps": 4662,
+   "declarations": 3723,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/DefEqTransformations.lean",
+    "line": 103,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "choose!",
+   "family": "logic",
+   "steps": 4522,
+   "declarations": 4081,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Choose.lean",
+    "line": 290,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "first",
+   "family": "combinators",
+   "steps": 4331,
+   "declarations": 3337,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 386,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "ext1",
+   "family": "structure",
+   "steps": 4282,
+   "declarations": 3376,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Ext.lean",
+    "line": 75,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "split",
+   "family": "structure",
+   "steps": 3810,
+   "declarations": 3077,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1205,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "simp_all",
+   "family": "simp",
+   "steps": 3550,
+   "declarations": 3098,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 692,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "ring_nf",
+   "family": "algebra",
+   "steps": 3544,
+   "declarations": 3087,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Ring/RingNF.lean",
+    "line": 147,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "erw",
+   "family": "rewriting",
+   "steps": 3443,
+   "declarations": 2432,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Meta.lean",
+    "line": 37,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "decide",
+   "family": "search",
+   "steps": 3246,
+   "declarations": 1999,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1472,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "simp_rw",
+   "family": "simp",
+   "steps": 3197,
+   "declarations": 2522,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/SimpRw.lean",
+    "line": 67,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "p2m_exact_reverting",
+   "family": "project",
+   "steps": 3026,
+   "declarations": 3026,
+   "origin": {
+    "where": "project",
+    "file": "AlgebraicGeometry/CurvesAndAbelianSchemes/Proofs/OpenCommand.lean",
+    "line": 4,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "exfalso",
+   "family": "logic",
+   "steps": 3017,
+   "declarations": 2595,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 253,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "assumption",
+   "family": "search",
+   "steps": 2750,
+   "declarations": 1945,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 182,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "all_goals",
+   "family": "combinators",
+   "steps": 2742,
+   "declarations": 2488,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 315,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "noncomm_ring",
+   "family": "algebra",
+   "steps": 2598,
+   "declarations": 1880,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/NoncommRing.lean",
+    "line": 66,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "right",
+   "family": "structure",
+   "steps": 2579,
+   "declarations": 2193,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 281,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "order",
+   "family": "order",
+   "steps": 2509,
+   "declarations": 1479,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Data/String/OrderInstances.lean",
+    "line": 26,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "left",
+   "family": "structure",
+   "steps": 2308,
+   "declarations": 1958,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 270,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "norm_cast",
+   "family": "casts",
+   "steps": 2149,
+   "declarations": 1801,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1588,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "lift",
+   "family": "casts",
+   "steps": 2130,
+   "declarations": 1734,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Lift.lean",
+    "line": 145,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "trivial",
+   "family": "search",
+   "steps": 2076,
+   "declarations": 1952,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1157,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "in_class",
+   "family": "project",
+   "steps": 2053,
+   "declarations": 1027,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/LinearAlgebra/Homomorphisms.lean",
+    "line": 46,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "within",
+   "family": "project",
+   "steps": 2000,
+   "declarations": 1331,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Foundations/ValuedFields/Commensurability.lean",
+    "line": 197,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "tauto",
+   "family": "logic",
+   "steps": 1843,
+   "declarations": 1509,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Tauto.lean",
+    "line": 228,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "congr!",
+   "family": "structure",
+   "steps": 1813,
+   "declarations": 1661,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/CongrExclamation.lean",
+    "line": 765,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "field",
+   "family": "algebra",
+   "steps": 1749,
+   "declarations": 1248,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Field.lean",
+    "line": 66,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "specialize",
+   "family": "structure",
+   "steps": 1679,
+   "declarations": 1296,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1360,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "try",
+   "family": "combinators",
+   "steps": 1676,
+   "declarations": 1037,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 402,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "apart",
+   "family": "project",
+   "steps": 1464,
+   "declarations": 540,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/AllRanks/Weight/Operators.lean",
+    "line": 90,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "intros",
+   "family": "structure",
+   "steps": 1446,
+   "declarations": 1130,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 109,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "nth_rw",
+   "family": "rewriting",
+   "steps": 1434,
+   "declarations": 1352,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/NthRewrite.lean",
+    "line": 130,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "push_neg",
+   "family": "logic",
+   "steps": 1355,
+   "declarations": 1164,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Push.lean",
+    "line": 283,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "by_cases!",
+   "family": "logic",
+   "steps": 1280,
+   "declarations": 1195,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/ByCases.lean",
+    "line": 31,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "symm",
+   "family": "rewriting",
+   "steps": 1229,
+   "declarations": 1182,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1657,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "with_reducible",
+   "family": "combinators",
+   "steps": 1070,
+   "declarations": 184,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 358,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "revert",
+   "family": "structure",
+   "steps": 993,
+   "declarations": 889,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 121,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "clear_value",
+   "family": "structure",
+   "steps": 955,
+   "declarations": 902,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 157,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "ac_rfl",
+   "family": "search",
+   "steps": 948,
+   "declarations": 764,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 455,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "case",
+   "family": "structure",
+   "steps": 904,
+   "declarations": 325,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 290,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "angles",
+   "family": "project",
+   "steps": 775,
+   "declarations": 326,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Ramanujan/Stability/AngleBounds.lean",
+    "line": 6,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "wlog",
+   "family": "logic",
+   "steps": 723,
+   "declarations": 699,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/WLOG.lean",
+    "line": 155,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "contrapose!",
+   "family": "logic",
+   "steps": 705,
+   "declarations": 693,
+   "origin": null
+  },
+  {
+   "word": "rewrite",
+   "family": "rewriting",
+   "steps": 699,
+   "declarations": 69,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 607,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "legs",
+   "family": "project",
+   "steps": 686,
+   "declarations": 326,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/EveryField/LocalAtP/Tripod/RealTripod/Commutator.lean",
+    "line": 7,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "rify",
+   "family": "casts",
+   "steps": 655,
+   "declarations": 543,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Rify.lean",
+    "line": 89,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "trans",
+   "family": "rewriting",
+   "steps": 644,
+   "declarations": 618,
+   "origin": {
+    "where": "batteries",
+    "file": "Batteries/Tactic/Trans.lean",
+    "line": 128,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "done",
+   "family": "combinators",
+   "steps": 641,
+   "declarations": 261,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 336,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "match_scalars",
+   "family": "algebra",
+   "steps": 615,
+   "declarations": 508,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Module.lean",
+    "line": 734,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "finiteness",
+   "family": "order",
+   "steps": 542,
+   "declarations": 402,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Finiteness.lean",
+    "line": 73,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "member",
+   "family": "project",
+   "steps": 523,
+   "declarations": 170,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/CurveSquare/Factor.lean",
+    "line": 60,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "algebraize",
+   "family": "algebra",
+   "steps": 501,
+   "declarations": 487,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Algebraize.lean",
+    "line": 264,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "amb",
+   "family": "project",
+   "steps": 468,
+   "declarations": 176,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Lift/Basic/Frame.lean",
+    "line": 187,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "apart!",
+   "family": "project",
+   "steps": 412,
+   "declarations": 93,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/QuaternionForms/Rings/IndependentCopies.lean",
+    "line": 68,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "use",
+   "family": "structure",
+   "steps": 396,
+   "declarations": 373,
+   "origin": null
+  },
+  {
+   "word": "interval_cases",
+   "family": "structure",
+   "steps": 388,
+   "declarations": 350,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/IntervalCases.lean",
+    "line": 347,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "indep",
+   "family": "project",
+   "steps": 360,
+   "declarations": 202,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Sites/Independence.lean",
+    "line": 78,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "degs",
+   "family": "project",
+   "steps": 344,
+   "declarations": 131,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Lift/Basic/Frame.lean",
+    "line": 148,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "iterate",
+   "family": "combinators",
+   "steps": 333,
+   "declarations": 310,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/TacticsExtra.lean",
+    "line": 69,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "zify",
+   "family": "casts",
+   "steps": 323,
+   "declarations": 286,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Zify.lean",
+    "line": 75,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "nth_rewrite",
+   "family": "rewriting",
+   "steps": 316,
+   "declarations": 286,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/NthRewrite.lean",
+    "line": 74,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "skip",
+   "family": "combinators",
+   "steps": 314,
+   "declarations": 204,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 333,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "ring1",
+   "family": "algebra",
+   "steps": 310,
+   "declarations": 201,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Ring/Basic.lean",
+    "line": 596,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "lia",
+   "family": "order",
+   "steps": 297,
+   "declarations": 168,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Grind/Tactics.lean",
+    "line": 333,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "small",
+   "family": "project",
+   "steps": 284,
+   "declarations": 183,
+   "origin": {
+    "where": "project",
+    "file": "ForMathlib/Elimination/DegreeHeightBounds.lean",
+    "line": 102,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "placed",
+   "family": "project",
+   "steps": 275,
+   "declarations": 32,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Descent/DirectImage/Basic.lean",
+    "line": 14,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "bounded",
+   "family": "project",
+   "steps": 272,
+   "declarations": 212,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/AllRanks/Limit/BoundedFamilies.lean",
+    "line": 324,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "rename_i",
+   "family": "structure",
+   "steps": 259,
+   "declarations": 207,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1113,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "convert!",
+   "family": "structure",
+   "steps": 257,
+   "declarations": 232,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Convert.lean",
+    "line": 225,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "measurability",
+   "family": "analysis",
+   "steps": 252,
+   "declarations": 190,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Measurability.lean",
+    "line": 65,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "aesop",
+   "family": "search",
+   "steps": 251,
+   "declarations": 205,
+   "origin": {
+    "where": "aesop",
+    "file": "Aesop/Frontend/Tactic.lean",
+    "line": 61,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "match",
+   "family": "structure",
+   "steps": 239,
+   "declarations": 203,
+   "origin": {
+    "where": "batteries",
+    "file": "Batteries/Tactic/NoMatch.lean",
+    "line": 40,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "is_fn",
+   "family": "project",
+   "steps": 237,
+   "declarations": 184,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Square/FunctionField/Basic.lean",
+    "line": 129,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "and_intros",
+   "family": "structure",
+   "steps": 229,
+   "declarations": 176,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1363,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "borelize",
+   "family": "analysis",
+   "steps": 227,
+   "declarations": 227,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean",
+    "line": 129,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "divisor",
+   "family": "project",
+   "steps": 222,
+   "declarations": 128,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/FormsAsCovers/SheafTests/Basic.lean",
+    "line": 74,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "repeat",
+   "family": "combinators",
+   "steps": 213,
+   "declarations": 100,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1127,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "rotate_left",
+   "family": "combinators",
+   "steps": 206,
+   "declarations": 193,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 393,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "inside",
+   "family": "project",
+   "steps": 196,
+   "declarations": 68,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/MaassForms/Classes/Hull/SectionCount.lean",
+    "line": 19,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "lamination_instances",
+   "family": "project",
+   "steps": 192,
+   "declarations": 187,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergRankThree/Lamination/Ordinary/Product.lean",
+    "line": 11,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "next",
+   "family": "structure",
+   "steps": 184,
+   "declarations": 94,
+   "origin": null
+  },
+  {
+   "word": "repeat'",
+   "family": "combinators",
+   "steps": 184,
+   "declarations": 145,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1137,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "on_goal",
+   "family": "combinators",
+   "steps": 166,
+   "declarations": 106,
+   "origin": null
+  },
+  {
+   "word": "enter",
+   "family": "rewriting",
+   "steps": 162,
+   "declarations": 148,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Conv.lean",
+    "line": 318,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "arg",
+   "family": "rewriting",
+   "steps": 153,
+   "declarations": 121,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Conv.lean",
+    "line": 112,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "fun_of",
+   "family": "project",
+   "steps": 145,
+   "declarations": 46,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/JetTheory/Lifts/LocalPeriodicity/UniformShifts.lean",
+    "line": 29,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "nth_grw",
+   "family": "order",
+   "steps": 143,
+   "declarations": 131,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/GRewrite/Elab.lean",
+    "line": 317,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "solve_by_elim",
+   "family": "search",
+   "steps": 141,
+   "declarations": 67,
+   "origin": null
+  },
+  {
+   "word": "venn",
+   "family": "project",
+   "steps": 138,
+   "declarations": 31,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/MaassForms/RichFields/Hall/AlternatingPaths.lean",
+    "line": 9,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "bound",
+   "family": "order",
+   "steps": 136,
+   "declarations": 116,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Bound.lean",
+    "line": 243,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "mono",
+   "family": "order",
+   "steps": 136,
+   "declarations": 136,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Monotonicity/Basic.lean",
+    "line": 45,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "compute_degree",
+   "family": "algebra",
+   "steps": 134,
+   "declarations": 120,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/ComputeDegree.lean",
+    "line": 472,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "within_all",
+   "family": "project",
+   "steps": 128,
+   "declarations": 111,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Foundations/LangtonValuedLattices/Defs.lean",
+    "line": 68,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "nontriviality",
+   "family": "structure",
+   "steps": 126,
+   "declarations": 126,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Nontriviality/Core.lean",
+    "line": 107,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "linarith!",
+   "family": "order",
+   "steps": 122,
+   "declarations": 106,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Linarith/Frontend.lean",
+    "line": 488,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "tame",
+   "family": "project",
+   "steps": 121,
+   "declarations": 86,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RationalPoints/Construction/Plane/RandomWalk/Basic.lean",
+    "line": 165,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "compute_degree!",
+   "family": "algebra",
+   "steps": 118,
+   "declarations": 110,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/ComputeDegree.lean",
+    "line": 477,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "monicity!",
+   "family": "algebra",
+   "steps": 115,
+   "declarations": 110,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/ComputeDegree.lean",
+    "line": 530,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "rel",
+   "family": "order",
+   "steps": 109,
+   "declarations": 109,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/GCongr/Core.lean",
+    "line": 1000,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "by_mem",
+   "family": "project",
+   "steps": 106,
+   "declarations": 52,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/PatchedComplexes/OneModule/ColonIdeals.lean",
+    "line": 7,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "tfae_have",
+   "family": "logic",
+   "steps": 104,
+   "declarations": 23,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/TFAE.lean",
+    "line": 145,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "profile",
+   "family": "project",
+   "steps": 103,
+   "declarations": 47,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Square/Kernels/Profile.lean",
+    "line": 241,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "fin_deg",
+   "family": "project",
+   "steps": 101,
+   "declarations": 62,
+   "origin": {
+    "where": "project",
+    "file": "Reciprocity/FontaineMazur/Ground/Slope/Defs.lean",
+    "line": 79,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "subst_vars",
+   "family": "rewriting",
+   "steps": 101,
+   "declarations": 84,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 176,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "finite_degree",
+   "family": "project",
+   "steps": 98,
+   "declarations": 38,
+   "origin": {
+    "where": "project",
+    "file": "Reciprocity/FontaineMazur/Local/ScalarPlaces/MissingLengthAdditivity.lean",
+    "line": 17,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "by_systems",
+   "family": "project",
+   "steps": 96,
+   "declarations": 29,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/FormsAsCovers/FibrePowers/StableMultiplicities/Basic.lean",
+    "line": 205,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "dense",
+   "family": "project",
+   "steps": 92,
+   "declarations": 73,
+   "origin": {
+    "where": "project",
+    "file": "Reciprocity/FontaineMazur/LinearSystem/Lattices/Ground.lean",
+    "line": 16,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "level",
+   "family": "project",
+   "steps": 91,
+   "declarations": 59,
+   "origin": {
+    "where": "project",
+    "file": "ForMathlib/Circuit/Logic.lean",
+    "line": 30,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "delta",
+   "family": "rewriting",
+   "steps": 89,
+   "declarations": 74,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 819,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "qify",
+   "family": "casts",
+   "steps": 86,
+   "declarations": 64,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Qify.lean",
+    "line": 75,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "apt",
+   "family": "project",
+   "steps": 84,
+   "declarations": 17,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/AllRanks/Volume/StableHulls.lean",
+    "line": 67,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "conv",
+   "family": "rewriting",
+   "steps": 84,
+   "declarations": 76,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Conv.lean",
+    "line": 382,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "contradiction",
+   "family": "logic",
+   "steps": 83,
+   "declarations": 79,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 208,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "par_le",
+   "family": "project",
+   "steps": 82,
+   "declarations": 82,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Diagonalization/Parameters/Choice.lean",
+    "line": 165,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "places",
+   "family": "project",
+   "steps": 80,
+   "declarations": 17,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/EveryField/PatchedComplexes/ChainsLattice.lean",
+    "line": 34,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "entries",
+   "family": "project",
+   "steps": 79,
+   "declarations": 73,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/EveryField/LocalAtP/FormalSecant/Commutator.lean",
+    "line": 23,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "par_sizes",
+   "family": "project",
+   "steps": 77,
+   "declarations": 77,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Diagonalization/Parameters/ComplexityBoundsCost.lean",
+    "line": 96,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "fresh",
+   "family": "project",
+   "steps": 76,
+   "declarations": 43,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Places/Lattice/Pairs.lean",
+    "line": 104,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "blocks",
+   "family": "project",
+   "steps": 75,
+   "declarations": 56,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergForms/Cycles/Rounding/FiniteComplexes.lean",
+    "line": 99,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "val",
+   "family": "project",
+   "steps": 75,
+   "declarations": 54,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Laurent/Series/Basic.lean",
+    "line": 190,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "free",
+   "family": "project",
+   "steps": 74,
+   "declarations": 70,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/TensorProducts/FibreProduct/Transfer/PolytopeClasses.lean",
+    "line": 58,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "rotate_right",
+   "family": "combinators",
+   "steps": 72,
+   "declarations": 70,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 399,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "sups",
+   "family": "project",
+   "steps": 72,
+   "declarations": 30,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/QuaternionForms/TheoremOfTheSquare/CommutingEquations/Basic.lean",
+    "line": 76,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "any_goals",
+   "family": "combinators",
+   "steps": 67,
+   "declarations": 63,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 324,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "poles",
+   "family": "project",
+   "steps": 67,
+   "declarations": 21,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/FormsAsCovers/ShtukaSquare/Periods/ZeroEstimate.lean",
+    "line": 71,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "apply_fun",
+   "family": "structure",
+   "steps": 66,
+   "declarations": 66,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/ApplyFun.lean",
+    "line": 217,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "off_sites",
+   "family": "project",
+   "steps": 66,
+   "declarations": 18,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Places/Lattice/Pairs.lean",
+    "line": 9,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "at_order",
+   "family": "project",
+   "steps": 64,
+   "declarations": 14,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Motives/Ramps/Properties.lean",
+    "line": 23,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "ordinary",
+   "family": "project",
+   "steps": 64,
+   "declarations": 55,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergRankThree/Lamination/Ordinary/Exponent.lean",
+    "line": 154,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "meas",
+   "family": "project",
+   "steps": 63,
+   "declarations": 45,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/SphereSpectrum/PerfectRings/Measures.lean",
+    "line": 142,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "ent",
+   "family": "project",
+   "steps": 61,
+   "declarations": 37,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/PatchedComplexes/Compression/NullEntries.lean",
+    "line": 10,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "at_place",
+   "family": "project",
+   "steps": 60,
+   "declarations": 23,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/PatchedComplexes/TameLevel/DirectSum.lean",
+    "line": 13,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "separate",
+   "family": "project",
+   "steps": 59,
+   "declarations": 18,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergForms/HodgeMetric/Monomials/HodgeBundleLines.lean",
+    "line": 14,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "abel_nf",
+   "family": "algebra",
+   "steps": 56,
+   "declarations": 55,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Abel.lean",
+    "line": 506,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "first_order",
+   "family": "project",
+   "steps": 55,
+   "declarations": 31,
+   "origin": {
+    "where": "project",
+    "file": "ForMathlib/Circuit/Logic.lean",
+    "line": 45,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "lies",
+   "family": "project",
+   "steps": 54,
+   "declarations": 51,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Zeros/Crossings/SectionsOfSums.lean",
+    "line": 10,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "easy",
+   "family": "project",
+   "steps": 52,
+   "declarations": 42,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/PlanarCrossing/Circuit/Part01.lean",
+    "line": 183,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "induction'",
+   "family": "structure",
+   "steps": 52,
+   "declarations": 50,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Cases.lean",
+    "line": 118,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "with_unfolding_all",
+   "family": "combinators",
+   "steps": 49,
+   "declarations": 43,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 377,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "cts",
+   "family": "project",
+   "steps": 47,
+   "declarations": 36,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/Complexes/ZetaOperator/PoleLemma/HyperplaneLatticeSpace.lean",
+    "line": 13,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "moderate",
+   "family": "project",
+   "steps": 46,
+   "declarations": 29,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Motives/GaloisMarks/Asymptotics.lean",
+    "line": 80,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "contrapose",
+   "family": "logic",
+   "steps": 45,
+   "declarations": 45,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Contrapose.lean",
+    "line": 87,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "class_combination",
+   "family": "project",
+   "steps": 44,
+   "declarations": 33,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/HybridCorrelationCriterion/Tower/Ideals/LocalProportions.lean",
+    "line": 75,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "lines",
+   "family": "project",
+   "steps": 44,
+   "declarations": 36,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/ArthurParameters/HermitianCurveAlgebras/RoundBall/LineBundles.lean",
+    "line": 118,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "dvd_by",
+   "family": "project",
+   "steps": 43,
+   "declarations": 28,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/EisensteinDivisor/Continuation/Law/LocalisedSubmodules.lean",
+    "line": 22,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "gsimp",
+   "family": "project",
+   "steps": 43,
+   "declarations": 30,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/GammaSpaces/StableRange/Cone.lean",
+    "line": 41,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "par_up",
+   "family": "project",
+   "steps": 43,
+   "declarations": 42,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Diagonalization/Parameters/Choice.lean",
+    "line": 167,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "acts",
+   "family": "project",
+   "steps": 41,
+   "declarations": 34,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergRankThree/Labels/Leaves/FunctionalMatrices.lean",
+    "line": 81,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "casesm",
+   "family": "logic",
+   "steps": 41,
+   "declarations": 30,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/CasesM.lean",
+    "line": 116,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "gather_sums",
+   "family": "project",
+   "steps": 41,
+   "declarations": 36,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RationalPoints/Construction/FlatSheaf/Piece.lean",
+    "line": 138,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "rhs",
+   "family": "rewriting",
+   "steps": 41,
+   "declarations": 36,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Conv.lean",
+    "line": 80,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "triv",
+   "family": "search",
+   "steps": 40,
+   "declarations": 40,
+   "origin": {
+    "where": "batteries",
+    "file": "Batteries/Tactic/Init.lean",
+    "line": 101,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "widths",
+   "family": "project",
+   "steps": 40,
+   "declarations": 33,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergForms/Canonical/Forms/MatrixLengths.lean",
+    "line": 15,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "apply_rules",
+   "family": "search",
+   "steps": 39,
+   "declarations": 26,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1767,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "labels",
+   "family": "project",
+   "steps": 39,
+   "declarations": 7,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/Chains/Cuts/Collar.lean",
+    "line": 85,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "tiny",
+   "family": "project",
+   "steps": 39,
+   "declarations": 39,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Motives/GaloisMarks/Asymptotics.lean",
+    "line": 177,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "cx_in",
+   "family": "project",
+   "steps": 37,
+   "declarations": 10,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergForms/Descent/Transport/Towers/StrictMaps.lean",
+    "line": 10,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "fresh_sites",
+   "family": "project",
+   "steps": 37,
+   "declarations": 23,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergForms/HodgeMetric/TateLimit/RegularSequences.lean",
+    "line": 12,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "sited",
+   "family": "project",
+   "steps": 37,
+   "declarations": 20,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/FormsAsCovers/NearClass/Diagonal/CellLimit.lean",
+    "line": 87,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "with_reducible_and_instances",
+   "family": "combinators",
+   "steps": 37,
+   "declarations": 15,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 364,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "field_le",
+   "family": "project",
+   "steps": 36,
+   "declarations": 36,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Square/FunctionField/Basic.lean",
+    "line": 10,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "generalize_proofs",
+   "family": "structure",
+   "steps": 36,
+   "declarations": 36,
+   "origin": {
+    "where": "batteries",
+    "file": "Batteries/Tactic/GeneralizeProofs.lean",
+    "line": 510,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "par_lin",
+   "family": "project",
+   "steps": 36,
+   "declarations": 33,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Diagonalization/Parameters/Choice.lean",
+    "line": 156,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "injection",
+   "family": "structure",
+   "steps": 35,
+   "declarations": 22,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 636,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "integral",
+   "family": "project",
+   "steps": 35,
+   "declarations": 26,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/FormsAsCovers/ShtukaSquare/Curves/Lengths.lean",
+    "line": 18,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "ok",
+   "family": "project",
+   "steps": 35,
+   "declarations": 22,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/ArthurParameters/HermitianCurveAlgebras/RoundBall/ProjectiveLineLattices.lean",
+    "line": 29,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "product_degrees",
+   "family": "project",
+   "steps": 34,
+   "declarations": 18,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Cohomology/Window/Degrees.lean",
+    "line": 25,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "linear",
+   "family": "project",
+   "steps": 33,
+   "declarations": 25,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/SlidingFunctions/Box/Means.lean",
+    "line": 35,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "same_expr",
+   "family": "project",
+   "steps": 33,
+   "declarations": 15,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergForms/Variety/Copies/SameExpression.lean",
+    "line": 175,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "borel",
+   "family": "project",
+   "steps": 32,
+   "declarations": 29,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Lines/Graph/Summands.lean",
+    "line": 25,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "coords",
+   "family": "project",
+   "steps": 32,
+   "declarations": 17,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Moduli/Germ/Strip/TreeEvents.lean",
+    "line": 12,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "nc",
+   "family": "project",
+   "steps": 31,
+   "declarations": 19,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/Complexes/OrdinaryChains/Strata/IdempotentParabolic.lean",
+    "line": 8,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "classes",
+   "family": "project",
+   "steps": 29,
+   "declarations": 6,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergForms/Lifting/Toric/StratumModules.lean",
+    "line": 13,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "inhabit",
+   "family": "structure",
+   "steps": 29,
+   "declarations": 27,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Inhabit.lean",
+    "line": 38,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "modest",
+   "family": "project",
+   "steps": 29,
+   "declarations": 11,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergRankThree/LineBundles/Isogeny/MixingChain/LovaszExtension/KhintchineInequality.lean",
+    "line": 70,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "tauto_set",
+   "family": "logic",
+   "steps": 29,
+   "declarations": 17,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/TautoSet.lean",
+    "line": 48,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "convert_to",
+   "family": "structure",
+   "steps": 28,
+   "declarations": 28,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Convert.lean",
+    "line": 286,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "descend",
+   "family": "project",
+   "steps": 28,
+   "declarations": 11,
+   "origin": {
+    "where": "project",
+    "file": "Reciprocity/FontaineMazur/LinearSystem/Lattices/Ground.lean",
+    "line": 23,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "fun_induction",
+   "family": "structure",
+   "steps": 28,
+   "declarations": 27,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1078,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "par_small",
+   "family": "project",
+   "steps": 28,
+   "declarations": 28,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Diagonalization/Parameters/Constants.lean",
+    "line": 80,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "compose",
+   "family": "project",
+   "steps": 26,
+   "declarations": 11,
+   "origin": {
+    "where": "project",
+    "file": "Reciprocity/FontaineMazur/Local/ScalarPlaces/DescendingIdeals.lean",
+    "line": 48,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "grobner",
+   "family": "algebra",
+   "steps": 25,
+   "declarations": 24,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Grind/Tactics.lean",
+    "line": 358,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "lhs",
+   "family": "rewriting",
+   "steps": 25,
+   "declarations": 21,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Conv.lean",
+    "line": 72,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "on_dense_set",
+   "family": "project",
+   "steps": 25,
+   "declarations": 4,
+   "origin": {
+    "where": "project",
+    "file": "Reciprocity/FontaineMazur/Local/ScalarPlaces/Completion.lean",
+    "line": 12,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "degrees",
+   "family": "project",
+   "steps": 24,
+   "declarations": 24,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Arakelov/GradedModules/Defs.lean",
+    "line": 19,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "is_series",
+   "family": "project",
+   "steps": 24,
+   "declarations": 14,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Laurent/Series/Basic.lean",
+    "line": 192,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "nb",
+   "family": "project",
+   "steps": 24,
+   "declarations": 24,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Windows/ComputedFunctions.lean",
+    "line": 39,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "ring!",
+   "family": "algebra",
+   "steps": 24,
+   "declarations": 23,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Ring/RingNF.lean",
+    "line": 214,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "tiles",
+   "family": "project",
+   "steps": 24,
+   "declarations": 8,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/JetTheory/Bands/Refinement/Tiles.lean",
+    "line": 43,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "absurd",
+   "family": "logic",
+   "steps": 23,
+   "declarations": 21,
+   "origin": {
+    "where": "batteries",
+    "file": "Batteries/Tactic/Init.lean",
+    "line": 67,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "log_bound",
+   "family": "project",
+   "steps": 23,
+   "declarations": 7,
+   "origin": {
+    "where": "project",
+    "file": "ForMathlib/Circuit/PowerOfTwoBoundCost.lean",
+    "line": 31,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "tfae_finish",
+   "family": "logic",
+   "steps": 23,
+   "declarations": 23,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/TFAE.lean",
+    "line": 162,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "split_apart",
+   "family": "project",
+   "steps": 22,
+   "declarations": 16,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergForms/HodgeMetric/TateLimit/ZeroOneMultipliers.lean",
+    "line": 46,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "arches",
+   "family": "project",
+   "steps": 21,
+   "declarations": 12,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Varieties/Heart/StabilityCondition/RankBounds.lean",
+    "line": 18,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "bundles",
+   "family": "project",
+   "steps": 21,
+   "declarations": 20,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Arakelov/HermitianLineBundles/Basic.lean",
+    "line": 9,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "graded",
+   "family": "project",
+   "steps": 21,
+   "declarations": 20,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergForms/Cycles/Rounding/LengthTheory.lean",
+    "line": 45,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "in_families",
+   "family": "project",
+   "steps": 21,
+   "declarations": 9,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Ultralimits/Product.lean",
+    "line": 123,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "by_rates",
+   "family": "project",
+   "steps": 20,
+   "declarations": 7,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Arakelov/Transfer/SubspaceLattices.lean",
+    "line": 156,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "in_plane",
+   "family": "project",
+   "steps": 20,
+   "declarations": 12,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Laurent/TwoVariables/DoubleSeries.lean",
+    "line": 115,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "by_cmat",
+   "family": "project",
+   "steps": 19,
+   "declarations": 6,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/PatchedComplexes/Compression/ChangeOfCoefficients.lean",
+    "line": 54,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "poly",
+   "family": "project",
+   "steps": 19,
+   "declarations": 19,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Square/ModerateSize/PolynomialBounds.lean",
+    "line": 31,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "rises",
+   "family": "project",
+   "steps": 19,
+   "declarations": 9,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergRankThree/Frames/ThickPoints/Minimisers/RationalQuotients/ErrorDistribution.lean",
+    "line": 36,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "slice_lhs",
+   "family": "rewriting",
+   "steps": 19,
+   "declarations": 19,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/CategoryTheory/Slice.lean",
+    "line": 65,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "cat_disch",
+   "family": "search",
+   "steps": 18,
+   "declarations": 14,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/CategoryTheory/Category/Basic.lean",
+    "line": 222,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "clear!",
+   "family": "structure",
+   "steps": 18,
+   "declarations": 17,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/ClearExclamation.lean",
+    "line": 20,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "equivariant",
+   "family": "project",
+   "steps": 18,
+   "declarations": 9,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/Chains/Cuts/Collar.lean",
+    "line": 84,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "rename'",
+   "family": "structure",
+   "steps": 18,
+   "declarations": 18,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Rename.lean",
+    "line": 30,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "internal",
+   "family": "project",
+   "steps": 17,
+   "declarations": 15,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/MaassForms/RichFields/CountableSaturation.lean",
+    "line": 66,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "pull",
+   "family": "rewriting",
+   "steps": 17,
+   "declarations": 17,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Push.lean",
+    "line": 323,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "spaced",
+   "family": "project",
+   "steps": 17,
+   "declarations": 16,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Foundations/TensorProducts/Monoid.lean",
+    "line": 76,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "by_terms",
+   "family": "project",
+   "steps": 16,
+   "declarations": 16,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Existence/Flags/FiniteSums.lean",
+    "line": 11,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "extract_lets",
+   "family": "structure",
+   "steps": 16,
+   "declarations": 15,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 552,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "pos_mats",
+   "family": "project",
+   "steps": 16,
+   "declarations": 6,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RationalPoints/Construction/Plane/RandomWalk/Basic.lean",
+    "line": 161,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "above",
+   "family": "project",
+   "steps": 15,
+   "declarations": 14,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/PatchedComplexes/RingTheory/TorusStalk.lean",
+    "line": 11,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "as_induce",
+   "family": "project",
+   "steps": 15,
+   "declarations": 2,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Lines/LatticeModel/Subquotients/Legs.lean",
+    "line": 16,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "expand_mean",
+   "family": "project",
+   "steps": 15,
+   "declarations": 11,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Square/Reciprocity/CongruentSubspaces.lean",
+    "line": 37,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "is_test",
+   "family": "project",
+   "steps": 15,
+   "declarations": 10,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Foundations/ValuedLimits/TestConditions.lean",
+    "line": 125,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "ivl",
+   "family": "project",
+   "steps": 15,
+   "declarations": 9,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/SolubleLayers/LinearMethod/Blocks/AnnulusChain.lean",
+    "line": 12,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "moves",
+   "family": "project",
+   "steps": 15,
+   "declarations": 13,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Cohomology/GenericBundles/OperatorIdentities.lean",
+    "line": 46,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "rename",
+   "family": "structure",
+   "steps": 15,
+   "declarations": 15,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 115,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "abel1",
+   "family": "algebra",
+   "steps": 14,
+   "declarations": 14,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Abel.lean",
+    "line": 430,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "padic",
+   "family": "project",
+   "steps": 13,
+   "declarations": 13,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/EveryField/Analysis/ContinuationRules/Continuation.lean",
+    "line": 17,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "rates",
+   "family": "project",
+   "steps": 13,
+   "declarations": 5,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Varieties/Transfer/GeneratedSubspaces.lean",
+    "line": 23,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "rw!",
+   "family": "rewriting",
+   "steps": 13,
+   "declarations": 13,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/DepRewrite.lean",
+    "line": 571,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "blockwise",
+   "family": "project",
+   "steps": 12,
+   "declarations": 11,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/EveryField/Operators/KernelFaces/BlockMatrices.lean",
+    "line": 18,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "by_density",
+   "family": "project",
+   "steps": 12,
+   "declarations": 11,
+   "origin": {
+    "where": "project",
+    "file": "Reciprocity/FontaineMazur/LinearSystem/Lattices/BundleCompletion.lean",
+    "line": 12,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "monoidal",
+   "family": "search",
+   "steps": 12,
+   "declarations": 9,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/CategoryTheory/Monoidal/Basic.lean",
+    "line": 56,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "weights",
+   "family": "project",
+   "steps": 12,
+   "declarations": 11,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergForms/HodgeMetric/TateLimit/Defs.lean",
+    "line": 50,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "as_cut",
+   "family": "project",
+   "steps": 11,
+   "declarations": 6,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Lines/LatticeModel/Subquotients/Legs.lean",
+    "line": 14,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "cfc_tac",
+   "family": "search",
+   "steps": 11,
+   "declarations": 10,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/ContinuousFunctionalCalculus.lean",
+    "line": 24,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "par_choice",
+   "family": "project",
+   "steps": 11,
+   "declarations": 11,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Diagonalization/Parameters/Constants.lean",
+    "line": 46,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "subsingleton",
+   "family": "search",
+   "steps": 11,
+   "declarations": 10,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Subsingleton.lean",
+    "line": 128,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "totally_complex",
+   "family": "project",
+   "steps": 11,
+   "declarations": 11,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/Complexes/OrdinaryChains/Epsilon.lean",
+    "line": 17,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "congrm",
+   "family": "structure",
+   "steps": 10,
+   "declarations": 9,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/CongrM.lean",
+    "line": 64,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "day_simp",
+   "family": "project",
+   "steps": 10,
+   "declarations": 8,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/GammaSpaces/DayConvolution/Monoidal.lean",
+    "line": 13,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "each_piece",
+   "family": "project",
+   "steps": 10,
+   "declarations": 9,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RationalPoints/Construction/FlatSheaf/Sections/Restriction/Supermodularity.lean",
+    "line": 43,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "reorder",
+   "family": "project",
+   "steps": 9,
+   "declarations": 5,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/QuaternionForms/TheoremOfTheSquare/CommutingEquations/Length.lean",
+    "line": 14,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "roots",
+   "family": "project",
+   "steps": 9,
+   "declarations": 9,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/EveryField/Analysis/Bernstein/Words.lean",
+    "line": 29,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "ideal_eq",
+   "family": "project",
+   "steps": 8,
+   "declarations": 8,
+   "origin": {
+    "where": "project",
+    "file": "Results/AllFields/AdelicFamilies/FractionalIdeals.lean",
+    "line": 28,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "on_large",
+   "family": "project",
+   "steps": 8,
+   "declarations": 6,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/MaassForms/Variety/Cut/Systems.lean",
+    "line": 12,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "parallel_expr",
+   "family": "project",
+   "steps": 8,
+   "declarations": 5,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergForms/Variety/Similarity/RankLimits.lean",
+    "line": 143,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "pick_goal",
+   "family": "combinators",
+   "steps": 8,
+   "declarations": 7,
+   "origin": {
+    "where": "batteries",
+    "file": "Batteries/Tactic/PermuteGoals.lean",
+    "line": 53,
+    "by": "elab"
+   }
+  },
+  {
+   "word": "unpack",
+   "family": "project",
+   "steps": 8,
+   "declarations": 8,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/SteinbergForms/HodgeMetric/Purity/TwoLists.lean",
+    "line": 46,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "expo",
+   "family": "project",
+   "steps": 7,
+   "declarations": 6,
+   "origin": {
+    "where": "project",
+    "file": "PCurvature/ConjugateConnections/Frames/SmallIntegerVectors.lean",
+    "line": 50,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "nofun",
+   "family": "structure",
+   "steps": 7,
+   "declarations": 7,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1304,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "spare",
+   "family": "project",
+   "steps": 7,
+   "declarations": 7,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Lines/Points/Division.lean",
+    "line": 16,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "take_values",
+   "family": "project",
+   "steps": 7,
+   "declarations": 6,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/QuaternionForms/Specialisation/Place/PoleRank.lean",
+    "line": 29,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "by_sequences",
+   "family": "project",
+   "steps": 6,
+   "declarations": 6,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Multipliers/Jets/MovingSubspacesLeak.lean",
+    "line": 17,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "continuity",
+   "family": "analysis",
+   "steps": 6,
+   "declarations": 4,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/Continuity.lean",
+    "line": 38,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "is_operator",
+   "family": "project",
+   "steps": 6,
+   "declarations": 2,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Cohomology/Classes/Product/ExternalProduct.lean",
+    "line": 23,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "par_end",
+   "family": "project",
+   "steps": 6,
+   "declarations": 6,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Diagonalization/Parameters/Conclusion.lean",
+    "line": 103,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "to_point",
+   "family": "project",
+   "steps": 6,
+   "declarations": 5,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RationalPoints/Elliptic/Sites/Independence.lean",
+    "line": 23,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "turns",
+   "family": "project",
+   "steps": 6,
+   "declarations": 3,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/Lift/NearModule/Ruzsa/PaddingEmbedding/Main.lean",
+    "line": 21,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "frames_apart",
+   "family": "project",
+   "steps": 5,
+   "declarations": 3,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Laurent/OperatorsAndLabels/TwoFrameLabels.lean",
+    "line": 21,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "is_term",
+   "family": "project",
+   "steps": 5,
+   "declarations": 3,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Cohomology/Field/Saturated.lean",
+    "line": 35,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "sg_tac",
+   "family": "project",
+   "steps": 5,
+   "declarations": 5,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Indicators.lean",
+    "line": 80,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "by_rescaling",
+   "family": "project",
+   "steps": 4,
+   "declarations": 4,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/RankTwo/HybridCorrelationCriterion/Tower/Balls/Roof/BallRescaling.lean",
+    "line": 25,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "exact?",
+   "family": "left-in",
+   "steps": 4,
+   "declarations": 4,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1801,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "nmem",
+   "family": "project",
+   "steps": 4,
+   "declarations": 4,
+   "origin": {
+    "where": "project",
+    "file": "AbelianVarieties/PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreClasses/DensityAtSeven.lean",
+    "line": 61,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "par_lo",
+   "family": "project",
+   "steps": 4,
+   "declarations": 4,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Diagonalization/Parameters/Choice.lean",
+    "line": 168,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "pb",
+   "family": "project",
+   "steps": 4,
+   "declarations": 4,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Windows/ComputedFunctions.lean",
+    "line": 31,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "same_coordinates",
+   "family": "project",
+   "steps": 4,
+   "declarations": 2,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/CategoriesAndStructures/CategoryOfStructure/Monoidal.lean",
+    "line": 139,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "third",
+   "family": "project",
+   "steps": 4,
+   "declarations": 4,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Arakelov/GradedModules/AlmostExactFunctors.lean",
+    "line": 105,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "apart_close",
+   "family": "project",
+   "steps": 3,
+   "declarations": 2,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Laurent/OperatorsAndLabels/Independence.lean",
+    "line": 238,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "forget_chart",
+   "family": "project",
+   "steps": 3,
+   "declarations": 3,
+   "origin": {
+    "where": "project",
+    "file": "ArtinConjecture/AllFields/EveryField/RankInduction/Exchange/UnipotentRadical/Main.lean",
+    "line": 13,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "outer_forms",
+   "family": "project",
+   "steps": 3,
+   "declarations": 3,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Cohomology/Window/Degrees.lean",
+    "line": 36,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "apart_step",
+   "family": "project",
+   "steps": 2,
+   "declarations": 1,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/Laurent/OperatorsAndLabels/Independence.lean",
+    "line": 129,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "lies_on",
+   "family": "project",
+   "steps": 2,
+   "declarations": 2,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/QuaternionForms/Rings/IndependentCopies.lean",
+    "line": 99,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "nomatch",
+   "family": "structure",
+   "steps": 2,
+   "declarations": 2,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1309,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "sort_forms",
+   "family": "project",
+   "steps": 2,
+   "declarations": 2,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/FormsAsCovers/MainTheorem/ExactTests/Height/ChernClass/Curvature.lean",
+    "line": 55,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "to_found",
+   "family": "project",
+   "steps": 2,
+   "declarations": 2,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/FiniteCovers/Algebraicity/Flags/Notation.lean",
+    "line": 6,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "clo",
+   "family": "project",
+   "steps": 1,
+   "declarations": 1,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Preliminaries/Tensor/SpectralMetrics/Saturation.lean",
+    "line": 103,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "easy_fixed",
+   "family": "project",
+   "steps": 1,
+   "declarations": 1,
+   "origin": {
+    "where": "project",
+    "file": "GaussianModel/Foundations/PlanarCrossing/Circuit/Part01.lean",
+    "line": 160,
+    "by": "syntax"
+   }
+  },
+  {
+   "word": "exists",
+   "family": "structure",
+   "steps": 1,
+   "declarations": 1,
+   "origin": {
+    "where": "lean4",
+    "file": "src/Init/Tactics.lean",
+    "line": 1250,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "log_lo",
+   "family": "project",
+   "steps": 1,
+   "declarations": 1,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Diagonalization/Parameters/BinaryLogarithms.lean",
+    "line": 67,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "log_up",
+   "family": "project",
+   "steps": 1,
+   "declarations": 1,
+   "origin": {
+    "where": "project",
+    "file": "AbcConjecture/Foundations/DiagonalArgument/Diagonalization/Parameters/BinaryLogarithms.lean",
+    "line": 64,
+    "by": "macro"
+   }
+  },
+  {
+   "word": "norm_num1",
+   "family": "simp",
+   "steps": 1,
+   "declarations": 1,
+   "origin": {
+    "where": "mathlib",
+    "file": "Mathlib/Tactic/NormNum/Core.lean",
+    "line": 330,
+    "by": "elab"
+   }
+  }
+ ],
+ "never_seen": [
+  "admit",
+  "aesop?",
+  "apply?",
+  "assumption_mod_cast",
+  "cases'",
+  "focus",
+  "hint",
+  "native_decide",
+  "polyrith",
+  "rcongr",
+  "refine'",
+  "rw?",
+  "show_term",
+  "simp?",
+  "simp_all?",
+  "simp_arith",
+  "sorry"
+ ],
+ "project_declared": {
+  "words": 204,
+  "declarations": 235,
+  "also_library": [
+   "C_simp",
+   "eval_simp",
+   "lia",
+   "valid"
+  ],
+  "never_counted": [
+   "acts_step",
+   "as_limit",
+   "axis_const",
+   "borel_step",
+   "bounded_by",
+   "const_atom",
+   "easy_hyp",
+   "easy_short",
+   "easy_step",
+   "expand",
+   "fin_atom",
+   "fin_prod",
+   "fin_search",
+   "find_rate",
+   "finite_degree_step",
+   "hyp",
+   "in_class_step",
+   "in_source",
+   "leg_sets",
+   "legs_step",
+   "lies_atom",
+   "lies_rule",
+   "lies_step",
+   "log_step",
+   "nb'",
+   "neutral_atom",
+   "ordinary_by",
+   "plain_hyp",
+   "rate",
+   "small_ball",
+   "small_by",
+   "small_card",
+   "small_dim",
+   "small_entries",
+   "small_level",
+   "small_linear",
+   "small_norm",
+   "small_real",
+   "small_roots",
+   "small_size",
+   "small_two_pow",
+   "source_step",
+   "sups_close",
+   "tame_by",
+   "tame_from",
+   "val_bound",
+   "vertical",
+   "within_source"
+  ]
+ },
+ "unclassified": [
+  {
+   "word": "map_mul'",
+   "steps": 2900
+  },
+  {
+   "word": "map_smul'",
+   "steps": 2007
+  },
+  {
+   "word": "map_add'",
+   "steps": 1643
+  },
+  {
+   "word": "add_mem'",
+   "steps": 1272
+  },
+  {
+   "word": "smul_mem'",
+   "steps": 1199
+  },
+  {
+   "word": "right_inv",
+   "steps": 1050
+  },
+  {
+   "word": "h",
+   "steps": 678
+  },
+  {
+   "word": "mul_mem'",
+   "steps": 664
+  },
+  {
+   "word": "inv_mem'",
+   "steps": 600
+  },
+  {
+   "word": "e",
+   "steps": 582
+  },
+  {
+   "word": "neg_mem'",
+   "steps": 498
+  },
+  {
+   "word": "left_inv",
+   "steps": 480
+  },
+  {
+   "word": "mul",
+   "steps": 304
+  },
+  {
+   "word": "map_comp",
+   "steps": 291
+  },
+  {
+   "word": "mul_smul",
+   "steps": 286
+  },
+  {
+   "word": "invFun",
+   "steps": 262
+  },
+  {
+   "word": "open",
+   "steps": 222
+  },
+  {
+   "word": "map",
+   "steps": 218
+  },
+  {
+   "word": "algebraMap_mem'",
+   "steps": 215
+  },
+  {
+   "word": "zero_mem'",
+   "steps": 193
+  },
+  {
+   "word": "c",
+   "steps": 185
+  },
+  {
+   "word": "k",
+   "steps": 178
+  },
+  {
+   "word": "b",
+   "steps": 162
+  },
+  {
+   "word": "comap",
+   "steps": 160
+  },
+  {
+   "word": "commutes'",
+   "steps": 159
+  },
+  {
+   "word": "inf",
+   "steps": 153
+  },
+  {
+   "word": "comm",
+   "steps": 144
+  },
+  {
+   "word": "congrArg",
+   "steps": 144
+  },
+  {
+   "word": "smul",
+   "steps": 142
+  },
+  {
+   "word": "add",
+   "steps": 139
+  },
+  {
+   "word": "mem",
+   "steps": 137
+  },
+  {
+   "word": "a",
+   "steps": 133
+  },
+  {
+   "word": "le",
+   "steps": 129
+  },
+  {
+   "word": "x",
+   "steps": 129
+  },
+  {
+   "word": "one_mem'",
+   "steps": 119
+  },
+  {
+   "word": "map_id",
+   "steps": 118
+  },
+  {
+   "word": "closed",
+   "steps": 114
+  },
+  {
+   "word": "d",
+   "steps": 112
+  },
+  {
+   "word": "one_mul",
+   "steps": 109
+  },
+  {
+   "word": "l",
+   "steps": 108
+  },
+  {
+   "word": "mul_one",
+   "steps": 107
+  },
+  {
+   "word": "surj",
+   "steps": 107
+  },
+  {
+   "word": "naturality",
+   "steps": 103
+  },
+  {
+   "word": "smul_add",
+   "steps": 103
+  },
+  {
+   "word": "inferInstance",
+   "steps": 101
+  },
+  {
+   "word": "act_mul",
+   "steps": 100
+  },
+  {
+   "word": "smul_zero",
+   "steps": 100
+  },
+  {
+   "word": "f",
+   "steps": 98
+  }
+ ],
+ "areas": {
+  "AbcConjecture": {
+   "files": 5183,
+   "declarations": 60936,
+   "with_by": 37533,
+   "steps": 411375,
+   "families": {
+    "algebra": 14294,
+    "analysis": 2623,
+    "casts": 7549,
+    "combinators": 4819,
+    "logic": 8357,
+    "order": 36032,
+    "project": 491,
+    "rewriting": 73146,
+    "search": 3677,
+    "simp": 41298,
+    "structure": 218070,
+    "unclassified": 1019
+   },
+   "top": [
+    [
+     "have",
+     92101
+    ],
+    [
+     "rw",
+     64858
+    ],
+    [
+     "exact",
+     35202
+    ],
+    [
+     "simp",
+     33272
+    ],
+    [
+     "refine",
+     24110
+    ],
+    [
+     "obtain",
+     19026
+    ]
+   ]
+  },
+  "AbelianVarieties": {
+   "files": 2470,
+   "declarations": 33496,
+   "with_by": 21096,
+   "steps": 279252,
+   "families": {
+    "algebra": 9862,
+    "analysis": 1911,
+    "casts": 4419,
+    "combinators": 3690,
+    "logic": 5842,
+    "order": 16578,
+    "project": 13,
+    "rewriting": 52533,
+    "search": 2629,
+    "simp": 30739,
+    "structure": 150160,
+    "unclassified": 876
+   },
+   "top": [
+    [
+     "have",
+     57940
+    ],
+    [
+     "rw",
+     47235
+    ],
+    [
+     "exact",
+     25208
+    ],
+    [
+     "simp",
+     24837
+    ],
+    [
+     "obtain",
+     17667
+    ],
+    [
+     "refine",
+     15929
+    ]
+   ]
+  },
+  "AlgebraicGeometry": {
+   "files": 2747,
+   "declarations": 62785,
+   "with_by": 40523,
+   "steps": 417348,
+   "families": {
+    "algebra": 4072,
+    "analysis": 142,
+    "casts": 1826,
+    "combinators": 1269,
+    "logic": 6454,
+    "order": 6240,
+    "project": 3026,
+    "rewriting": 99128,
+    "search": 8155,
+    "simp": 22402,
+    "structure": 262108,
+    "unclassified": 2526
+   },
+   "top": [
+    [
+     "have",
+     90432
+    ],
+    [
+     "rw",
+     85598
+    ],
+    [
+     "exact",
+     50088
+    ],
+    [
+     "obtain",
+     20947
+    ],
+    [
+     "intro",
+     19876
+    ],
+    [
+     "simp",
+     18400
+    ]
+   ]
+  },
+  "AnabelianGeometry": {
+   "files": 42847,
+   "declarations": 277392,
+   "with_by": 178334,
+   "steps": 2675471,
+   "families": {
+    "algebra": 59615,
+    "analysis": 9462,
+    "casts": 13281,
+    "combinators": 14178,
+    "logic": 59887,
+    "order": 58020,
+    "project": 25,
+    "rewriting": 521871,
+    "search": 27868,
+    "simp": 259590,
+    "structure": 1645987,
+    "unclassified": 5687
+   },
+   "top": [
+    [
+     "have",
+     599695
+    ],
+    [
+     "rw",
+     466462
+    ],
+    [
+     "exact",
+     291767
+    ],
+    [
+     "obtain",
+     257101
+    ],
+    [
+     "simp",
+     197079
+    ],
+    [
+     "refine",
+     144904
+    ]
+   ]
+  },
+  "ArtinConjecture": {
+   "files": 24666,
+   "declarations": 242393,
+   "with_by": 157090,
+   "steps": 1900863,
+   "families": {
+    "algebra": 35205,
+    "analysis": 10639,
+    "casts": 8996,
+    "combinators": 24546,
+    "left-in": 4,
+    "logic": 40536,
+    "order": 54311,
+    "project": 668,
+    "rewriting": 355598,
+    "search": 24082,
+    "simp": 261197,
+    "structure": 1078337,
+    "unclassified": 6744
+   },
+   "top": [
+    [
+     "have",
+     360987
+    ],
+    [
+     "rw",
+     311601
+    ],
+    [
+     "simp",
+     206941
+    ],
+    [
+     "exact",
+     194825
+    ],
+    [
+     "obtain",
+     169280
+    ],
+    [
+     "refine",
+     115963
+    ]
+   ]
+  },
+  "AutomorphicForms": {
+   "files": 7839,
+   "declarations": 59581,
+   "with_by": 38307,
+   "steps": 492604,
+   "families": {
+    "algebra": 12835,
+    "analysis": 3494,
+    "casts": 4568,
+    "combinators": 4403,
+    "logic": 9751,
+    "order": 21362,
+    "project": 20,
+    "rewriting": 101994,
+    "search": 5032,
+    "simp": 58101,
+    "structure": 270200,
+    "unclassified": 844
+   },
+   "top": [
+    [
+     "have",
+     101462
+    ],
+    [
+     "rw",
+     88513
+    ],
+    [
+     "simp",
+     47538
+    ],
+    [
+     "exact",
+     42950
+    ],
+    [
+     "obtain",
+     37560
+    ],
+    [
+     "refine",
+     29362
+    ]
+   ]
+  },
+  "Challenge.lean": {
+   "files": 1,
+   "declarations": 5230,
+   "with_by": 202,
+   "steps": 986,
+   "families": {
+    "algebra": 20,
+    "analysis": 6,
+    "casts": 2,
+    "combinators": 24,
+    "logic": 11,
+    "order": 13,
+    "project": 5,
+    "rewriting": 146,
+    "search": 17,
+    "simp": 306,
+    "structure": 296,
+    "unclassified": 140
+   },
+   "top": [
+    [
+     "simp",
+     250
+    ],
+    [
+     "rw",
+     130
+    ],
+    [
+     "exact",
+     92
+    ],
+    [
+     "simpa",
+     53
+    ],
+    [
+     "rintro",
+     39
+    ],
+    [
+     "refine",
+     31
+    ]
+   ]
+  },
+  "ForMathlib": {
+   "files": 767,
+   "declarations": 11066,
+   "with_by": 7967,
+   "steps": 58187,
+   "families": {
+    "algebra": 1257,
+    "analysis": 708,
+    "casts": 469,
+    "combinators": 1947,
+    "logic": 1143,
+    "order": 3276,
+    "project": 199,
+    "rewriting": 7928,
+    "search": 2101,
+    "simp": 9680,
+    "structure": 29247,
+    "unclassified": 232
+   },
+   "top": [
+    [
+     "have",
+     10263
+    ],
+    [
+     "rw",
+     6790
+    ],
+    [
+     "simp",
+     6330
+    ],
+    [
+     "exact",
+     4640
+    ],
+    [
+     "obtain",
+     3988
+    ],
+    [
+     "simpa",
+     3228
+    ]
+   ]
+  },
+  "Functoriality": {
+   "files": 6318,
+   "declarations": 221542,
+   "with_by": 147291,
+   "steps": 1805451,
+   "families": {
+    "algebra": 41333,
+    "analysis": 9130,
+    "casts": 13424,
+    "combinators": 16165,
+    "logic": 35450,
+    "order": 54204,
+    "project": 45,
+    "rewriting": 351924,
+    "search": 20593,
+    "simp": 206742,
+    "structure": 1051238,
+    "unclassified": 5203
+   },
+   "top": [
+    [
+     "have",
+     419909
+    ],
+    [
+     "rw",
+     315290
+    ],
+    [
+     "exact",
+     181606
+    ],
+    [
+     "simp",
+     168467
+    ],
+    [
+     "obtain",
+     148572
+    ],
+    [
+     "refine",
+     98194
+    ]
+   ]
+  },
+  "GaussianModel": {
+   "files": 26908,
+   "declarations": 394594,
+   "with_by": 242087,
+   "steps": 2481371,
+   "families": {
+    "algebra": 63004,
+    "analysis": 44566,
+    "casts": 12480,
+    "combinators": 40244,
+    "logic": 45333,
+    "order": 235711,
+    "project": 24146,
+    "rewriting": 304519,
+    "search": 29095,
+    "simp": 471658,
+    "structure": 1194600,
+    "unclassified": 16015
+   },
+   "top": [
+    [
+     "have",
+     405127
+    ],
+    [
+     "simp",
+     327769
+    ],
+    [
+     "rw",
+     272573
+    ],
+    [
+     "obtain",
+     248513
+    ],
+    [
+     "exact",
+     186213
+    ],
+    [
+     "refine",
+     149113
+    ]
+   ]
+  },
+  "Motives": {
+   "files": 1235,
+   "declarations": 16079,
+   "with_by": 9956,
+   "steps": 108939,
+   "families": {
+    "algebra": 2338,
+    "analysis": 1471,
+    "casts": 1085,
+    "combinators": 945,
+    "logic": 2135,
+    "order": 6000,
+    "project": 21,
+    "rewriting": 19158,
+    "search": 1078,
+    "simp": 13321,
+    "structure": 60841,
+    "unclassified": 546
+   },
+   "top": [
+    [
+     "have",
+     21361
+    ],
+    [
+     "rw",
+     17287
+    ],
+    [
+     "obtain",
+     10977
+    ],
+    [
+     "exact",
+     10142
+    ],
+    [
+     "simp",
+     9944
+    ],
+    [
+     "refine",
+     7849
+    ]
+   ]
+  },
+  "PCurvature": {
+   "files": 659,
+   "declarations": 7396,
+   "with_by": 5109,
+   "steps": 47777,
+   "families": {
+    "algebra": 1199,
+    "analysis": 585,
+    "casts": 339,
+    "combinators": 678,
+    "logic": 1270,
+    "order": 3458,
+    "project": 19,
+    "rewriting": 6318,
+    "search": 409,
+    "simp": 9835,
+    "structure": 23440,
+    "unclassified": 227
+   },
+   "top": [
+    [
+     "simp",
+     7050
+    ],
+    [
+     "have",
+     6679
+    ],
+    [
+     "rw",
+     5796
+    ],
+    [
+     "obtain",
+     4281
+    ],
+    [
+     "exact",
+     3913
+    ],
+    [
+     "refine",
+     3450
+    ]
+   ]
+  },
+  "PadicHodgeTheory": {
+   "files": 160,
+   "declarations": 2923,
+   "with_by": 2094,
+   "steps": 22995,
+   "families": {
+    "algebra": 644,
+    "analysis": 84,
+    "casts": 221,
+    "combinators": 96,
+    "logic": 412,
+    "order": 1245,
+    "project": 2,
+    "rewriting": 4783,
+    "search": 168,
+    "simp": 2456,
+    "structure": 12809,
+    "unclassified": 75
+   },
+   "top": [
+    [
+     "have",
+     4446
+    ],
+    [
+     "rw",
+     4362
+    ],
+    [
+     "exact",
+     2534
+    ],
+    [
+     "obtain",
+     2182
+    ],
+    [
+     "refine",
+     1761
+    ],
+    [
+     "simp",
+     1621
+    ]
+   ]
+  },
+  "Reciprocity": {
+   "files": 5016,
+   "declarations": 138750,
+   "with_by": 91868,
+   "steps": 968719,
+   "families": {
+    "algebra": 19236,
+    "analysis": 4309,
+    "casts": 6173,
+    "combinators": 8636,
+    "logic": 18355,
+    "order": 42759,
+    "project": 426,
+    "rewriting": 196470,
+    "search": 11725,
+    "simp": 102576,
+    "structure": 554093,
+    "unclassified": 3961
+   },
+   "top": [
+    [
+     "have",
+     203980
+    ],
+    [
+     "rw",
+     174305
+    ],
+    [
+     "exact",
+     99776
+    ],
+    [
+     "simp",
+     81952
+    ],
+    [
+     "obtain",
+     74587
+    ],
+    [
+     "refine",
+     53541
+    ]
+   ]
+  },
+  "Results": {
+   "files": 1742,
+   "declarations": 17372,
+   "with_by": 10299,
+   "steps": 111553,
+   "families": {
+    "algebra": 1841,
+    "analysis": 631,
+    "casts": 642,
+    "combinators": 704,
+    "logic": 2030,
+    "order": 1865,
+    "project": 22,
+    "rewriting": 22857,
+    "search": 1612,
+    "simp": 8198,
+    "structure": 70688,
+    "unclassified": 463
+   },
+   "top": [
+    [
+     "have",
+     22347
+    ],
+    [
+     "rw",
+     20702
+    ],
+    [
+     "obtain",
+     16236
+    ],
+    [
+     "exact",
+     13141
+    ],
+    [
+     "refine",
+     8965
+    ],
+    [
+     "simp",
+     6574
+    ]
+   ]
+  },
+  "ZilberPink": {
+   "files": 939,
+   "declarations": 13414,
+   "with_by": 7259,
+   "steps": 122200,
+   "families": {
+    "algebra": 4354,
+    "analysis": 700,
+    "casts": 1796,
+    "combinators": 2040,
+    "logic": 2523,
+    "order": 7620,
+    "project": 1,
+    "rewriting": 19887,
+    "search": 950,
+    "simp": 10518,
+    "structure": 71656,
+    "unclassified": 155
+   },
+   "top": [
+    [
+     "have",
+     27620
+    ],
+    [
+     "rw",
+     17634
+    ],
+    [
+     "exact",
+     11658
+    ],
+    [
+     "simp",
+     8460
+    ],
+    [
+     "obtain",
+     8368
+    ],
+    [
+     "refine",
+     6457
+    ]
+   ]
+  }
+ },
+ "histogram": [
+  {
+   "up_to": 1,
+   "declarations": 128004,
+   "steps": 128004
+  },
+  {
+   "up_to": 2,
+   "declarations": 127877,
+   "steps": 255754
+  },
+  {
+   "up_to": 5,
+   "declarations": 237965,
+   "steps": 921477
+  },
+  {
+   "up_to": 10,
+   "declarations": 189864,
+   "steps": 1457954
+  },
+  {
+   "up_to": 20,
+   "declarations": 153148,
+   "steps": 2248676
+  },
+  {
+   "up_to": 50,
+   "declarations": 120868,
+   "steps": 3772612
+  },
+  {
+   "up_to": 100,
+   "declarations": 32684,
+   "steps": 2209847
+  },
+  {
+   "up_to": 200,
+   "declarations": 6064,
+   "steps": 776365
+  },
+  {
+   "up_to": 500,
+   "declarations": 514,
+   "steps": 131027
+  },
+  {
+   "up_to": null,
+   "declarations": 5,
+   "steps": 3375
+  }
+ ],
+ "heaviest": [
+  {
+   "file": "Reciprocity/RegularWeight/Assembly/Reciprocity/WeightStatements.lean",
+   "line": 222,
+   "name": "Classicality.End.allEnd",
+   "kind": "theorem",
+   "steps": 793,
+   "families": {
+    "combinators": 320,
+    "search": 157,
+    "structure": 316
+   },
+   "top": [
+    [
+     "<;>",
+     157
+    ],
+    [
+     "assumption",
+     157
+    ],
+    [
+     "with_reducible",
+     157
+    ],
+    [
+     "apply",
+     154
+    ],
+    [
+     "have",
+     152
+    ]
+   ]
+  },
+  {
+   "file": "AnabelianGeometry/AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataFromTilt/FieldOfNorms/StepIndexP.lean",
+   "line": 31,
+   "name": "AbsoluteGrothendieck.SenDataFromTilt.FieldOfNormsFaithful.artinSchreierIndexApprox_holds_atEveryPrime",
+   "kind": "theorem",
+   "steps": 770,
+   "families": {
+    "algebra": 44,
+    "casts": 2,
+    "combinators": 5,
+    "logic": 6,
+    "order": 61,
+    "rewriting": 195,
+    "simp": 15,
+    "structure": 442
+   },
+   "top": [
+    [
+     "have",
+     234
+    ],
+    [
+     "rw",
+     190
+    ],
+    [
+     "exact",
+     74
+    ],
+    [
+     "refine",
+     31
+    ],
+    [
+     "ring",
+     30
+    ]
+   ]
+  },
+  {
+   "file": "AnabelianGeometry/AbsoluteGrothendieckConjecture/SenDataFromTilt/FieldOfNorms/StepIndexP.lean",
+   "line": 51,
+   "name": "AbsoluteGrothendieck.SenDataFromTilt.FieldOfNormsFaithful.artinSchreierIndexApprox_holds",
+   "kind": "theorem",
+   "steps": 736,
+   "families": {
+    "algebra": 40,
+    "casts": 2,
+    "combinators": 4,
+    "logic": 6,
+    "order": 56,
+    "rewriting": 186,
+    "simp": 15,
+    "structure": 427
+   },
+   "top": [
+    [
+     "have",
+     224
+    ],
+    [
+     "rw",
+     182
+    ],
+    [
+     "exact",
+     70
+    ],
+    [
+     "set",
+     33
+    ],
+    [
+     "refine",
+     28
+    ]
+   ]
+  },
+  {
+   "file": "ArtinConjecture/AllFieldsProofs/BlockStep/BlockCut/ResidueSurjectivity.lean",
+   "line": 557,
+   "name": "ArtinAllFieldsProofs.PolynomialRealisedMatrices.compression_pair_surjective_mod_boundaries",
+   "kind": "theorem",
+   "steps": 549,
+   "families": {
+    "algebra": 27,
+    "combinators": 4,
+    "logic": 4,
+    "order": 8,
+    "rewriting": 121,
+    "search": 7,
+    "simp": 61,
+    "structure": 317
+   },
+   "top": [
+    [
+     "have",
+     162
+    ],
+    [
+     "rw",
+     114
+    ],
+    [
+     "exact",
+     60
+    ],
+    [
+     "simp",
+     42
+    ],
+    [
+     "obtain",
+     31
+    ]
+   ]
+  },
+  {
+   "file": "ArtinConjecture/AllFieldsProofs/EveryField/AnnulusArgument/Main.lean",
+   "line": 52,
+   "name": "ArtinAllFieldsProofs.CoefficientLiftEvaluation.near_main",
+   "kind": "theorem",
+   "steps": 527,
+   "families": {
+    "algebra": 6,
+    "casts": 1,
+    "combinators": 4,
+    "logic": 12,
+    "rewriting": 107,
+    "search": 4,
+    "simp": 63,
+    "structure": 330
+   },
+   "top": [
+    [
+     "have",
+     147
+    ],
+    [
+     "rw",
+     97
+    ],
+    [
+     "simp",
+     58
+    ],
+    [
+     "exact",
+     53
+    ],
+    [
+     "refine",
+     28
+    ]
+   ]
+  },
+  {
+   "file": "AbcConjecture/NumberFields/RootDiscriminantBound/Lifts/FlagDerivativeRemoval.lean",
+   "line": 68,
+   "name": "AbcNumberFields.DegreeFree.Layer.Bounded.liftStripOf",
+   "kind": "theorem",
+   "steps": 494,
+   "families": {
+    "algebra": 14,
+    "casts": 13,
+    "combinators": 2,
+    "logic": 8,
+    "order": 85,
+    "rewriting": 49,
+    "search": 2,
+    "simp": 46,
+    "structure": 275
+   },
+   "top": [
+    [
+     "have",
+     159
+    ],
+    [
+     "simp",
+     45
+    ],
+    [
+     "rw",
+     36
+    ],
+    [
+     "omega",
+     32
+    ],
+    [
+     "exact",
+     28
+    ]
+   ]
+  },
+  {
+   "file": "AbelianVarieties/PadicPeriodBound/JetModuleSystems/ShortVariables/InductionStep.lean",
+   "line": 21,
+   "name": "JetModuleSystems.U.step",
+   "kind": "theorem",
+   "steps": 486,
+   "families": {
+    "algebra": 42,
+    "analysis": 1,
+    "casts": 26,
+    "combinators": 2,
+    "logic": 3,
+    "order": 171,
+    "rewriting": 62,
+    "simp": 5,
+    "structure": 171,
+    "unclassified": 3
+   },
+   "top": [
+    [
+     "have",
+     94
+    ],
+    [
+     "rw",
+     59
+    ],
+    [
+     "linarith",
+     58
+    ],
+    [
+     "omega",
+     41
+    ],
+    [
+     "positivity",
+     36
+    ]
+   ]
+  },
+  {
+   "file": "AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/GroupLawLifting/JacobianNilpotentLiftLocalRing.lean",
+   "line": 362,
+   "name": "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isCommutative_comp_eq_mul_of_smallExtension.solution",
+   "kind": "theorem",
+   "steps": 481,
+   "families": {
+    "logic": 1,
+    "rewriting": 202,
+    "search": 1,
+    "simp": 1,
+    "structure": 276
+   },
+   "top": [
+    [
+     "rw",
+     199
+    ],
+    [
+     "have",
+     130
+    ],
+    [
+     "apply",
+     39
+    ],
+    [
+     "exact",
+     29
+    ],
+    [
+     "intro",
+     19
+    ]
+   ]
+  },
+  {
+   "file": "AnabelianGeometry/Foundations/Curves/DivisorsOnDiscs/Main.lean",
+   "line": 9,
+   "name": "PadicSections.G.LocalCurveModels.X.OnA_of",
+   "kind": "theorem",
+   "steps": 467,
+   "families": {
+    "algebra": 5,
+    "casts": 7,
+    "combinators": 1,
+    "logic": 20,
+    "order": 5,
+    "rewriting": 110,
+    "search": 2,
+    "simp": 32,
+    "structure": 285
+   },
+   "top": [
+    [
+     "have",
+     136
+    ],
+    [
+     "rw",
+     102
+    ],
+    [
+     "exact",
+     38
+    ],
+    [
+     "intro",
+     31
+    ],
+    [
+     "simp",
+     30
+    ]
+   ]
+  },
+  {
+   "file": "ArtinConjecture/AllFieldsProofs/BlockStep/BlockCut/Surjectivity.lean",
+   "line": 266,
+   "name": "ArtinAllFieldsProofs.PolynomialRealisedMatrices.cut_surj",
+   "kind": "theorem",
+   "steps": 457,
+   "families": {
+    "algebra": 25,
+    "casts": 3,
+    "logic": 12,
+    "order": 6,
+    "rewriting": 78,
+    "search": 3,
+    "simp": 40,
+    "structure": 288,
+    "unclassified": 2
+   },
+   "top": [
+    [
+     "have",
+     116
+    ],
+    [
+     "rw",
+     71
+    ],
+    [
+     "exact",
+     54
+    ],
+    [
+     "simp",
+     40
+    ],
+    [
+     "intro",
+     35
+    ]
+   ]
+  },
+  {
+   "file": "AnabelianGeometry/ProPGrothendieckConjecture/InfiniteGeometricImage/FiniteOrbits/Steps/Part06.lean",
+   "line": 34,
+   "name": "ProPGrothendieck.SO.FiniteOrbits₃.noAtomAtOne_of",
+   "kind": "theorem",
+   "steps": 454,
+   "families": {
+    "algebra": 30,
+    "analysis": 2,
+    "casts": 1,
+    "combinators": 49,
+    "logic": 1,
+    "order": 11,
+    "rewriting": 27,
+    "search": 24,
+    "simp": 64,
+    "structure": 243,
+    "unclassified": 2
+   },
+   "top": [
+    [
+     "exact",
+     81
+    ],
+    [
+     "have",
+     66
+    ],
+    [
+     "simp",
+     48
+    ],
+    [
+     "apply",
+     41
+    ],
+    [
+     "obtain",
+     41
+    ]
+   ]
+  },
+  {
+   "file": "AbcConjecture/NumberFields/HeightInequalities/Effective/ProductFormula/WittAssembly.lean",
+   "line": 139,
+   "name": "AbcNumberFields.V.EffectiveHeightInequalities.Gate.boundedAssemblyReduction_effective",
+   "kind": "theorem",
+   "steps": 450,
+   "families": {
+    "algebra": 17,
+    "casts": 12,
+    "combinators": 3,
+    "logic": 5,
+    "order": 73,
+    "rewriting": 51,
+    "search": 4,
+    "simp": 4,
+    "structure": 281
+   },
+   "top": [
+    [
+     "have",
+     161
+    ],
+    [
+     "rw",
+     51
+    ],
+    [
+     "exact",
+     39
+    ],
+    [
+     "omega",
+     37
+    ],
+    [
+     "show",
+     27
+    ]
+   ]
+  },
+  {
+   "file": "ArtinConjecture/AllFieldsProofs/BlockStep/BlockCut/Injectivity.lean",
+   "line": 247,
+   "name": "ArtinAllFieldsProofs.PolynomialRealisedMatrices.cut_inj",
+   "kind": "theorem",
+   "steps": 448,
+   "families": {
+    "algebra": 15,
+    "logic": 9,
+    "order": 11,
+    "rewriting": 80,
+    "search": 4,
+    "simp": 30,
+    "structure": 299
+   },
+   "top": [
+    [
+     "have",
+     160
+    ],
+    [
+     "rw",
+     67
+    ],
+    [
+     "exact",
+     46
+    ],
+    [
+     "intro",
+     32
+    ],
+    [
+     "simp",
+     25
+    ]
+   ]
+  },
+  {
+   "file": "AnabelianGeometry/AbsoluteGrothendieckConjecture/SecondMomentCircles/CellBoundOnGroups/CellBound.lean",
+   "line": 9,
+   "name": "AbsoluteGrothendieck.SecondMomentDistributions.CellBoundOnGroups.groupCellBound_of_sharpPrincipalUnitMassBound",
+   "kind": "theorem",
+   "steps": 435,
+   "families": {
+    "algebra": 17,
+    "casts": 2,
+    "logic": 6,
+    "order": 21,
+    "rewriting": 84,
+    "search": 1,
+    "simp": 15,
+    "structure": 289
+   },
+   "top": [
+    [
+     "have",
+     125
+    ],
+    [
+     "rw",
+     81
+    ],
+    [
+     "exact",
+     45
+    ],
+    [
+     "obtain",
+     37
+    ],
+    [
+     "intro",
+     27
+    ]
+   ]
+  },
+  {
+   "file": "AbelianVarieties/MumfordTate/TateForms/Heights/AuxiliaryFunction/SiegelLemma.lean",
+   "line": 18,
+   "name": "MumfordTateTateForms.siegel",
+   "kind": "theorem",
+   "steps": 425,
+   "families": {
+    "algebra": 33,
+    "casts": 23,
+    "logic": 2,
+    "order": 64,
+    "rewriting": 77,
+    "simp": 12,
+    "structure": 214
+   },
+   "top": [
+    [
+     "have",
+     117
+    ],
+    [
+     "rw",
+     75
+    ],
+    [
+     "linarith",
+     27
+    ],
+    [
+     "ring",
+     21
+    ],
+    [
+     "set",
+     21
+    ]
+   ]
+  },
+  {
+   "file": "GaussianModel/SteinbergForms/FilledFibre/Chow/InsideCircle.lean",
+   "line": 15,
+   "name": "SteinbergForms.Filling.Chow.Uniform.exists_inside",
+   "kind": "theorem",
+   "steps": 424,
+   "families": {
+    "algebra": 15,
+    "analysis": 3,
+    "casts": 10,
+    "combinators": 6,
+    "logic": 4,
+    "order": 101,
+    "rewriting": 26,
+    "search": 1,
+    "simp": 67,
+    "structure": 191
+   },
+   "top": [
+    [
+     "have",
+     86
+    ],
+    [
+     "linarith",
+     59
+    ],
+    [
+     "obtain",
+     57
+    ],
+    [
+     "simp",
+     49
+    ],
+    [
+     "rw",
+     24
+    ]
+   ]
+  },
+  {
+   "file": "ArtinConjecture/AllFieldsProofs/CrystallineLifting/CrystallineFamily/Main.lean",
+   "line": 56,
+   "name": "ArtinAllFieldsProofs.FiniteAlgebraDilation.lemma7a_aux",
+   "kind": "theorem",
+   "steps": 421,
+   "families": {
+    "algebra": 16,
+    "casts": 1,
+    "combinators": 4,
+    "logic": 6,
+    "order": 1,
+    "rewriting": 84,
+    "search": 6,
+    "simp": 30,
+    "structure": 273
+   },
+   "top": [
+    [
+     "have",
+     106
+    ],
+    [
+     "rw",
+     77
+    ],
+    [
+     "exact",
+     46
+    ],
+    [
+     "obtain",
+     46
+    ],
+    [
+     "refine",
+     29
+    ]
+   ]
+  },
+  {
+   "file": "AbcConjecture/NumberFields/FieldSide/LetterUpperBound.lean",
+   "line": 31,
+   "name": "AbcNumberFields.F.letterUpperOf",
+   "kind": "theorem",
+   "steps": 420,
+   "families": {
+    "algebra": 21,
+    "casts": 10,
+    "order": 95,
+    "rewriting": 53,
+    "simp": 3,
+    "structure": 238
+   },
+   "top": [
+    [
+     "have",
+     193
+    ],
+    [
+     "linarith",
+     94
+    ],
+    [
+     "rw",
+     42
+    ],
+    [
+     "exact",
+     21
+    ],
+    [
+     "ring",
+     14
+    ]
+   ]
+  },
+  {
+   "file": "AbelianVarieties/MumfordTate/TateForms/Heights/TruncatedSeries/Inclusion.lean",
+   "line": 8,
+   "name": "MumfordTateTateForms.LU.S.inclusion_of_moving",
+   "kind": "theorem",
+   "steps": 417,
+   "families": {
+    "algebra": 17,
+    "casts": 18,
+    "combinators": 2,
+    "logic": 7,
+    "order": 61,
+    "rewriting": 69,
+    "simp": 14,
+    "structure": 229
+   },
+   "top": [
+    [
+     "have",
+     96
+    ],
+    [
+     "rw",
+     68
+    ],
+    [
+     "omega",
+     33
+    ],
+    [
+     "calc",
+     25
+    ],
+    [
+     "exact",
+     24
+    ]
+   ]
+  },
+  {
+   "file": "AbcConjecture/NumberFields/HeightInequalities/AlgebraicPoints/ProductFormula/Assembly.lean",
+   "line": 49,
+   "name": "AbcNumberFields.DegreeFree.Vojta.VojtaExplicitBounds.boundedAssemblyReduction_holds",
+   "kind": "theorem",
+   "steps": 408,
+   "families": {
+    "algebra": 9,
+    "casts": 11,
+    "combinators": 3,
+    "logic": 5,
+    "order": 73,
+    "rewriting": 39,
+    "search": 5,
+    "simp": 4,
+    "structure": 259
+   },
+   "top": [
+    [
+     "have",
+     148
+    ],
+    [
+     "rw",
+     39
+    ],
+    [
+     "exact",
+     37
+    ],
+    [
+     "omega",
+     35
+    ],
+    [
+     "show",
+     22
+    ]
+   ]
+  },
+  {
+   "file": "AbcConjecture/NumberFields/CurveHeightBound/Lemmas/IntegralModelExists.lean",
+   "line": 164,
+   "name": "AbcNumberFields.D.modelStage",
+   "kind": "theorem",
+   "steps": 399,
+   "families": {
+    "algebra": 25,
+    "casts": 11,
+    "logic": 9,
+    "order": 50,
+    "rewriting": 88,
+    "simp": 11,
+    "structure": 205
+   },
+   "top": [
+    [
+     "have",
+     116
+    ],
+    [
+     "rw",
+     83
+    ],
+    [
+     "exact",
+     29
+    ],
+    [
+     "linarith",
+     22
+    ],
+    [
+     "ring",
+     17
+    ]
+   ]
+  },
+  {
+   "file": "ArtinConjecture/AllFieldsProofs/BlockStep/BlockCut/TopComponent.lean",
+   "line": 13,
+   "name": "ArtinAllFieldsProofs.PolynomialRealisedMatrices.top_comp",
+   "kind": "theorem",
+   "steps": 396,
+   "families": {
+    "algebra": 8,
+    "logic": 1,
+    "order": 3,
+    "rewriting": 96,
+    "search": 2,
+    "simp": 9,
+    "structure": 277
+   },
+   "top": [
+    [
+     "have",
+     150
+    ],
+    [
+     "rw",
+     91
+    ],
+    [
+     "exact",
+     42
+    ],
+    [
+     "set",
+     23
+    ],
+    [
+     "intro",
+     19
+    ]
+   ]
+  },
+  {
+   "file": "AnabelianGeometry/GrothendieckTeichmuller/Assembly/LemmasAlpha/Part10.lean",
+   "line": 51,
+   "name": "PadicSections.GrothendieckTeichmullerTheory.Y.MeridianAsymptotics.t4",
+   "kind": "theorem",
+   "steps": 392,
+   "families": {
+    "algebra": 7,
+    "analysis": 7,
+    "casts": 3,
+    "combinators": 10,
+    "logic": 4,
+    "order": 24,
+    "rewriting": 58,
+    "search": 1,
+    "simp": 76,
+    "structure": 202
+   },
+   "top": [
+    [
+     "have",
+     96
+    ],
+    [
+     "simp",
+     58
+    ],
+    [
+     "rw",
+     55
+    ],
+    [
+     "exact",
+     25
+    ],
+    [
+     "let",
+     21
+    ]
+   ]
+  },
+  {
+   "file": "AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Algebra/FinitelyGenerated/IrreducibleHypersurfaceModel.lean",
+   "line": 906,
+   "name": "FermatProofs.S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable.HypersurfaceModel.main",
+   "kind": "theorem",
+   "steps": 391,
+   "families": {
+    "algebra": 11,
+    "logic": 4,
+    "order": 2,
+    "rewriting": 103,
+    "search": 3,
+    "simp": 1,
+    "structure": 267
+   },
+   "top": [
+    [
+     "have",
+     90
+    ],
+    [
+     "rw",
+     84
+    ],
+    [
+     "exact",
+     51
+    ],
+    [
+     "obtain",
+     39
+    ],
+    [
+     "intro",
+     21
+    ]
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "family": "left-in",
+   "word": "exact?",
+   "file": "ArtinConjecture/AllFields/EveryField/Companions/OrderSemicontinuity.lean",
+   "declaration": "ArtinAllFields.EF.Companions₂.ParallelLocusPoint.IsGen.continues",
+   "declared_line": 31,
+   "lines": [
+    36
+   ],
+   "steps": 1
+  },
+  {
+   "family": "left-in",
+   "word": "exact?",
+   "file": "ArtinConjecture/AllFields/EveryField/MainConjecture/Theta/Koszul.lean",
+   "declaration": "ArtinAllFields.EF.MC.Th.htpy_patF_map_zero_of_eventually",
+   "declared_line": 98,
+   "lines": [
+    101
+   ],
+   "steps": 1
+  },
+  {
+   "family": "left-in",
+   "word": "exact?",
+   "file": "ArtinConjecture/AllFields/EveryField/RankInduction/NumberedRoots/FrameVariables.lean",
+   "declaration": "ArtinAllFields.EF.RankInduction₂.NumberedRoots.wild_gens",
+   "declared_line": 117,
+   "lines": [
+    122
+   ],
+   "steps": 1
+  },
+  {
+   "family": "left-in",
+   "word": "exact?",
+   "file": "ArtinConjecture/SolubleLayers/LinearMethod/Families/LimitFields/Characters.lean",
+   "declaration": "ArtinSoluble.L.Fam.LimitFieldTwists.exists_limit",
+   "declared_line": 121,
+   "lines": [
+    123
+   ],
+   "steps": 1
+  }
+ ],
+ "sorry_files": {
+  "Challenge.lean": 516
+ },
+ "results": {
+  "arithmetic_representations_de_rham": {
+   "file": "Results/Main.lean",
+   "line": 198,
+   "by": false,
+   "steps": {}
+  },
+  "arthurForm": {
+   "file": "Results/Beyond.lean",
+   "line": 9,
+   "by": false,
+   "steps": {}
+  },
+  "artin_type_implies_artin": {
+   "file": "Results/Main.lean",
+   "line": 208,
+   "by": false,
+   "steps": {}
+  },
+  "automorphic_to_galois": {
+   "file": "Results/Main.lean",
+   "line": 190,
+   "by": false,
+   "steps": {}
+  },
+  "automorphyOfMotives": {
+   "file": "Results/Main.lean",
+   "line": 290,
+   "by": false,
+   "steps": {}
+  },
+  "base_change_induction_strong_artin": {
+   "file": "Results/Main.lean",
+   "line": 139,
+   "by": false,
+   "steps": {}
+  },
+  "cusp_forms_are_covers": {
+   "file": "Results/Main.lean",
+   "line": 122,
+   "by": true,
+   "steps": {
+    "exact": 1,
+    "obtain": 1
+   }
+  },
+  "cusp_forms_equiv_irreducible_representations": {
+   "file": "Results/Main.lean",
+   "line": 157,
+   "by": true,
+   "steps": {
+    "exact": 1,
+    "obtain": 2
+   }
+  },
+  "eigenvalueOneQuarter": {
+   "file": "Results/Main.lean",
+   "line": 292,
+   "by": false,
+   "steps": {}
+  },
+  "eigenvalue_one_quarter_implies_artin": {
+   "file": "Results/Main.lean",
+   "line": 152,
+   "by": false,
+   "steps": {}
+  },
+  "functoriality_all_representations": {
+   "file": "Results/Main.lean",
+   "line": 170,
+   "by": false,
+   "steps": {}
+  },
+  "galois_to_automorphic": {
+   "file": "Results/Main.lean",
+   "line": 174,
+   "by": false,
+   "steps": {}
+  },
+  "genericTempered": {
+   "file": "Results/Beyond.lean",
+   "line": 15,
+   "by": false,
+   "steps": {}
+  },
+  "grandRiemann": {
+   "file": "Results/Main.lean",
+   "line": 291,
+   "by": false,
+   "steps": {}
+  },
+  "hasse_weil_smooth_proper": {
+   "file": "Results/Main.lean",
+   "line": 223,
+   "by": false,
+   "steps": {}
+  },
+  "p_curvature_theorem": {
+   "file": "Results/Main.lean",
+   "line": 280,
+   "by": false,
+   "steps": {}
+  },
+  "periodRings": {
+   "file": "Results/Definitions.lean",
+   "line": 65,
+   "by": false,
+   "steps": {}
+  },
+  "points_are_zeros_definition": {
+   "file": "Results/Definitions.lean",
+   "line": 59,
+   "by": false,
+   "steps": {}
+  },
+  "purity_and_riemann_hypothesis": {
+   "file": "Results/Main.lean",
+   "line": 146,
+   "by": false,
+   "steps": {}
+  },
+  "ramanujan": {
+   "file": "Results/Main.lean",
+   "line": 288,
+   "by": false,
+   "steps": {}
+  },
+  "ramanujan_selberg": {
+   "file": "Results/Main.lean",
+   "line": 127,
+   "by": false,
+   "steps": {}
+  },
+  "riemannForMotives": {
+   "file": "Results/Main.lean",
+   "line": 289,
+   "by": false,
+   "steps": {}
+  },
+  "riemann_hypothesis_automorphic_and_sato_tate": {
+   "file": "Results/Main.lean",
+   "line": 178,
+   "by": false,
+   "steps": {}
+  },
+  "riemann_hypothesis_standard_and_pairs": {
+   "file": "Results/Main.lean",
+   "line": 132,
+   "by": false,
+   "steps": {}
+  },
+  "section_conjecture_theorem": {
+   "file": "Results/Main.lean",
+   "line": 234,
+   "by": false,
+   "steps": {}
+  },
+  "shtukas_definition": {
+   "file": "Results/Definitions.lean",
+   "line": 62,
+   "by": false,
+   "steps": {}
+  },
+  "weight_monodromy_theorem": {
+   "file": "Results/Main.lean",
+   "line": 203,
+   "by": false,
+   "steps": {}
+  },
+  "weights_zero_one_iff_abelian_varieties": {
+   "file": "Results/Main.lean",
+   "line": 211,
+   "by": false,
+   "steps": {}
+  },
+  "words": {
+   "file": "Results/Main.lean",
+   "line": 111,
+   "by": false,
+   "steps": {}
+  }
+ },
+ "attributes": [
+  [
+   "simp",
+   27103
+  ],
+  [
+   "-simp",
+   8145
+  ],
+  [
+   "instance",
+   6340
+  ],
+  [
+   "-instance",
+   6325
+  ],
+  [
+   "expose",
+   3345
+  ],
+  [
+   "fun_prop",
+   2811
+  ],
+  [
+   "simps",
+   2150
+  ],
+  [
+   "irreducible",
+   1342
+  ],
+  [
+   "reducible",
+   1162
+  ],
+  [
+   "reassoc",
+   1066
+  ],
+  [
+   "ext",
+   667
+  ],
+  [
+   "gcongr",
+   607
+  ],
+  [
+   "elab_as_elim",
+   390
+  ],
+  [
+   "simps!",
+   153
+  ],
+  [
+   "instance_reducible",
+   151
+  ],
+  [
+   "norm_cast",
+   68
+  ]
+ ]
+}

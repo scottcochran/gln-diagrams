@@ -8,6 +8,8 @@
 | `src/gln-tree.json`: sizes and imports of all 129,496 files | `TREE_SHA256`, and the commit it records | `tools/scan-tree.py`, outside the build |
 | `src/sutherland.json`: the facts of <https://math.mit.edu/~drew/gln/> as updated 2026-12-30 15:40 UTC | `PAGE_SHA256` | `tools/read-page.py`, outside the build |
 | `src/lean-library.json`: where the library's part of each first gate's statement is, in the sources of the ten packages `lake-manifest.json` and `lean-toolchain` pin, and the doc comments of what the project refers to directly | `LIBRARY_SHA256`; the revision of every package against the checkout's `lake-manifest.json`; `MATHLIB_COMMIT`, `BATTERIES_COMMIT`, `LEAN_COMMIT` | `tools/lean-deps/library.py`, outside the build |
+| `src/lean-tactics.json`: the tactic words written in every Lean file of the checkout, by family, directory and declaring line, with the `sorry` tokens and the searches left in | `TACTICS_SHA256`; the commit it records against `GLN_COMMIT`, its files against `gln-tree.json`, the revisions of the library it read against `lake-manifest.json` and `LEAN_COMMIT` | `tools/lean-tactics/tactics.py`, outside the build |
+| `src/lean-depth.json`: every declaration under the theorems by its distance from the nearest and by directory | `DEPTH_SHA256`; its export and commit against `lean-traces.json`, what lies under each theorem against that theorem's trace, the names it marks against the traces' routes and chains | `tools/lean-deps/depth.py`, outside the build |
 
 `CHECKED_COMMIT` is the commit the page names. The build fails unless `git diff --name-only` between it and
 `GLN_COMMIT` gives exactly `CHANGED_SINCE_CHECKED` (`README.md`).
@@ -65,6 +67,17 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
   one declared under `to_additive`. Only a package's library directories are read. The rule does not know
   macros, other attributes or `open`; a declaration under a prefix is put at the prefix's line. The doc comment
   quoted is the one that ends just above the declaring line, and T53 draws its first sentence.
+- **A tactic step is a word** (T54; `tools/lean-tactics/tactics.py`, by rule 2 of the proof-posters plugin's
+  `count-tactics.py`, whose docstring is the rule). Comments and strings are blanked; a declaration opens at a
+  keyword in column 0; after its first `by`, a line starts a step or continues one by its indentation, and `by`,
+  `;`, `<;>`, a bullet or a combinator make the next word a step. The word that opens a step is counted. The rule
+  does not see a tactic run inside another or what a macro expands to, misses a step written to the right of its
+  block, and counts a structure field written with arguments after a tactic block. Term-mode proofs have no steps.
+  A family is `tools/lean-tactics/families.toml`'s grouping, the poster's own.
+- **A tactic word is declared where a line says so** (T54). The first `syntax`, `macro` or `elab` line whose first
+  atom is the word and whose category is `tactic`, or failing one `conv`: in Lean, Batteries, Mathlib, the other
+  pinned packages, then the checkout. A word declared some other way has no origin; a word declared twice is given
+  to the first, whatever is in scope where it is written.
 - **A second reading is kept under the reading's hash** (T52; `tools/check-readings.py`). A second reader is
   given each reading under its lines and answers `agrees`, `limited` or `corrected` with a note. The answer is
   kept in `src/readings-checked.json` under a hash of the declaration's name, the lines read and the words of
@@ -99,6 +112,8 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 | T46 to T51 | each against its own module (`interpreting.py` draws them): the gate's statement or a declaration quoted for it differs from `STATEMENTS` in file, line, length or hash, or the declarations are others (then every reading of that text in `READING` is re-read before the new text is recorded); a declaration has no reading and is not in `READ_IN`, or is read that is not quoted; a reading has no quoted piece or no text, quotes a piece of Lean that is not in the lines it reads, or the readings do not cover each line once in order; a declaration in `READ_IN` has another record on the poster named, or no reading there; the declarations quoted, their lines, those read elsewhere and the readings differ from `COUNTS`; a reading or card is not one `readings-checked.json` has a second reading of, or the file has one of a reading that is gone (T45 too) |
 | T52 | the file's verdicts are not the three drawn; a reading of T45 to T51 has no second reading or the file has one of none; for a poster, the readings read and those agreed with, limited and corrected differ from `COUNTS`, their sums from `TOTALS` |
 | T53 | the first gates or their order differ from `READ_ON`; for a gate, the library's declarations needed and how many each rule finds differ from `COUNTS`; the matrix of directories from the hash in `DIRECTORIES`, the largest directory of a gate from `TOP`; the definitions referred to directly with and without a doc comment, the instances and theorems from `TOTALS`; and, in `gln.load_library`, the file's counts differ from `lean-gates.json`, a package's revision from the checkout's `lake-manifest.json`, or the three linked commits from their pins |
+| T54 | the rule's number is not `RULE`; the totals differ from `TOTALS`, a family's steps from `FAMILIES`, the ten most written words from `TOP`, a directory's steps from `AREAS`, the words and steps by where declared from `ORIGINS`; the files holding `sorry` are not `SORRY` or not what `gln.py` counts in the challenge file; a step of the family trust appears; the searches left in are not at `LEFT_IN`; the three longest proofs are not `HEAVIEST`; the theorems of `Results` with a `by` are not `WITH_BY`; an axiom of the export is a `sorry`; the families, the directories or the histogram do not add up to the steps |
+| T55 | what lies under the theorems differs from `TOTALS`; the farthest ring from `DEPTH`, the fullest from `PEAK`; the sectors, their order or their totals from `SECTORS`; a sector's farthest ring from `FARTHEST`; the names marked are not `N_MARKS`; the theorem nearest to the most is not `NEAREST`; the project's declarations under the theorems are not `lean-uses.json`'s; a theorem's path does not start at the theorem |
 
 All posters fail on a pin or hash mismatch, on text that overlaps or leaves the canvas, on a character outside the
 embedded fonts, and on a link that is neither to an anchor the manifest lists, to the pinned commit, nor to one of
@@ -112,6 +127,10 @@ the two pages.
 - That the page's Mathlib tag `v4.34.1` is still the revision `lakefile.toml` pins. It was when `lean-library.json` was
   made (`git ls-remote`, recorded there); a tag can be moved and the build does not ask again.
 - That a declaration of the library is where T53 places it. Placing is by name, as text; 3 in 100 are not placed.
+- What a tactic did, or that a counted word is a tactic. T54 counts words in text: 44,713 steps are under words no
+  family holds, mostly structure fields the rule misreads, and below the most frequent the list was not read. The
+  per-word counts of the project's own tactics are upper bounds where the word is also an ordinary name.
+- Whether an `exact?` left in a `first` ever runs. Only Lean elaborating the file says.
   The library's definitions are not read, only the first sentence of a doc comment quoted.
 - Why the page counts 5 more lines than the checkout. F1 notes that the page says 5 lines were removed, and marks
   the connection as its own inference.
@@ -152,6 +171,8 @@ python3 tools/scan-tree.py        # does the tree file still hold?
 | `src/gating.py` | what T33 and T34 share |
 | `src/reading.py` | what T36 to T42 share; their modules are written by `tools/lean-deps/record-readings.py` |
 | `src/lean-library.json` | where the library's declarations under the first gates are in the library's sources, and their doc comments, by `tools/lean-deps/library.py`; pinned by `LIBRARY_SHA256` |
+| `src/lean-tactics.json` | the tactic words of the sources, counted as text by `tools/lean-tactics/tactics.py` with `tools/lean-tactics/families.toml`; pinned by `TACTICS_SHA256` |
+| `src/lean-depth.json` | distances from the theorems, by directory, by `tools/lean-deps/depth.py`; pinned by `DEPTH_SHA256` |
 | `src/readings-checked.json` | a second reader's answer on each reading of T45 to T51, by `tools/check-readings.py`; pinned by `READINGS_SHA256` |
 | `src/interpreting.py` | what T46 to T51 share: the checks of a reading against its lines, and the drawing; the readings themselves are written by hand in each module |
 | `src/lean-gates.json` | what each gate's statement mentions and what it takes to state it, by `tools/lean-deps/gates.py`; pinned by `GATES_SHA256` |

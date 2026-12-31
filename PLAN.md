@@ -113,6 +113,23 @@ deploy all passed), 58 posters with `SHA256SUMS` and `pins.json`. `verify-releas
 the tree at the tag, `pins.json` names the tag, and <https://scottcochran.github.io/gln-diagrams/> serves it, a
 poster as `image/svg+xml`.
 
+## Done (2026-12-30, T54)
+
+T54, the tactics: `proof-posters:reading-tactics` run over every Lean file of the checkout
+(`tools/lean-tactics/tactics.py`, `lean-tactics.json`, `TACTICS_SHA256`). 11,905,091 steps in 997,015 declarations
+with a `by`; all but 44,713 in one of 13 families. 152 tactic words are the project's own, 29,129 steps. No
+`sorry`, `admit` or `native_decide` is written as a step; the 516 `sorry` tokens are all in `Challenge.lean`; four
+`exact?` are left in as the last arm of a `first`. Where each word is declared is read from the library at the
+revisions T53 reads. Two declarations were counted by eye. 59 posters.
+
+## Done (2026-12-30, T55)
+
+T55, depth as geometry, after riemann-diagrams' F6: one wheel for the union of the 29 theorems
+(`tools/lean-deps/depth.py`, `lean-depth.json`, `DEPTH_SHA256`). 2,349,684 declarations lie under the theorems, at
+most 48 references from the nearest, the most at 12; a cell is a ring and a directory, shaded by its count. The
+145 names on the traces' routes and chains are dots, and the 29 paths are traced. `lean-traces.json` was not
+rebuilt. 60 posters.
+
 ## Releases
 
 A release is an annotated, signed `vMAJOR.MINOR.PATCH` tag on `main`, pushed by the custodian and never moved.
@@ -191,7 +208,9 @@ and a scheduled check that gln or the page has moved past the pins (`tools/read-
 - **A second reading of the export.** gln publishes no build cache, so T1 has nothing to be cross-checked
   against, as `proof-posters:extracting-lean-deps` asks. The export's declaration records are counted as the
   page counts them; the references are this repository's reading alone.
-- **Tactics.** `proof-posters:reading-tactics` over 18 million lines has not been run.
+- **Tactics, further.** T54 counts words. The words in no family were read only from the top; no count was joined
+  to the traces, whose gates are mostly term proofs; and which lemmas a tactic left in a proof term (a footprint in
+  the export) was not read.
 - **The page's record.** The logs, timelines and scripts the page links were not read; F1 rests on the page alone.
   The companion procedure page is linked, not drawn.
 - **What the statements mean.** No poster reads the 4,483 definitions of `Challenge.lean`. R2 links each clause to

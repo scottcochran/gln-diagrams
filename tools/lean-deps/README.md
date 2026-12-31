@@ -27,6 +27,7 @@ bash tools/lean-deps/run.sh $D ../gln
 | 6 | `dom.c`, `trace.py` | each theorem of `Results` followed down: distances, gates (dominators), a route, the files; writes `diagrams/src/lean-traces.json` (about eight minutes) |
 | 7 | `gates.py` | for each gate of the chains: what its statement mentions, and what it takes to state it; for the first gates, every declaration of the project that takes, and the library's part by name; writes `diagrams/src/lean-gates.json` (under a minute) |
 | 8 | `library.py` | not run by `run.sh`: for the first gates, where each declaration of the library is in the library's sources, and the doc comments of those the project refers to directly; writes `diagrams/src/lean-library.json` (under a minute, once the sources are fetched) |
+| 9 | `depth.py` | not run by `run.sh`: every declaration under the theorems of `Results` by its distance from the nearest of them and by directory, and the same for the names on the traces' routes and chains; writes `diagrams/src/lean-depth.json` (a minute and a half) |
 
 Then set `USES_SHA256`, `TRACE_SHA256` and `GATES_SHA256` in `diagrams/src/gln.py` to the hashes `run.sh` prints and regenerate.
 
@@ -40,7 +41,17 @@ uv run --no-project --python 3.12 --with numpy python tools/lean-deps/library.py
     DATA_DIR/index DATA_DIR/declared.txt ../gln DATA_DIR/lean-gates.json LIBDIR > diagrams/src/lean-library.json
 ```
 
-It stops if a checkout is at another revision than the manifest's. Set `LIBRARY_SHA256` (and `MATHLIB_COMMIT`,
+`depth.py` needs only the index and `lean-traces.json`:
+
+```sh
+uv run --no-project --python 3.12 --with numpy python tools/lean-deps/depth.py \
+    DATA_DIR/index DATA_DIR/declared.txt DATA_DIR/where.tsv ../gln DATA_DIR/meta.json \
+    diagrams/src/lean-traces.json > diagrams/src/lean-depth.json
+```
+
+Set `DEPTH_SHA256` and re-read T55.
+
+`library.py` stops if a checkout is at another revision than the manifest's. Set `LIBRARY_SHA256` (and `MATHLIB_COMMIT`,
 `BATTERIES_COMMIT`, `LEAN_COMMIT` if the revisions moved) and re-read T53; a new character in a quoted doc comment
 is a WARNING until the fonts have it.
 

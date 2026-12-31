@@ -1,0 +1,3442 @@
+{
+ "cells": [
+  {
+   "Results": {
+    "all": 29,
+    "theorems": 29
+   }
+  },
+  {
+   "AnabelianGeometry": {
+    "all": 119,
+    "theorems": 57
+   },
+   "AutomorphicForms": {
+    "all": 66,
+    "theorems": 19
+   },
+   "Functoriality": {
+    "all": 10,
+    "theorems": 1
+   },
+   "GaussianModel": {
+    "all": 64,
+    "theorems": 16
+   },
+   "Motives": {
+    "all": 22,
+    "theorems": 4
+   },
+   "PCurvature": {
+    "all": 24,
+    "theorems": 12
+   },
+   "PadicHodgeTheory": {
+    "all": 2,
+    "theorems": 1
+   },
+   "Reciprocity": {
+    "all": 30,
+    "theorems": 4
+   },
+   "Results": {
+    "all": 271,
+    "theorems": 86
+   },
+   "library": {
+    "all": 192,
+    "theorems": 18
+   },
+   "unplaced": {
+    "all": 7,
+    "theorems": 3
+   }
+  },
+  {
+   "AbelianVarieties": {
+    "all": 2,
+    "theorems": 2
+   },
+   "AlgebraicGeometry": {
+    "all": 3,
+    "theorems": 1
+   },
+   "AnabelianGeometry": {
+    "all": 411,
+    "theorems": 218
+   },
+   "AutomorphicForms": {
+    "all": 177,
+    "theorems": 43
+   },
+   "ForMathlib": {
+    "all": 1,
+    "theorems": 1
+   },
+   "Functoriality": {
+    "all": 255,
+    "theorems": 30
+   },
+   "GaussianModel": {
+    "all": 417,
+    "theorems": 164
+   },
+   "Motives": {
+    "all": 74,
+    "theorems": 43
+   },
+   "PCurvature": {
+    "all": 77,
+    "theorems": 40
+   },
+   "PadicHodgeTheory": {
+    "all": 17,
+    "theorems": 5
+   },
+   "Reciprocity": {
+    "all": 224,
+    "theorems": 83
+   },
+   "Results": {
+    "all": 1550,
+    "theorems": 845
+   },
+   "library": {
+    "all": 2179,
+    "theorems": 698
+   },
+   "unplaced": {
+    "all": 23,
+    "theorems": 15
+   }
+  },
+  {
+   "AbelianVarieties": {
+    "all": 101,
+    "theorems": 67
+   },
+   "AlgebraicGeometry": {
+    "all": 92,
+    "theorems": 29
+   },
+   "AnabelianGeometry": {
+    "all": 1901,
+    "theorems": 1192
+   },
+   "ArtinConjecture": {
+    "all": 5,
+    "theorems": 5
+   },
+   "AutomorphicForms": {
+    "all": 806,
+    "theorems": 372
+   },
+   "ForMathlib": {
+    "all": 9,
+    "theorems": 7
+   },
+   "Functoriality": {
+    "all": 1440,
+    "theorems": 739
+   },
+   "GaussianModel": {
+    "all": 1614,
+    "theorems": 961
+   },
+   "Motives": {
+    "all": 986,
+    "theorems": 615
+   },
+   "PCurvature": {
+    "all": 135,
+    "theorems": 87
+   },
+   "PadicHodgeTheory": {
+    "all": 66,
+    "theorems": 28
+   },
+   "Reciprocity": {
+    "all": 947,
+    "theorems": 642
+   },
+   "Results": {
+    "all": 7483,
+    "theorems": 5097
+   },
+   "ZilberPink": {
+    "all": 12,
+    "theorems": 5
+   },
+   "library": {
+    "all": 9617,
+    "theorems": 6174
+   },
+   "unplaced": {
+    "all": 223,
+    "theorems": 143
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 3,
+    "theorems": 0
+   },
+   "AbelianVarieties": {
+    "all": 143,
+    "theorems": 86
+   },
+   "AlgebraicGeometry": {
+    "all": 476,
+    "theorems": 283
+   },
+   "AnabelianGeometry": {
+    "all": 4802,
+    "theorems": 3345
+   },
+   "ArtinConjecture": {
+    "all": 9,
+    "theorems": 4
+   },
+   "AutomorphicForms": {
+    "all": 2273,
+    "theorems": 1308
+   },
+   "ForMathlib": {
+    "all": 46,
+    "theorems": 31
+   },
+   "Functoriality": {
+    "all": 3064,
+    "theorems": 2171
+   },
+   "GaussianModel": {
+    "all": 3947,
+    "theorems": 2605
+   },
+   "Motives": {
+    "all": 2087,
+    "theorems": 1529
+   },
+   "PCurvature": {
+    "all": 251,
+    "theorems": 193
+   },
+   "PadicHodgeTheory": {
+    "all": 230,
+    "theorems": 161
+   },
+   "Reciprocity": {
+    "all": 1306,
+    "theorems": 948
+   },
+   "Results": {
+    "all": 8098,
+    "theorems": 6454
+   },
+   "ZilberPink": {
+    "all": 62,
+    "theorems": 33
+   },
+   "library": {
+    "all": 18652,
+    "theorems": 13815
+   },
+   "several": {
+    "all": 3,
+    "theorems": 1
+   },
+   "unplaced": {
+    "all": 736,
+    "theorems": 518
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 76,
+    "theorems": 33
+   },
+   "AbelianVarieties": {
+    "all": 855,
+    "theorems": 447
+   },
+   "AlgebraicGeometry": {
+    "all": 675,
+    "theorems": 507
+   },
+   "AnabelianGeometry": {
+    "all": 9863,
+    "theorems": 7327
+   },
+   "ArtinConjecture": {
+    "all": 9,
+    "theorems": 5
+   },
+   "AutomorphicForms": {
+    "all": 4555,
+    "theorems": 3046
+   },
+   "ForMathlib": {
+    "all": 120,
+    "theorems": 82
+   },
+   "Functoriality": {
+    "all": 5306,
+    "theorems": 4044
+   },
+   "GaussianModel": {
+    "all": 7716,
+    "theorems": 5378
+   },
+   "Motives": {
+    "all": 2700,
+    "theorems": 2115
+   },
+   "PCurvature": {
+    "all": 424,
+    "theorems": 300
+   },
+   "PadicHodgeTheory": {
+    "all": 439,
+    "theorems": 364
+   },
+   "Reciprocity": {
+    "all": 2029,
+    "theorems": 1445
+   },
+   "Results": {
+    "all": 5145,
+    "theorems": 4336
+   },
+   "ZilberPink": {
+    "all": 355,
+    "theorems": 218
+   },
+   "library": {
+    "all": 24674,
+    "theorems": 19426
+   },
+   "several": {
+    "all": 5,
+    "theorems": 5
+   },
+   "unplaced": {
+    "all": 533,
+    "theorems": 380
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 324,
+    "theorems": 174
+   },
+   "AbelianVarieties": {
+    "all": 1882,
+    "theorems": 1259
+   },
+   "AlgebraicGeometry": {
+    "all": 975,
+    "theorems": 760
+   },
+   "AnabelianGeometry": {
+    "all": 14329,
+    "theorems": 11113
+   },
+   "ArtinConjecture": {
+    "all": 74,
+    "theorems": 24
+   },
+   "AutomorphicForms": {
+    "all": 7318,
+    "theorems": 5254
+   },
+   "ForMathlib": {
+    "all": 255,
+    "theorems": 181
+   },
+   "Functoriality": {
+    "all": 8988,
+    "theorems": 7020
+   },
+   "GaussianModel": {
+    "all": 13794,
+    "theorems": 9970
+   },
+   "Motives": {
+    "all": 2663,
+    "theorems": 2150
+   },
+   "PCurvature": {
+    "all": 832,
+    "theorems": 586
+   },
+   "PadicHodgeTheory": {
+    "all": 585,
+    "theorems": 531
+   },
+   "Reciprocity": {
+    "all": 3058,
+    "theorems": 2328
+   },
+   "Results": {
+    "all": 2379,
+    "theorems": 2097
+   },
+   "ZilberPink": {
+    "all": 572,
+    "theorems": 429
+   },
+   "library": {
+    "all": 26987,
+    "theorems": 21814
+   },
+   "several": {
+    "all": 7,
+    "theorems": 6
+   },
+   "unplaced": {
+    "all": 872,
+    "theorems": 624
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 968,
+    "theorems": 552
+   },
+   "AbelianVarieties": {
+    "all": 2361,
+    "theorems": 1792
+   },
+   "AlgebraicGeometry": {
+    "all": 1496,
+    "theorems": 1108
+   },
+   "AnabelianGeometry": {
+    "all": 17894,
+    "theorems": 14331
+   },
+   "ArtinConjecture": {
+    "all": 682,
+    "theorems": 291
+   },
+   "AutomorphicForms": {
+    "all": 9445,
+    "theorems": 7294
+   },
+   "ForMathlib": {
+    "all": 435,
+    "theorems": 356
+   },
+   "Functoriality": {
+    "all": 14307,
+    "theorems": 10995
+   },
+   "GaussianModel": {
+    "all": 20091,
+    "theorems": 14719
+   },
+   "Motives": {
+    "all": 2090,
+    "theorems": 1722
+   },
+   "PCurvature": {
+    "all": 1389,
+    "theorems": 1136
+   },
+   "PadicHodgeTheory": {
+    "all": 473,
+    "theorems": 439
+   },
+   "Reciprocity": {
+    "all": 4055,
+    "theorems": 3212
+   },
+   "Results": {
+    "all": 1057,
+    "theorems": 946
+   },
+   "ZilberPink": {
+    "all": 1323,
+    "theorems": 1037
+   },
+   "library": {
+    "all": 26805,
+    "theorems": 21803
+   },
+   "several": {
+    "all": 15,
+    "theorems": 13
+   },
+   "unplaced": {
+    "all": 715,
+    "theorems": 520
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 2097,
+    "theorems": 1426
+   },
+   "AbelianVarieties": {
+    "all": 2828,
+    "theorems": 2158
+   },
+   "AlgebraicGeometry": {
+    "all": 2104,
+    "theorems": 1661
+   },
+   "AnabelianGeometry": {
+    "all": 18983,
+    "theorems": 15170
+   },
+   "ArtinConjecture": {
+    "all": 3889,
+    "theorems": 1752
+   },
+   "AutomorphicForms": {
+    "all": 10718,
+    "theorems": 8544
+   },
+   "ForMathlib": {
+    "all": 480,
+    "theorems": 406
+   },
+   "Functoriality": {
+    "all": 20667,
+    "theorems": 16412
+   },
+   "GaussianModel": {
+    "all": 25912,
+    "theorems": 18990
+   },
+   "Motives": {
+    "all": 2319,
+    "theorems": 1825
+   },
+   "PCurvature": {
+    "all": 1550,
+    "theorems": 1243
+   },
+   "PadicHodgeTheory": {
+    "all": 369,
+    "theorems": 335
+   },
+   "Reciprocity": {
+    "all": 5185,
+    "theorems": 4120
+   },
+   "Results": {
+    "all": 366,
+    "theorems": 340
+   },
+   "ZilberPink": {
+    "all": 1955,
+    "theorems": 1464
+   },
+   "library": {
+    "all": 24175,
+    "theorems": 19937
+   },
+   "several": {
+    "all": 31,
+    "theorems": 22
+   },
+   "unplaced": {
+    "all": 1216,
+    "theorems": 856
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 3814,
+    "theorems": 2844
+   },
+   "AbelianVarieties": {
+    "all": 3075,
+    "theorems": 2464
+   },
+   "AlgebraicGeometry": {
+    "all": 2694,
+    "theorems": 2272
+   },
+   "AnabelianGeometry": {
+    "all": 18012,
+    "theorems": 14751
+   },
+   "ArtinConjecture": {
+    "all": 10897,
+    "theorems": 6874
+   },
+   "AutomorphicForms": {
+    "all": 11113,
+    "theorems": 9115
+   },
+   "ForMathlib": {
+    "all": 520,
+    "theorems": 451
+   },
+   "Functoriality": {
+    "all": 25898,
+    "theorems": 21311
+   },
+   "GaussianModel": {
+    "all": 32628,
+    "theorems": 24341
+   },
+   "Motives": {
+    "all": 3263,
+    "theorems": 2374
+   },
+   "PCurvature": {
+    "all": 1774,
+    "theorems": 1420
+   },
+   "PadicHodgeTheory": {
+    "all": 449,
+    "theorems": 421
+   },
+   "Reciprocity": {
+    "all": 6018,
+    "theorems": 4988
+   },
+   "Results": {
+    "all": 110,
+    "theorems": 101
+   },
+   "ZilberPink": {
+    "all": 2736,
+    "theorems": 2201
+   },
+   "library": {
+    "all": 21222,
+    "theorems": 17683
+   },
+   "several": {
+    "all": 26,
+    "theorems": 22
+   },
+   "unplaced": {
+    "all": 1842,
+    "theorems": 1347
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 6042,
+    "theorems": 4647
+   },
+   "AbelianVarieties": {
+    "all": 3866,
+    "theorems": 2922
+   },
+   "AlgebraicGeometry": {
+    "all": 3136,
+    "theorems": 2587
+   },
+   "AnabelianGeometry": {
+    "all": 18334,
+    "theorems": 14756
+   },
+   "ArtinConjecture": {
+    "all": 25302,
+    "theorems": 19046
+   },
+   "AutomorphicForms": {
+    "all": 9232,
+    "theorems": 7879
+   },
+   "ForMathlib": {
+    "all": 441,
+    "theorems": 369
+   },
+   "Functoriality": {
+    "all": 29255,
+    "theorems": 24417
+   },
+   "GaussianModel": {
+    "all": 40602,
+    "theorems": 30619
+   },
+   "Motives": {
+    "all": 3265,
+    "theorems": 2666
+   },
+   "PCurvature": {
+    "all": 1937,
+    "theorems": 1644
+   },
+   "PadicHodgeTheory": {
+    "all": 352,
+    "theorems": 326
+   },
+   "Reciprocity": {
+    "all": 6443,
+    "theorems": 5296
+   },
+   "Results": {
+    "all": 44,
+    "theorems": 40
+   },
+   "ZilberPink": {
+    "all": 1847,
+    "theorems": 1655
+   },
+   "library": {
+    "all": 17579,
+    "theorems": 14724
+   },
+   "several": {
+    "all": 16,
+    "theorems": 14
+   },
+   "unplaced": {
+    "all": 1666,
+    "theorems": 1197
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 7314,
+    "theorems": 6130
+   },
+   "AbelianVarieties": {
+    "all": 4370,
+    "theorems": 3490
+   },
+   "AlgebraicGeometry": {
+    "all": 3380,
+    "theorems": 2795
+   },
+   "AnabelianGeometry": {
+    "all": 20641,
+    "theorems": 16801
+   },
+   "ArtinConjecture": {
+    "all": 36162,
+    "theorems": 29329
+   },
+   "AutomorphicForms": {
+    "all": 7265,
+    "theorems": 6211
+   },
+   "ForMathlib": {
+    "all": 459,
+    "theorems": 390
+   },
+   "Functoriality": {
+    "all": 29179,
+    "theorems": 24775
+   },
+   "GaussianModel": {
+    "all": 46041,
+    "theorems": 35386
+   },
+   "Motives": {
+    "all": 2532,
+    "theorems": 2172
+   },
+   "PCurvature": {
+    "all": 1625,
+    "theorems": 1387
+   },
+   "PadicHodgeTheory": {
+    "all": 292,
+    "theorems": 270
+   },
+   "Reciprocity": {
+    "all": 6326,
+    "theorems": 5370
+   },
+   "Results": {
+    "all": 17,
+    "theorems": 13
+   },
+   "ZilberPink": {
+    "all": 831,
+    "theorems": 758
+   },
+   "library": {
+    "all": 14522,
+    "theorems": 12262
+   },
+   "several": {
+    "all": 11,
+    "theorems": 9
+   },
+   "unplaced": {
+    "all": 2052,
+    "theorems": 1483
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 6427,
+    "theorems": 5369
+   },
+   "AbelianVarieties": {
+    "all": 4756,
+    "theorems": 3846
+   },
+   "AlgebraicGeometry": {
+    "all": 3428,
+    "theorems": 2904
+   },
+   "AnabelianGeometry": {
+    "all": 23319,
+    "theorems": 18833
+   },
+   "ArtinConjecture": {
+    "all": 40949,
+    "theorems": 33858
+   },
+   "AutomorphicForms": {
+    "all": 5840,
+    "theorems": 5031
+   },
+   "ForMathlib": {
+    "all": 440,
+    "theorems": 364
+   },
+   "Functoriality": {
+    "all": 25284,
+    "theorems": 21778
+   },
+   "GaussianModel": {
+    "all": 51682,
+    "theorems": 39829
+   },
+   "Motives": {
+    "all": 1484,
+    "theorems": 1285
+   },
+   "PCurvature": {
+    "all": 1044,
+    "theorems": 920
+   },
+   "PadicHodgeTheory": {
+    "all": 233,
+    "theorems": 216
+   },
+   "Reciprocity": {
+    "all": 5898,
+    "theorems": 4952
+   },
+   "Results": {
+    "all": 21,
+    "theorems": 15
+   },
+   "ZilberPink": {
+    "all": 329,
+    "theorems": 301
+   },
+   "library": {
+    "all": 12036,
+    "theorems": 10129
+   },
+   "several": {
+    "all": 16,
+    "theorems": 13
+   },
+   "unplaced": {
+    "all": 1794,
+    "theorems": 1346
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 7338,
+    "theorems": 5877
+   },
+   "AbelianVarieties": {
+    "all": 4046,
+    "theorems": 3371
+   },
+   "AlgebraicGeometry": {
+    "all": 3580,
+    "theorems": 2954
+   },
+   "AnabelianGeometry": {
+    "all": 26256,
+    "theorems": 21399
+   },
+   "ArtinConjecture": {
+    "all": 41138,
+    "theorems": 34600
+   },
+   "AutomorphicForms": {
+    "all": 5203,
+    "theorems": 4511
+   },
+   "ForMathlib": {
+    "all": 476,
+    "theorems": 403
+   },
+   "Functoriality": {
+    "all": 19103,
+    "theorems": 16660
+   },
+   "GaussianModel": {
+    "all": 53306,
+    "theorems": 41604
+   },
+   "Motives": {
+    "all": 818,
+    "theorems": 709
+   },
+   "PCurvature": {
+    "all": 622,
+    "theorems": 562
+   },
+   "PadicHodgeTheory": {
+    "all": 177,
+    "theorems": 163
+   },
+   "Reciprocity": {
+    "all": 5484,
+    "theorems": 4546
+   },
+   "Results": {
+    "all": 17,
+    "theorems": 15
+   },
+   "ZilberPink": {
+    "all": 99,
+    "theorems": 91
+   },
+   "library": {
+    "all": 9814,
+    "theorems": 8252
+   },
+   "several": {
+    "all": 15,
+    "theorems": 13
+   },
+   "unplaced": {
+    "all": 1389,
+    "theorems": 1082
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 6357,
+    "theorems": 5244
+   },
+   "AbelianVarieties": {
+    "all": 3204,
+    "theorems": 2673
+   },
+   "AlgebraicGeometry": {
+    "all": 4028,
+    "theorems": 3373
+   },
+   "AnabelianGeometry": {
+    "all": 27498,
+    "theorems": 23078
+   },
+   "ArtinConjecture": {
+    "all": 38236,
+    "theorems": 32219
+   },
+   "AutomorphicForms": {
+    "all": 4293,
+    "theorems": 3816
+   },
+   "ForMathlib": {
+    "all": 497,
+    "theorems": 411
+   },
+   "Functoriality": {
+    "all": 13662,
+    "theorems": 12122
+   },
+   "GaussianModel": {
+    "all": 50274,
+    "theorems": 39180
+   },
+   "Motives": {
+    "all": 357,
+    "theorems": 322
+   },
+   "PCurvature": {
+    "all": 397,
+    "theorems": 352
+   },
+   "PadicHodgeTheory": {
+    "all": 136,
+    "theorems": 121
+   },
+   "Reciprocity": {
+    "all": 6227,
+    "theorems": 4823
+   },
+   "Results": {
+    "all": 5,
+    "theorems": 5
+   },
+   "ZilberPink": {
+    "all": 29,
+    "theorems": 22
+   },
+   "library": {
+    "all": 7887,
+    "theorems": 6644
+   },
+   "several": {
+    "all": 10,
+    "theorems": 9
+   },
+   "unplaced": {
+    "all": 1265,
+    "theorems": 956
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 6717,
+    "theorems": 5569
+   },
+   "AbelianVarieties": {
+    "all": 2325,
+    "theorems": 1989
+   },
+   "AlgebraicGeometry": {
+    "all": 3913,
+    "theorems": 3317
+   },
+   "AnabelianGeometry": {
+    "all": 25280,
+    "theorems": 21463
+   },
+   "ArtinConjecture": {
+    "all": 32778,
+    "theorems": 27540
+   },
+   "AutomorphicForms": {
+    "all": 3164,
+    "theorems": 2890
+   },
+   "ForMathlib": {
+    "all": 549,
+    "theorems": 484
+   },
+   "Functoriality": {
+    "all": 8477,
+    "theorems": 7712
+   },
+   "GaussianModel": {
+    "all": 44432,
+    "theorems": 34768
+   },
+   "Motives": {
+    "all": 131,
+    "theorems": 118
+   },
+   "PCurvature": {
+    "all": 244,
+    "theorems": 217
+   },
+   "PadicHodgeTheory": {
+    "all": 117,
+    "theorems": 115
+   },
+   "Reciprocity": {
+    "all": 7867,
+    "theorems": 6029
+   },
+   "Results": {
+    "all": 1,
+    "theorems": 1
+   },
+   "ZilberPink": {
+    "all": 6,
+    "theorems": 6
+   },
+   "library": {
+    "all": 6281,
+    "theorems": 5303
+   },
+   "several": {
+    "all": 9,
+    "theorems": 8
+   },
+   "unplaced": {
+    "all": 1473,
+    "theorems": 1155
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 4969,
+    "theorems": 4164
+   },
+   "AbelianVarieties": {
+    "all": 1618,
+    "theorems": 1414
+   },
+   "AlgebraicGeometry": {
+    "all": 3853,
+    "theorems": 3308
+   },
+   "AnabelianGeometry": {
+    "all": 21281,
+    "theorems": 18390
+   },
+   "ArtinConjecture": {
+    "all": 27502,
+    "theorems": 22886
+   },
+   "AutomorphicForms": {
+    "all": 2004,
+    "theorems": 1827
+   },
+   "ForMathlib": {
+    "all": 513,
+    "theorems": 449
+   },
+   "Functoriality": {
+    "all": 4936,
+    "theorems": 4374
+   },
+   "GaussianModel": {
+    "all": 36416,
+    "theorems": 28436
+   },
+   "Motives": {
+    "all": 61,
+    "theorems": 46
+   },
+   "PCurvature": {
+    "all": 114,
+    "theorems": 102
+   },
+   "PadicHodgeTheory": {
+    "all": 47,
+    "theorems": 43
+   },
+   "Reciprocity": {
+    "all": 10456,
+    "theorems": 8056
+   },
+   "ZilberPink": {
+    "all": 1,
+    "theorems": 1
+   },
+   "library": {
+    "all": 5092,
+    "theorems": 4376
+   },
+   "several": {
+    "all": 13,
+    "theorems": 11
+   },
+   "unplaced": {
+    "all": 1077,
+    "theorems": 839
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 3287,
+    "theorems": 2846
+   },
+   "AbelianVarieties": {
+    "all": 892,
+    "theorems": 810
+   },
+   "AlgebraicGeometry": {
+    "all": 3243,
+    "theorems": 2782
+   },
+   "AnabelianGeometry": {
+    "all": 15988,
+    "theorems": 13865
+   },
+   "ArtinConjecture": {
+    "all": 23350,
+    "theorems": 19211
+   },
+   "AutomorphicForms": {
+    "all": 1314,
+    "theorems": 1206
+   },
+   "ForMathlib": {
+    "all": 437,
+    "theorems": 374
+   },
+   "Functoriality": {
+    "all": 3356,
+    "theorems": 2880
+   },
+   "GaussianModel": {
+    "all": 29760,
+    "theorems": 23314
+   },
+   "Motives": {
+    "all": 34,
+    "theorems": 25
+   },
+   "PCurvature": {
+    "all": 51,
+    "theorems": 47
+   },
+   "PadicHodgeTheory": {
+    "all": 37,
+    "theorems": 36
+   },
+   "Reciprocity": {
+    "all": 14540,
+    "theorems": 11472
+   },
+   "library": {
+    "all": 3916,
+    "theorems": 3303
+   },
+   "several": {
+    "all": 9,
+    "theorems": 8
+   },
+   "unplaced": {
+    "all": 1075,
+    "theorems": 829
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 2625,
+    "theorems": 2278
+   },
+   "AbelianVarieties": {
+    "all": 443,
+    "theorems": 371
+   },
+   "AlgebraicGeometry": {
+    "all": 3169,
+    "theorems": 2699
+   },
+   "AnabelianGeometry": {
+    "all": 11668,
+    "theorems": 9997
+   },
+   "ArtinConjecture": {
+    "all": 20330,
+    "theorems": 16821
+   },
+   "AutomorphicForms": {
+    "all": 693,
+    "theorems": 606
+   },
+   "ForMathlib": {
+    "all": 371,
+    "theorems": 331
+   },
+   "Functoriality": {
+    "all": 3543,
+    "theorems": 2854
+   },
+   "GaussianModel": {
+    "all": 23459,
+    "theorems": 18440
+   },
+   "Motives": {
+    "all": 20,
+    "theorems": 15
+   },
+   "PCurvature": {
+    "all": 40,
+    "theorems": 37
+   },
+   "PadicHodgeTheory": {
+    "all": 12,
+    "theorems": 11
+   },
+   "Reciprocity": {
+    "all": 19842,
+    "theorems": 15970
+   },
+   "library": {
+    "all": 3115,
+    "theorems": 2637
+   },
+   "several": {
+    "all": 5,
+    "theorems": 5
+   },
+   "unplaced": {
+    "all": 1103,
+    "theorems": 854
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 2163,
+    "theorems": 1874
+   },
+   "AbelianVarieties": {
+    "all": 274,
+    "theorems": 246
+   },
+   "AlgebraicGeometry": {
+    "all": 3234,
+    "theorems": 2686
+   },
+   "AnabelianGeometry": {
+    "all": 8239,
+    "theorems": 7101
+   },
+   "ArtinConjecture": {
+    "all": 17649,
+    "theorems": 14548
+   },
+   "AutomorphicForms": {
+    "all": 520,
+    "theorems": 459
+   },
+   "ForMathlib": {
+    "all": 345,
+    "theorems": 300
+   },
+   "Functoriality": {
+    "all": 3814,
+    "theorems": 3196
+   },
+   "GaussianModel": {
+    "all": 17299,
+    "theorems": 13617
+   },
+   "Motives": {
+    "all": 16,
+    "theorems": 11
+   },
+   "PCurvature": {
+    "all": 12,
+    "theorems": 12
+   },
+   "PadicHodgeTheory": {
+    "all": 3,
+    "theorems": 3
+   },
+   "Reciprocity": {
+    "all": 23380,
+    "theorems": 19073
+   },
+   "library": {
+    "all": 2484,
+    "theorems": 2087
+   },
+   "several": {
+    "all": 2,
+    "theorems": 2
+   },
+   "unplaced": {
+    "all": 996,
+    "theorems": 779
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 1758,
+    "theorems": 1534
+   },
+   "AbelianVarieties": {
+    "all": 123,
+    "theorems": 109
+   },
+   "AlgebraicGeometry": {
+    "all": 3244,
+    "theorems": 2703
+   },
+   "AnabelianGeometry": {
+    "all": 6116,
+    "theorems": 5250
+   },
+   "ArtinConjecture": {
+    "all": 15177,
+    "theorems": 12623
+   },
+   "AutomorphicForms": {
+    "all": 340,
+    "theorems": 305
+   },
+   "ForMathlib": {
+    "all": 291,
+    "theorems": 245
+   },
+   "Functoriality": {
+    "all": 4035,
+    "theorems": 3572
+   },
+   "GaussianModel": {
+    "all": 12841,
+    "theorems": 10287
+   },
+   "Motives": {
+    "all": 3,
+    "theorems": 2
+   },
+   "PCurvature": {
+    "all": 2,
+    "theorems": 2
+   },
+   "PadicHodgeTheory": {
+    "all": 2,
+    "theorems": 2
+   },
+   "Reciprocity": {
+    "all": 23952,
+    "theorems": 19962
+   },
+   "library": {
+    "all": 1924,
+    "theorems": 1639
+   },
+   "unplaced": {
+    "all": 937,
+    "theorems": 741
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 1562,
+    "theorems": 1360
+   },
+   "AbelianVarieties": {
+    "all": 44,
+    "theorems": 42
+   },
+   "AlgebraicGeometry": {
+    "all": 2902,
+    "theorems": 2433
+   },
+   "AnabelianGeometry": {
+    "all": 4818,
+    "theorems": 4092
+   },
+   "ArtinConjecture": {
+    "all": 12960,
+    "theorems": 10839
+   },
+   "AutomorphicForms": {
+    "all": 204,
+    "theorems": 184
+   },
+   "ForMathlib": {
+    "all": 349,
+    "theorems": 292
+   },
+   "Functoriality": {
+    "all": 3470,
+    "theorems": 2961
+   },
+   "GaussianModel": {
+    "all": 8848,
+    "theorems": 7053
+   },
+   "Motives": {
+    "all": 1,
+    "theorems": 0
+   },
+   "PadicHodgeTheory": {
+    "all": 19,
+    "theorems": 19
+   },
+   "Reciprocity": {
+    "all": 21948,
+    "theorems": 18848
+   },
+   "library": {
+    "all": 1644,
+    "theorems": 1358
+   },
+   "several": {
+    "all": 1,
+    "theorems": 1
+   },
+   "unplaced": {
+    "all": 744,
+    "theorems": 601
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 1314,
+    "theorems": 1121
+   },
+   "AbelianVarieties": {
+    "all": 22,
+    "theorems": 22
+   },
+   "AlgebraicGeometry": {
+    "all": 2616,
+    "theorems": 2190
+   },
+   "AnabelianGeometry": {
+    "all": 3815,
+    "theorems": 3201
+   },
+   "ArtinConjecture": {
+    "all": 10131,
+    "theorems": 8518
+   },
+   "AutomorphicForms": {
+    "all": 99,
+    "theorems": 86
+   },
+   "ForMathlib": {
+    "all": 502,
+    "theorems": 454
+   },
+   "Functoriality": {
+    "all": 3112,
+    "theorems": 2584
+   },
+   "GaussianModel": {
+    "all": 5773,
+    "theorems": 4688
+   },
+   "PadicHodgeTheory": {
+    "all": 4,
+    "theorems": 4
+   },
+   "Reciprocity": {
+    "all": 15981,
+    "theorems": 14145
+   },
+   "library": {
+    "all": 1449,
+    "theorems": 1204
+   },
+   "unplaced": {
+    "all": 634,
+    "theorems": 511
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 1136,
+    "theorems": 980
+   },
+   "AbelianVarieties": {
+    "all": 19,
+    "theorems": 16
+   },
+   "AlgebraicGeometry": {
+    "all": 2221,
+    "theorems": 1864
+   },
+   "AnabelianGeometry": {
+    "all": 3153,
+    "theorems": 2605
+   },
+   "ArtinConjecture": {
+    "all": 7589,
+    "theorems": 6388
+   },
+   "AutomorphicForms": {
+    "all": 46,
+    "theorems": 38
+   },
+   "ForMathlib": {
+    "all": 275,
+    "theorems": 242
+   },
+   "Functoriality": {
+    "all": 3574,
+    "theorems": 2813
+   },
+   "GaussianModel": {
+    "all": 3514,
+    "theorems": 2779
+   },
+   "PadicHodgeTheory": {
+    "all": 10,
+    "theorems": 8
+   },
+   "Reciprocity": {
+    "all": 10688,
+    "theorems": 9685
+   },
+   "library": {
+    "all": 1033,
+    "theorems": 889
+   },
+   "several": {
+    "all": 1,
+    "theorems": 1
+   },
+   "unplaced": {
+    "all": 544,
+    "theorems": 449
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 825,
+    "theorems": 721
+   },
+   "AbelianVarieties": {
+    "all": 10,
+    "theorems": 8
+   },
+   "AlgebraicGeometry": {
+    "all": 1954,
+    "theorems": 1604
+   },
+   "AnabelianGeometry": {
+    "all": 2966,
+    "theorems": 2497
+   },
+   "ArtinConjecture": {
+    "all": 5779,
+    "theorems": 4882
+   },
+   "AutomorphicForms": {
+    "all": 58,
+    "theorems": 52
+   },
+   "ForMathlib": {
+    "all": 164,
+    "theorems": 137
+   },
+   "Functoriality": {
+    "all": 4578,
+    "theorems": 3566
+   },
+   "GaussianModel": {
+    "all": 2340,
+    "theorems": 1861
+   },
+   "PadicHodgeTheory": {
+    "all": 18,
+    "theorems": 18
+   },
+   "Reciprocity": {
+    "all": 6060,
+    "theorems": 5416
+   },
+   "library": {
+    "all": 884,
+    "theorems": 763
+   },
+   "unplaced": {
+    "all": 397,
+    "theorems": 332
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 606,
+    "theorems": 509
+   },
+   "AbelianVarieties": {
+    "all": 12,
+    "theorems": 10
+   },
+   "AlgebraicGeometry": {
+    "all": 1551,
+    "theorems": 1293
+   },
+   "AnabelianGeometry": {
+    "all": 2612,
+    "theorems": 2313
+   },
+   "ArtinConjecture": {
+    "all": 4413,
+    "theorems": 3663
+   },
+   "AutomorphicForms": {
+    "all": 27,
+    "theorems": 25
+   },
+   "ForMathlib": {
+    "all": 135,
+    "theorems": 115
+   },
+   "Functoriality": {
+    "all": 5569,
+    "theorems": 4375
+   },
+   "GaussianModel": {
+    "all": 1462,
+    "theorems": 1181
+   },
+   "PadicHodgeTheory": {
+    "all": 4,
+    "theorems": 4
+   },
+   "Reciprocity": {
+    "all": 3623,
+    "theorems": 3234
+   },
+   "library": {
+    "all": 621,
+    "theorems": 525
+   },
+   "several": {
+    "all": 1,
+    "theorems": 1
+   },
+   "unplaced": {
+    "all": 386,
+    "theorems": 309
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 603,
+    "theorems": 531
+   },
+   "AbelianVarieties": {
+    "all": 13,
+    "theorems": 10
+   },
+   "AlgebraicGeometry": {
+    "all": 1202,
+    "theorems": 999
+   },
+   "AnabelianGeometry": {
+    "all": 1753,
+    "theorems": 1562
+   },
+   "ArtinConjecture": {
+    "all": 3265,
+    "theorems": 2725
+   },
+   "AutomorphicForms": {
+    "all": 16,
+    "theorems": 15
+   },
+   "ForMathlib": {
+    "all": 110,
+    "theorems": 103
+   },
+   "Functoriality": {
+    "all": 5966,
+    "theorems": 4941
+   },
+   "GaussianModel": {
+    "all": 824,
+    "theorems": 649
+   },
+   "PadicHodgeTheory": {
+    "all": 6,
+    "theorems": 5
+   },
+   "Reciprocity": {
+    "all": 2032,
+    "theorems": 1798
+   },
+   "library": {
+    "all": 458,
+    "theorems": 406
+   },
+   "several": {
+    "all": 9,
+    "theorems": 9
+   },
+   "unplaced": {
+    "all": 289,
+    "theorems": 249
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 499,
+    "theorems": 459
+   },
+   "AbelianVarieties": {
+    "all": 11,
+    "theorems": 8
+   },
+   "AlgebraicGeometry": {
+    "all": 1068,
+    "theorems": 864
+   },
+   "AnabelianGeometry": {
+    "all": 967,
+    "theorems": 879
+   },
+   "ArtinConjecture": {
+    "all": 2286,
+    "theorems": 1907
+   },
+   "ForMathlib": {
+    "all": 128,
+    "theorems": 110
+   },
+   "Functoriality": {
+    "all": 6349,
+    "theorems": 5230
+   },
+   "GaussianModel": {
+    "all": 611,
+    "theorems": 508
+   },
+   "PadicHodgeTheory": {
+    "all": 6,
+    "theorems": 6
+   },
+   "Reciprocity": {
+    "all": 1458,
+    "theorems": 1245
+   },
+   "library": {
+    "all": 421,
+    "theorems": 347
+   },
+   "several": {
+    "all": 6,
+    "theorems": 6
+   },
+   "unplaced": {
+    "all": 205,
+    "theorems": 174
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 296,
+    "theorems": 279
+   },
+   "AbelianVarieties": {
+    "all": 5,
+    "theorems": 5
+   },
+   "AlgebraicGeometry": {
+    "all": 981,
+    "theorems": 771
+   },
+   "AnabelianGeometry": {
+    "all": 647,
+    "theorems": 573
+   },
+   "ArtinConjecture": {
+    "all": 1548,
+    "theorems": 1333
+   },
+   "ForMathlib": {
+    "all": 94,
+    "theorems": 89
+   },
+   "Functoriality": {
+    "all": 6145,
+    "theorems": 5182
+   },
+   "GaussianModel": {
+    "all": 389,
+    "theorems": 295
+   },
+   "PadicHodgeTheory": {
+    "all": 8,
+    "theorems": 8
+   },
+   "Reciprocity": {
+    "all": 1061,
+    "theorems": 955
+   },
+   "library": {
+    "all": 302,
+    "theorems": 249
+   },
+   "unplaced": {
+    "all": 235,
+    "theorems": 192
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 156,
+    "theorems": 140
+   },
+   "AbelianVarieties": {
+    "all": 3,
+    "theorems": 3
+   },
+   "AlgebraicGeometry": {
+    "all": 945,
+    "theorems": 770
+   },
+   "AnabelianGeometry": {
+    "all": 313,
+    "theorems": 295
+   },
+   "ArtinConjecture": {
+    "all": 1211,
+    "theorems": 1058
+   },
+   "ForMathlib": {
+    "all": 45,
+    "theorems": 45
+   },
+   "Functoriality": {
+    "all": 5282,
+    "theorems": 4497
+   },
+   "GaussianModel": {
+    "all": 353,
+    "theorems": 266
+   },
+   "PadicHodgeTheory": {
+    "all": 4,
+    "theorems": 4
+   },
+   "Reciprocity": {
+    "all": 488,
+    "theorems": 447
+   },
+   "library": {
+    "all": 217,
+    "theorems": 176
+   },
+   "unplaced": {
+    "all": 207,
+    "theorems": 179
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 104,
+    "theorems": 96
+   },
+   "AlgebraicGeometry": {
+    "all": 808,
+    "theorems": 696
+   },
+   "AnabelianGeometry": {
+    "all": 167,
+    "theorems": 156
+   },
+   "ArtinConjecture": {
+    "all": 774,
+    "theorems": 660
+   },
+   "ForMathlib": {
+    "all": 11,
+    "theorems": 9
+   },
+   "Functoriality": {
+    "all": 3777,
+    "theorems": 3328
+   },
+   "GaussianModel": {
+    "all": 246,
+    "theorems": 215
+   },
+   "Reciprocity": {
+    "all": 187,
+    "theorems": 178
+   },
+   "library": {
+    "all": 167,
+    "theorems": 147
+   },
+   "unplaced": {
+    "all": 130,
+    "theorems": 115
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 99,
+    "theorems": 92
+   },
+   "AlgebraicGeometry": {
+    "all": 766,
+    "theorems": 630
+   },
+   "AnabelianGeometry": {
+    "all": 86,
+    "theorems": 82
+   },
+   "ArtinConjecture": {
+    "all": 547,
+    "theorems": 448
+   },
+   "ForMathlib": {
+    "all": 14,
+    "theorems": 11
+   },
+   "Functoriality": {
+    "all": 2555,
+    "theorems": 2276
+   },
+   "GaussianModel": {
+    "all": 164,
+    "theorems": 121
+   },
+   "Reciprocity": {
+    "all": 47,
+    "theorems": 43
+   },
+   "library": {
+    "all": 91,
+    "theorems": 85
+   },
+   "unplaced": {
+    "all": 55,
+    "theorems": 49
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 71,
+    "theorems": 67
+   },
+   "AlgebraicGeometry": {
+    "all": 636,
+    "theorems": 531
+   },
+   "AnabelianGeometry": {
+    "all": 20,
+    "theorems": 17
+   },
+   "ArtinConjecture": {
+    "all": 348,
+    "theorems": 288
+   },
+   "ForMathlib": {
+    "all": 5,
+    "theorems": 4
+   },
+   "Functoriality": {
+    "all": 1567,
+    "theorems": 1391
+   },
+   "GaussianModel": {
+    "all": 116,
+    "theorems": 91
+   },
+   "Reciprocity": {
+    "all": 45,
+    "theorems": 45
+   },
+   "library": {
+    "all": 78,
+    "theorems": 69
+   },
+   "unplaced": {
+    "all": 48,
+    "theorems": 43
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 69,
+    "theorems": 55
+   },
+   "AlgebraicGeometry": {
+    "all": 493,
+    "theorems": 402
+   },
+   "ArtinConjecture": {
+    "all": 169,
+    "theorems": 149
+   },
+   "ForMathlib": {
+    "all": 12,
+    "theorems": 10
+   },
+   "Functoriality": {
+    "all": 1168,
+    "theorems": 989
+   },
+   "GaussianModel": {
+    "all": 91,
+    "theorems": 74
+   },
+   "Reciprocity": {
+    "all": 2,
+    "theorems": 2
+   },
+   "library": {
+    "all": 51,
+    "theorems": 43
+   },
+   "unplaced": {
+    "all": 52,
+    "theorems": 40
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 63,
+    "theorems": 54
+   },
+   "AlgebraicGeometry": {
+    "all": 373,
+    "theorems": 296
+   },
+   "ArtinConjecture": {
+    "all": 71,
+    "theorems": 65
+   },
+   "ForMathlib": {
+    "all": 5,
+    "theorems": 4
+   },
+   "Functoriality": {
+    "all": 811,
+    "theorems": 733
+   },
+   "GaussianModel": {
+    "all": 51,
+    "theorems": 42
+   },
+   "library": {
+    "all": 28,
+    "theorems": 24
+   },
+   "unplaced": {
+    "all": 49,
+    "theorems": 38
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 71,
+    "theorems": 66
+   },
+   "AlgebraicGeometry": {
+    "all": 328,
+    "theorems": 274
+   },
+   "ArtinConjecture": {
+    "all": 45,
+    "theorems": 42
+   },
+   "Functoriality": {
+    "all": 321,
+    "theorems": 296
+   },
+   "GaussianModel": {
+    "all": 11,
+    "theorems": 10
+   },
+   "library": {
+    "all": 25,
+    "theorems": 24
+   },
+   "unplaced": {
+    "all": 17,
+    "theorems": 17
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 84,
+    "theorems": 70
+   },
+   "AlgebraicGeometry": {
+    "all": 248,
+    "theorems": 200
+   },
+   "ArtinConjecture": {
+    "all": 33,
+    "theorems": 32
+   },
+   "Functoriality": {
+    "all": 104,
+    "theorems": 98
+   },
+   "GaussianModel": {
+    "all": 1,
+    "theorems": 1
+   },
+   "library": {
+    "all": 16,
+    "theorems": 12
+   },
+   "unplaced": {
+    "all": 11,
+    "theorems": 9
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 74,
+    "theorems": 64
+   },
+   "AlgebraicGeometry": {
+    "all": 156,
+    "theorems": 128
+   },
+   "ArtinConjecture": {
+    "all": 26,
+    "theorems": 25
+   },
+   "Functoriality": {
+    "all": 28,
+    "theorems": 26
+   },
+   "library": {
+    "all": 24,
+    "theorems": 23
+   },
+   "unplaced": {
+    "all": 63,
+    "theorems": 52
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 31,
+    "theorems": 28
+   },
+   "AlgebraicGeometry": {
+    "all": 123,
+    "theorems": 106
+   },
+   "ArtinConjecture": {
+    "all": 7,
+    "theorems": 6
+   },
+   "Functoriality": {
+    "all": 4,
+    "theorems": 4
+   },
+   "library": {
+    "all": 13,
+    "theorems": 13
+   },
+   "unplaced": {
+    "all": 9,
+    "theorems": 8
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 10,
+    "theorems": 10
+   },
+   "AlgebraicGeometry": {
+    "all": 77,
+    "theorems": 72
+   },
+   "ArtinConjecture": {
+    "all": 2,
+    "theorems": 2
+   },
+   "library": {
+    "all": 4,
+    "theorems": 4
+   },
+   "unplaced": {
+    "all": 7,
+    "theorems": 5
+   }
+  },
+  {
+   "AbcConjecture": {
+    "all": 2,
+    "theorems": 2
+   },
+   "AlgebraicGeometry": {
+    "all": 37,
+    "theorems": 34
+   },
+   "library": {
+    "all": 1,
+    "theorems": 1
+   },
+   "unplaced": {
+    "all": 1,
+    "theorems": 1
+   }
+  },
+  {
+   "AlgebraicGeometry": {
+    "all": 17,
+    "theorems": 16
+   },
+   "library": {
+    "all": 5,
+    "theorems": 5
+   }
+  },
+  {
+   "AlgebraicGeometry": {
+    "all": 18,
+    "theorems": 14
+   },
+   "library": {
+    "all": 3,
+    "theorems": 3
+   }
+  },
+  {
+   "AlgebraicGeometry": {
+    "all": 6,
+    "theorems": 6
+   },
+   "library": {
+    "all": 1,
+    "theorems": 1
+   }
+  },
+  {
+   "library": {
+    "all": 1,
+    "theorems": 1
+   }
+  },
+  {
+   "library": {
+    "all": 4,
+    "theorems": 4
+   }
+  },
+  {
+   "library": {
+    "all": 6,
+    "theorems": 6
+   }
+  },
+  {
+   "library": {
+    "all": 1,
+    "theorems": 1
+   }
+  },
+  {
+   "library": {
+    "all": 1,
+    "theorems": 1
+   }
+  }
+ ],
+ "declared_at": "9924a353b78b2920c20fdf585ae0e302d6206451",
+ "depth": 48,
+ "export": {
+  "counts": {
+   "declarations": 2375809,
+   "expressions": 1691763039,
+   "expressions_walked": 4391810808,
+   "lines": 1714615667,
+   "names": 20514150,
+   "records": 2314919,
+   "references": 247990667,
+   "summaries": 26321504
+  },
+  "library_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "page_updated": "2026-12-29 15:31 UTC",
+  "sha256": {
+   "compressed": "257599ce1ff67123c6f83d8e811325f8a4a8e78fc0b979e37ea6f631adcb9594",
+   "uncompressed": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7"
+  },
+  "url": "https://math.mit.edu/~drew/gln/exports/Results-solution.ndjson.zst"
+ },
+ "marks": {
+  "AbelianMotives.BaseExistence₄.exists_zoned_saturated_hasCurve_spread": {
+   "distance": 3,
+   "kind": "thm",
+   "sector": "Motives",
+   "where": "Motives/AbelianVarieties/BaseExistence/ExtensionWithZones.lean"
+  },
+  "AbelianMotives.BaseExistence₄.ord_eq_base": {
+   "distance": 5,
+   "kind": "thm",
+   "sector": "Motives",
+   "where": "Motives/AbelianVarieties/BaseExistence/ClosedOrbits.lean"
+  },
+  "AbelianMotives.BaseExistence₄.spread_of_periods": {
+   "distance": 4,
+   "kind": "thm",
+   "sector": "Motives",
+   "where": "Motives/AbelianVarieties/BaseExistence/ClosedOrbits.lean"
+  },
+  "AbelianMotives.base_exists": {
+   "distance": 2,
+   "kind": "thm",
+   "sector": "Motives",
+   "where": "Motives/AbelianVarieties/BaseExistence/Main.lean"
+  },
+  "AbelianMotives.shtukas": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Motives",
+   "where": "Motives/AbelianVarieties/ClassicalResults/Assembly/MainTheorems/Shtukas.lean"
+  },
+  "ArthurParameters.Cut.goodAveraging": {
+   "distance": 2,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Degeneration/Orbifold/SquareAveraging.lean"
+  },
+  "ArthurParameters.Tower.Match.Uniform.exists_cube": {
+   "distance": 11,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/Matching/UniformLinks.lean"
+  },
+  "ArthurParameters.Tower.Match.Uniform.exists_line": {
+   "distance": 12,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/Matching/UniformLinks.lean"
+  },
+  "ArthurParameters.Tower.Match.Uniform.exists_linked": {
+   "distance": 10,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/Matching/UniformLinks.lean"
+  },
+  "ArthurParameters.Tower.Match.Uniform.exists_matching": {
+   "distance": 14,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/Matching/UniformLinks.lean"
+  },
+  "ArthurParameters.Tower.Match.Uniform.exists_step": {
+   "distance": 13,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/Matching/UniformLinks.lean"
+  },
+  "ArthurParameters.Tower.Match.Uniform.pigeonhole": {
+   "distance": 15,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/Matching/UniformLinks.lean"
+  },
+  "ArthurParameters.Tower.Match.exists_links": {
+   "distance": 9,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/Matching/Links.lean"
+  },
+  "ArthurParameters.Tower.Match.exists_parts": {
+   "distance": 8,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/Matching/ArcCount.lean"
+  },
+  "ArthurParameters.Tower.exists_near": {
+   "distance": 6,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/NearFibres.lean"
+  },
+  "ArthurParameters.Tower.matches'": {
+   "distance": 7,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/Matching/Main.lean"
+  },
+  "ArthurParameters.Tower.nearFibres": {
+   "distance": 3,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/Main.lean"
+  },
+  "ArthurParameters.Tower.nearFibres'": {
+   "distance": 4,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/Main.lean"
+  },
+  "ArthurParameters.Tower.nearFibres_of": {
+   "distance": 5,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Tower/NearFibres.lean"
+  },
+  "ArthurParameters.generic_tempered_of_iwahori_fixed": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Ramified/Main.lean"
+  },
+  "ArthurParameters.ramanujan_conjecture_arthur_form": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/ArthurParameters/Main.lean"
+  },
+  "ArtinAllFields.EF.heads": {
+   "distance": 4,
+   "kind": "thm",
+   "sector": "ArtinConjecture",
+   "where": "ArtinConjecture/AllFields/EveryField/Main.lean"
+  },
+  "ArtinAllFields.EF.main_theorems_of_automorphyLifting_input": {
+   "distance": 5,
+   "kind": "thm",
+   "sector": "ArtinConjecture",
+   "where": "ArtinConjecture/AllFields/EveryField/Assembly.lean"
+  },
+  "ArtinSoluble.L.BerkovichSpaces.IteratedIntegrals.IsIntegral.hasVectors": {
+   "distance": 21,
+   "kind": "thm",
+   "sector": "ArtinConjecture",
+   "where": "ArtinConjecture/SolubleLayers/LinearMethod/PerfectoidPolydiscs/IteratedIntegrals/HolomorphicVectors.lean"
+  },
+  "ArtinSoluble.L.BerkovichSpaces.IteratedIntegrals.exists_hasVectors": {
+   "distance": 20,
+   "kind": "thm",
+   "sector": "ArtinConjecture",
+   "where": "ArtinConjecture/SolubleLayers/LinearMethod/PerfectoidPolydiscs/IteratedIntegrals/Main.lean"
+  },
+  "ArtinSoluble.L.BerkovichSpaces.IteratedIntegrals.exists_integrand_blocks": {
+   "distance": 22,
+   "kind": "thm",
+   "sector": "ArtinConjecture",
+   "where": "ArtinConjecture/SolubleLayers/LinearMethod/PerfectoidPolydiscs/IteratedIntegrals/Blocks.lean"
+  },
+  "ArtinSoluble.L.BerkovichSpaces.exists_frame_interpolates": {
+   "distance": 19,
+   "kind": "thm",
+   "sector": "ArtinConjecture",
+   "where": "ArtinConjecture/SolubleLayers/LinearMethod/PerfectoidPolydiscs/DistinctLegs.lean"
+  },
+  "ArtinSoluble.L.BerkovichSpaces.exists_multivector": {
+   "distance": 18,
+   "kind": "thm",
+   "sector": "ArtinConjecture",
+   "where": "ArtinConjecture/SolubleLayers/LinearMethod/PerfectoidPolydiscs/MultivectorExistence.lean"
+  },
+  "ArtinSoluble.L.Multivectors.exists_local": {
+   "distance": 17,
+   "kind": "thm",
+   "sector": "ArtinConjecture",
+   "where": "ArtinConjecture/SolubleLayers/LinearMethod/Multivectors/Construction/LocalCompatibility.lean"
+  },
+  "ArtinSoluble.L.middleAt": {
+   "distance": 7,
+   "kind": "thm",
+   "sector": "ArtinConjecture",
+   "where": "ArtinConjecture/SolubleLayers/Complements/LinearMethod/Assembly.lean"
+  },
+  "Collection.Top.abelianVarieties": {
+   "distance": 2,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RankTwo/CombinedTheorems.lean"
+  },
+  "Collection.Top.langlandsGroup": {
+   "distance": 2,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RankTwo/CombinedTheorems.lean"
+  },
+  "Collection.Top.reciprocity": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RankTwo/CombinedTheorems.lean"
+  },
+  "Collection.Top.transfers": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RankTwo/CombinedTheorems.lean"
+  },
+  "ENNReal.Lp_add_le": {
+   "distance": 7,
+   "kind": "thm",
+   "sector": "library",
+   "where": null
+  },
+  "FontaineMazurTheory.Local.Periods.Range.exists_semistable": {
+   "distance": 6,
+   "kind": "thm",
+   "sector": "Reciprocity",
+   "where": "Reciprocity/FontaineMazur/Local/Periods/HodgeTateRange/Semistable.lean"
+  },
+  "FormsAsCovers.Graph.Base.exists_imitation": {
+   "distance": 8,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/FormsAsCovers/ShtukaGraph/RankOneUnits/AnomaliesEqualLegs.lean"
+  },
+  "FormsAsCovers.Graph.Base.exists_zeros_prime": {
+   "distance": 7,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/FormsAsCovers/ShtukaGraph/RankOneUnits/OrdinaryPrimesClosedOrbits.lean"
+  },
+  "FormsAsCovers.Graph.Base.frequently_nearAt": {
+   "distance": 9,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/FormsAsCovers/ShtukaGraph/RankOneUnits/AnomaliesEqualLegs.lean"
+  },
+  "FormsAsCovers.Graph.Base.isSteady_prime": {
+   "distance": 6,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/FormsAsCovers/ShtukaGraph/RankOneUnits/OrdinaryPrimesClosedOrbits.lean"
+  },
+  "GaussianFoundations.Galois.SubField.HasPackings.exists_isUniform": {
+   "distance": 9,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/MaassForms/RichFields/Stack.lean"
+  },
+  "GaussianFoundations.Galois.SubField.HasPackings.exists_label": {
+   "distance": 9,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/Foundations/Galois/Label/Haar.lean"
+  },
+  "GaussianFoundations.Points.Construction.Flat.Stages.Triple.identities": {
+   "distance": 8,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RationalPoints/Construction/BellInequality/GradedSheaves/MeanValue.lean"
+  },
+  "GaussianFoundations.Points.Construction.Poincare.Pair.Bell.identities": {
+   "distance": 9,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RationalPoints/Construction/Poincare/Main.lean"
+  },
+  "GaussianFoundations.Points.Construction.Poincare.Pair.exists_isDensity": {
+   "distance": 10,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RationalPoints/Construction/Poincare/QuadraticConstantTerm.lean"
+  },
+  "GaussianFoundations.Points.Construction.Poincare.exists_bounded_density": {
+   "distance": 12,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RationalPoints/Construction/Poincare/EventDensity.lean"
+  },
+  "GaussianFoundations.Points.Construction.Poincare.exists_density": {
+   "distance": 11,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RationalPoints/Construction/Poincare/EventDensity.lean"
+  },
+  "GaussianFoundations.Points.Construction.hasSource_of_link": {
+   "distance": 6,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RationalPoints/Construction/Main.lean"
+  },
+  "GaussianFoundations.Points.Construction.hasSource_of_scene": {
+   "distance": 5,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RationalPoints/Construction/Main.lean"
+  },
+  "GaussianFoundations.Points.Construction.theorem12_4": {
+   "distance": 4,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RationalPoints/Construction/Main.lean"
+  },
+  "GaussianFoundations.Points.Construction.zerosAreIsotropic": {
+   "distance": 3,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RationalPoints/Construction/Main.lean"
+  },
+  "GaussianFoundations.Points.main": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RationalPoints/Main.lean"
+  },
+  "GaussianFoundations.Points.zerosArePoints": {
+   "distance": 2,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/RationalPoints/Main.lean"
+  },
+  "Grand.FarHeight.hasCross": {
+   "distance": 10,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/AllRanks/Twisted/Main.lean"
+  },
+  "Grand.Sht.exists_units": {
+   "distance": 10,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/AllRanks/ModeratePlaces/NumberFieldShtukas.lean"
+  },
+  "Grand.Stage.exists_first": {
+   "distance": 9,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/AllRanks/Units/Main.lean"
+  },
+  "Grand.Stage.exists_lens": {
+   "distance": 8,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/AllRanks/Units/Main.lean"
+  },
+  "Grand.Twisted.Setting.isCross": {
+   "distance": 13,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/AllRanks/Twisted/Lang/DiagonalFactors.lean"
+  },
+  "Grand.Twisted.hasLang": {
+   "distance": 11,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/AllRanks/Twisted/Main.lean"
+  },
+  "Grand.Twisted.hasLang_of": {
+   "distance": 12,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/AllRanks/Twisted/Lang/Main.lean"
+  },
+  "Grand.hasFarUnits": {
+   "distance": 7,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/AllRanks/Units/Main.lean"
+  },
+  "MainClauses.AnabelianReciprocity.Tower.deRhamCriterion": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "AnabelianGeometry",
+   "where": "AnabelianGeometry/CoveringTowers/Forms/Conclusion.lean"
+  },
+  "MainClauses.ArithmeticGeometry.AbelianModularity.result": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/AbelianVarieties/Modularity/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.Eigen.glue": {
+   "distance": 2,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/AutomorphicForms/Eigenforms/Assembly.lean"
+  },
+  "MainClauses.ArithmeticGeometry.Eigen.result": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/AutomorphicForms/Eigenforms/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.Field.abelianVarieties": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/AbelianVarieties/AbstractNumberField/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.Joint.result": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/AutomorphicForms/JointSatoTate/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.Place.Join.compatibility": {
+   "distance": 2,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/AllFields/WeilDeligne/LocalGlobalCompatibility.lean"
+  },
+  "MainClauses.ArithmeticGeometry.Place.result": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/AllFields/WeilDeligne/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.Projector.result": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/Motives/Projectors/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.Ring.Monodromy.exists_fixes": {
+   "distance": 4,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/PadicHodgeTheory/PeriodRings/MonodromyTheorem.lean"
+  },
+  "MainClauses.ArithmeticGeometry.Ring.Monodromy.nonempty_frame": {
+   "distance": 3,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/PadicHodgeTheory/PeriodRings/MonodromyTheorem.lean"
+  },
+  "MainClauses.ArithmeticGeometry.Ring.functors": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/PadicHodgeTheory/PeriodRings/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.Ring.monodromy": {
+   "distance": 2,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/PadicHodgeTheory/PeriodRings/MonodromyTheorem.lean"
+  },
+  "MainClauses.ArithmeticGeometry.WeightMonodromyEveryPrime.result": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/GaloisRepresentations/WeightMonodromy/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.artin_correspondence_holds": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/GaloisRepresentations/Artin/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.cusp_form_definitions_comparison_holds": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/AutomorphicForms/CuspFormCorrespondence/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.galois_rep_definitions_comparison_holds": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/AutomorphicForms/CuspFormCorrespondence/GaloisMain.lean"
+  },
+  "MainClauses.ArithmeticGeometry.isobaricReciprocity": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/AutomorphicForms/IsobaricReciprocity/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.lGroups": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/GaloisRepresentations/LGroup/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.newforms": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/AutomorphicForms/Newforms/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.pairs": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/LFunctions/RankinSelberg/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.transfers_holds": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/AutomorphicForms/Transfer/Main.lean"
+  },
+  "MainClauses.ArithmeticGeometry.words": {
+   "distance": 2,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Clauses/Statements/Definitions/ChosenObjects.lean"
+  },
+  "NNReal.Lp_add_le": {
+   "distance": 8,
+   "kind": "thm",
+   "sector": "library",
+   "where": null
+  },
+  "PCurvatureTheory.Hull.Infinity.Graded.deep": {
+   "distance": 7,
+   "kind": "thm",
+   "sector": "PCurvature",
+   "where": "PCurvature/Hull/Infinity/Core.lean"
+  },
+  "PCurvatureTheory.Hull.Infinity.Graded.near": {
+   "distance": 5,
+   "kind": "thm",
+   "sector": "PCurvature",
+   "where": "PCurvature/Hull/Infinity/Main.lean"
+  },
+  "PCurvatureTheory.Hull.Infinity.Graded.of_descends": {
+   "distance": 6,
+   "kind": "thm",
+   "sector": "PCurvature",
+   "where": "PCurvature/Hull/Infinity/Transport.lean"
+  },
+  "PCurvatureTheory.Hull.Infinity.exists_typical": {
+   "distance": 8,
+   "kind": "thm",
+   "sector": "PCurvature",
+   "where": "PCurvature/Hull/Infinity/Atoms.lean"
+  },
+  "PCurvatureTheory.Hull.theoremK": {
+   "distance": 3,
+   "kind": "thm",
+   "sector": "PCurvature",
+   "where": "PCurvature/Hull/Main.lean"
+  },
+  "PCurvatureTheory.Hull.wordsOne": {
+   "distance": 4,
+   "kind": "thm",
+   "sector": "PCurvature",
+   "where": "PCurvature/Hull/Infinity/Main.lean"
+  },
+  "PCurvatureTheory.Units.grothendieck": {
+   "distance": 2,
+   "kind": "thm",
+   "sector": "PCurvature",
+   "where": "PCurvature/Conditional.lean"
+  },
+  "PCurvatureTheory.grothendieck": {
+   "distance": 1,
+   "kind": "thm",
+   "sector": "PCurvature",
+   "where": "PCurvature/Main.lean"
+  },
+  "PeriodRingTheory.exists_approx": {
+   "distance": 9,
+   "kind": "thm",
+   "sector": "PadicHodgeTheory",
+   "where": "PadicHodgeTheory/PeriodRings/LatticeSplitting.lean"
+  },
+  "PeriodRingTheory.exists_eigen": {
+   "distance": 11,
+   "kind": "thm",
+   "sector": "PadicHodgeTheory",
+   "where": "PadicHodgeTheory/PeriodRings/FrobeniusEigenbasis.lean"
+  },
+  "PeriodRingTheory.exists_eigen_lim": {
+   "distance": 10,
+   "kind": "thm",
+   "sector": "PadicHodgeTheory",
+   "where": "PadicHodgeTheory/PeriodRings/UltralimitLatticeEigenvectors.lean"
+  },
+  "PeriodRingTheory.exists_eigenbasis": {
+   "distance": 12,
+   "kind": "thm",
+   "sector": "PadicHodgeTheory",
+   "where": "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean"
+  },
+  "PeriodRingTheory.exists_split": {
+   "distance": 8,
+   "kind": "thm",
+   "sector": "PadicHodgeTheory",
+   "where": "PadicHodgeTheory/PeriodRings/LatticeSplitting.lean"
+  },
+  "PeriodRingTheory.plus_split": {
+   "distance": 7,
+   "kind": "thm",
+   "sector": "PadicHodgeTheory",
+   "where": "PadicHodgeTheory/PeriodRings/PeriodRingProperties.lean"
+  },
+  "PiLp.pseudoEmetricAux": {
+   "distance": 5,
+   "kind": "def",
+   "sector": "library",
+   "where": null
+  },
+  "PiLp.pseudoEmetricAux._proof_2": {
+   "distance": 6,
+   "kind": "thm",
+   "sector": "library",
+   "where": null
+  },
+  "QuaternionForms.Disc.exists_obeys": {
+   "distance": 7,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/QuaternionForms/Position/Charts.lean"
+  },
+  "QuaternionForms.Position.exists_calculus": {
+   "distance": 8,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/QuaternionForms/Position/Variety/Poisson.lean"
+  },
+  "QuaternionForms.Walls.IsMeasureOn.map": {
+   "distance": 12,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/QuaternionForms/Walls/Smooth/Measures.lean"
+  },
+  "RamanujanBound.Pigeon.exists_stack": {
+   "distance": 17,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/Ramanujan/Pigeonhole/HallSubspaces.lean"
+  },
+  "RamanujanBound.Pigeon.hallData": {
+   "distance": 17,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/Ramanujan/Pigeonhole/HallSubspaces.lean"
+  },
+  "RamanujanBound.Pigeon.hallData_of_flag": {
+   "distance": 18,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/Ramanujan/Pigeonhole/HallSubspaces.lean"
+  },
+  "RamanujanBound.Pigeon.means_of_perms": {
+   "distance": 18,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/Ramanujan/Pigeonhole/EqualRanks.lean"
+  },
+  "RamanujanBound.Pigeon.related": {
+   "distance": 16,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/Ramanujan/Pigeonhole/GeneralRanks.lean"
+  },
+  "RamanujanBound.Pigeon.related_equal": {
+   "distance": 17,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/Ramanujan/Pigeonhole/EqualRanks.lean"
+  },
+  "RamanujanBound.Pigeon.theorem_5_1": {
+   "distance": 19,
+   "kind": "thm",
+   "sector": "GaussianModel",
+   "where": "GaussianModel/Ramanujan/Pigeonhole/LetterMeans.lean"
+  },
+  "ReciprocityAllWeights.EtaleCohomologyOfVarieties.DeRhamComparison.BergerDeRhamPotSemistable.exists_isPeriods": {
+   "distance": 5,
+   "kind": "thm",
+   "sector": "Reciprocity",
+   "where": "Reciprocity/AllWeights/PadicHodgeTheory/DeRhamComparison/SemistablePeriodsQuotient.lean"
+  },
+  "ReciprocityAllWeights.MainTheorems₅.reciprocity": {
+   "distance": 2,
+   "kind": "thm",
+   "sector": "Reciprocity",
+   "where": "Reciprocity/AllWeights/Assembly/MainTheorems/Reciprocity.lean"
+  },
+  "ReciprocityAllWeights.exact": {
+   "distance": 3,
+   "kind": "thm",
+   "sector": "Reciprocity",
+   "where": "Reciprocity/AllWeights/AutomorphicForms/Transfers/Exact.lean"
+  },
+  "ReciprocityAllWeights.exactInductionAndTransfers_holds": {
+   "distance": 3,
+   "kind": "thm",
+   "sector": "Reciprocity",
+   "where": "Reciprocity/AllWeights/AutomorphicForms/Transfers/EveryField.lean"
+  },
+  "ReciprocityAllWeights.transfers": {
+   "distance": 2,
+   "kind": "thm",
+   "sector": "Reciprocity",
+   "where": "Reciprocity/AllWeights/AutomorphicForms/Transfers/Main.lean"
+  },
+  "Results.arithmetic_representations_de_rham": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.arthurForm": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Beyond.lean"
+  },
+  "Results.artin_type_implies_artin": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.automorphic_to_galois": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.automorphyOfMotives": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.base_change_induction_strong_artin": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.cusp_forms_are_covers": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.cusp_forms_equiv_irreducible_representations": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.eigenvalueOneQuarter": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.eigenvalue_one_quarter_implies_artin": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.functoriality_all_representations": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.galois_to_automorphic": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.genericTempered": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Beyond.lean"
+  },
+  "Results.grandRiemann": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.hasse_weil_smooth_proper": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.p_curvature_theorem": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.periodRings": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Definitions.lean"
+  },
+  "Results.points_are_zeros_definition": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Definitions.lean"
+  },
+  "Results.purity_and_riemann_hypothesis": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.ramanujan": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.ramanujan_selberg": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.riemannForMotives": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.riemann_hypothesis_automorphic_and_sato_tate": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.riemann_hypothesis_standard_and_pairs": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.section_conjecture_theorem": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.shtukas_definition": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Definitions.lean"
+  },
+  "Results.weight_monodromy_theorem": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.weights_zero_one_iff_abelian_varieties": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  },
+  "Results.words": {
+   "distance": 0,
+   "kind": "thm",
+   "sector": "Results",
+   "where": "Results/Main.lean"
+  }
+ },
+ "nearest": {
+  "arithmetic_representations_de_rham": {
+   "farthest": 60,
+   "farthest_nearest": 20,
+   "nearest_of": 22550,
+   "under": 1793072
+  },
+  "arthurForm": {
+   "farthest": 39,
+   "farthest_nearest": 23,
+   "nearest_of": 67956,
+   "under": 201001
+  },
+  "artin_type_implies_artin": {
+   "farthest": 60,
+   "farthest_nearest": 36,
+   "nearest_of": 122580,
+   "under": 1791703
+  },
+  "automorphic_to_galois": {
+   "farthest": 59,
+   "farthest_nearest": 43,
+   "nearest_of": 735770,
+   "under": 1790104
+  },
+  "automorphyOfMotives": {
+   "farthest": 61,
+   "farthest_nearest": 20,
+   "nearest_of": 8658,
+   "under": 1799173
+  },
+  "base_change_induction_strong_artin": {
+   "farthest": 59,
+   "farthest_nearest": 43,
+   "nearest_of": 68977,
+   "under": 1792136
+  },
+  "cusp_forms_are_covers": {
+   "farthest": 62,
+   "farthest_nearest": 39,
+   "nearest_of": 838201,
+   "under": 1769771
+  },
+  "cusp_forms_equiv_irreducible_representations": {
+   "farthest": 60,
+   "farthest_nearest": 39,
+   "nearest_of": 1090167,
+   "under": 1781017
+  },
+  "eigenvalueOneQuarter": {
+   "farthest": 61,
+   "farthest_nearest": 16,
+   "nearest_of": 2336,
+   "under": 1797407
+  },
+  "eigenvalue_one_quarter_implies_artin": {
+   "farthest": 60,
+   "farthest_nearest": 30,
+   "nearest_of": 48037,
+   "under": 1797044
+  },
+  "functoriality_all_representations": {
+   "farthest": 60,
+   "farthest_nearest": 36,
+   "nearest_of": 26873,
+   "under": 1783069
+  },
+  "galois_to_automorphic": {
+   "farthest": 60,
+   "farthest_nearest": 18,
+   "nearest_of": 23417,
+   "under": 1781347
+  },
+  "genericTempered": {
+   "farthest": 44,
+   "farthest_nearest": 23,
+   "nearest_of": 41891,
+   "under": 200818
+  },
+  "grandRiemann": {
+   "farthest": 60,
+   "farthest_nearest": 18,
+   "nearest_of": 3864,
+   "under": 1795809
+  },
+  "hasse_weil_smooth_proper": {
+   "farthest": 61,
+   "farthest_nearest": 27,
+   "nearest_of": 73643,
+   "under": 1794503
+  },
+  "p_curvature_theorem": {
+   "farthest": 37,
+   "farthest_nearest": 23,
+   "nearest_of": 30393,
+   "under": 218462
+  },
+  "periodRings": {
+   "farthest": 36,
+   "farthest_nearest": 18,
+   "nearest_of": 9216,
+   "under": 68723
+  },
+  "points_are_zeros_definition": {
+   "farthest": 32,
+   "farthest_nearest": 24,
+   "nearest_of": 40141,
+   "under": 166683
+  },
+  "purity_and_riemann_hypothesis": {
+   "farthest": 61,
+   "farthest_nearest": 36,
+   "nearest_of": 178963,
+   "under": 1778592
+  },
+  "ramanujan": {
+   "farthest": 60,
+   "farthest_nearest": 12,
+   "nearest_of": 2888,
+   "under": 1796314
+  },
+  "ramanujan_selberg": {
+   "farthest": 59,
+   "farthest_nearest": 43,
+   "nearest_of": 99512,
+   "under": 1796313
+  },
+  "riemannForMotives": {
+   "farthest": 61,
+   "farthest_nearest": 20,
+   "nearest_of": 10231,
+   "under": 1801041
+  },
+  "riemann_hypothesis_automorphic_and_sato_tate": {
+   "farthest": 60,
+   "farthest_nearest": 36,
+   "nearest_of": 119659,
+   "under": 1782125
+  },
+  "riemann_hypothesis_standard_and_pairs": {
+   "farthest": 59,
+   "farthest_nearest": 43,
+   "nearest_of": 80614,
+   "under": 1792136
+  },
+  "section_conjecture_theorem": {
+   "farthest": 50,
+   "farthest_nearest": 41,
+   "nearest_of": 471893,
+   "under": 2244514
+  },
+  "shtukas_definition": {
+   "farthest": 37,
+   "farthest_nearest": 23,
+   "nearest_of": 63867,
+   "under": 226619
+  },
+  "weight_monodromy_theorem": {
+   "farthest": 60,
+   "farthest_nearest": 29,
+   "nearest_of": 18782,
+   "under": 1792859
+  },
+  "weights_zero_one_iff_abelian_varieties": {
+   "farthest": 51,
+   "farthest_nearest": 48,
+   "nearest_of": 158629,
+   "under": 1873972
+  },
+  "words": {
+   "farthest": 59,
+   "farthest_nearest": 43,
+   "nearest_of": 276689,
+   "under": 1794039
+  }
+ },
+ "sectors": {
+  "AbcConjecture": 69954,
+  "AbelianVarieties": 37303,
+  "AlgebraicGeometry": 66249,
+  "AnabelianGeometry": 312251,
+  "ArtinConjecture": 385342,
+  "AutomorphicForms": 86789,
+  "ForMathlib": 8534,
+  "Functoriality": 278959,
+  "GaussianModel": 537089,
+  "Motives": 24926,
+  "PCurvature": 12544,
+  "PadicHodgeTheory": 4117,
+  "Reciprocity": 216887,
+  "Results": 26593,
+  "ZilberPink": 10157,
+  "library": 246702,
+  "several": 211,
+  "unplaced": 25077
+ },
+ "theorems": [
+  "words",
+  "cusp_forms_are_covers",
+  "ramanujan_selberg",
+  "riemann_hypothesis_standard_and_pairs",
+  "base_change_induction_strong_artin",
+  "purity_and_riemann_hypothesis",
+  "eigenvalue_one_quarter_implies_artin",
+  "cusp_forms_equiv_irreducible_representations",
+  "functoriality_all_representations",
+  "galois_to_automorphic",
+  "riemann_hypothesis_automorphic_and_sato_tate",
+  "automorphic_to_galois",
+  "arithmetic_representations_de_rham",
+  "weight_monodromy_theorem",
+  "artin_type_implies_artin",
+  "weights_zero_one_iff_abelian_varieties",
+  "hasse_weil_smooth_proper",
+  "section_conjecture_theorem",
+  "p_curvature_theorem",
+  "ramanujan",
+  "riemannForMotives",
+  "automorphyOfMotives",
+  "grandRiemann",
+  "eigenvalueOneQuarter",
+  "points_are_zeros_definition",
+  "shtukas_definition",
+  "periodRings",
+  "arthurForm",
+  "genericTempered"
+ ],
+ "under": {
+  "all": 2349684,
+  "by_kind": {
+   "axiom": 3,
+   "ctor": 31198,
+   "def": 389546,
+   "inductive": 29639,
+   "opaque": 229,
+   "quot": 4,
+   "recursor": 3614,
+   "thm": 1895451
+  },
+  "library": 246702,
+  "not_under": 26125,
+  "project": 2102982
+ }
+}

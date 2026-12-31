@@ -45,6 +45,8 @@ MATHLIB_COMMIT = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 BATTERIES_COMMIT = "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
 LEAN_COMMIT = "5045d0056413266e57c625dcd7c365b10e377c52"
 READINGS_SHA256 = "a20141e185a6f0919b25d328b920820afa59d34c9ac5aae9fd0d5fd7441a02a4"   # src/readings-checked.json, written by tools/check-readings.py from a second reading of T45 to T51
+TACTICS_SHA256 = "7019cfaaf888e8f712ab75e186f7aa9080736fcc40423c83709f90851691960f"    # src/lean-tactics.json, written by tools/lean-tactics/tactics.py
+DEPTH_SHA256 = "fe4fa09d0d55f8f7a955d5a26abf8bbbaeb0f8ba710bfef55818f9c07e1e7294"      # src/lean-depth.json, written by tools/lean-deps/depth.py
 
 ROOT = pathlib.Path(os.environ.get("GLN_CHECKOUT") or HERE.parents[2] / "gln").resolve()
 BLOB = f"https://github.com/{REPO}/blob/{GLN_COMMIT}/"
@@ -448,6 +450,81 @@ def load_library(g, gates):
             raise ValueError(f"src/lean-library.json counts {mine['all']} declarations of the library under {name}, "
                              f"{len(mine['direct'])} direct; src/lean-gates.json {L['all']} and {L['direct']}")
     return a
+
+
+def load_depth(g, traces):
+    """src/lean-depth.json, checked: its hash; its export and commit against lean-traces.json; its theorems against
+    the checkout's; what lies under each theorem against that theorem's trace; the names it marks against the
+    routes and chains of the traces, both ways; and its sectors against the tree's directories."""
+    raw = (HERE / "lean-depth.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != DEPTH_SHA256:
+        raise ValueError("src/lean-depth.json does not hash to DEPTH_SHA256: read what tools/lean-deps/depth.py "
+                         "changed, re-read T55, and update the pin")
+    a = json.loads(raw)
+    if a["export"] != traces["export"] or a["declared_at"] != GLN_COMMIT:
+        raise ValueError("src/lean-depth.json was read from another export or commit than src/lean-traces.json: "
+                         "rebuild it (tools/lean-deps/README.md)")
+    if a["theorems"] != [t.name for t in g.theorems] or sorted(a["nearest"]) != sorted(a["theorems"]):
+        raise ValueError("src/lean-depth.json lists other theorems than comparator.json")
+    off = {k: (v["under"], traces["traces"][k]["under"]["all"]) for k, v in a["nearest"].items()
+           if v["under"] != traces["traces"][k]["under"]["all"]}
+    if off:
+        raise ValueError(f"src/lean-depth.json and src/lean-traces.json count what lies under a theorem "
+                         f"differently: {off}")
+    drawn = {e["name"] for t in traces["traces"].values() for e in t["route"] + t["gates"]["chain"]}
+    if set(a["marks"]) != drawn:
+        raise ValueError("src/lean-depth.json marks other names than the routes and chains of src/lean-traces.json")
+    extra = set(a["sectors"]) - set(g.tree["areas"]) - {"library", "several", "unplaced"}
+    if extra or sum(a["sectors"].values()) != a["under"]["all"] or len(a["cells"]) != a["depth"] + 1:
+        raise ValueError(f"src/lean-depth.json: sectors {sorted(extra)} are no directory of the tree, or its "
+                         "sectors and rings do not add up")
+    return a
+
+
+def load_tactics(g):
+    """src/lean-tactics.json, checked: its hash; the commit whose text was counted; that it counted every Lean file
+    of the tree and the challenge file, directory by directory; the revision of every package whose syntax
+    declarations it read against the checkout's lake-manifest.json, both ways, and Lean's against LEAN_COMMIT; and
+    that it names the theorems of Results."""
+    raw = (HERE / "lean-tactics.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != TACTICS_SHA256:
+        raise ValueError("src/lean-tactics.json does not hash to TACTICS_SHA256: read what "
+                         "tools/lean-tactics/tactics.py changed, re-read T54, and update the pin")
+    a = json.loads(raw)
+    if a["about"]["commit"] != GLN_COMMIT:
+        raise ValueError(f"src/lean-tactics.json counted the text at {short(a['about']['commit'])}; the pin is "
+                         f"{short(GLN_COMMIT)}: rebuild it (tools/lean-tactics/README.md)")
+    files = {k: v["files"] for k, v in a["areas"].items()}
+    want = {k: v["files"] for k, v in g.tree["areas"].items()} | {CHALLENGE: 1}
+    if files != want:
+        raise ValueError(f"src/lean-tactics.json counted the files {files}; gln-tree.json and the challenge file "
+                         f"give {want}")
+    manifest = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))
+    pinned = {p["name"]: p["rev"] for p in manifest["packages"]}
+    read = {k: v for k, v in a["about"]["sources"].items() if k != "lean4"}
+    if read != pinned or a["about"]["sources"]["lean4"] != LEAN_COMMIT:
+        raise ValueError(f"src/lean-tactics.json read the library's syntax at {a['about']['sources']}; the "
+                         f"checkout's lake-manifest.json pins {pinned} and LEAN_COMMIT is {LEAN_COMMIT}")
+    if sorted(a["results"]) != sorted(t.name for t in g.theorems):
+        raise ValueError(f"src/lean-tactics.json found the theorems {sorted(a['results'])} in {NS}; the checkout "
+                         f"has {sorted(t.name for t in g.theorems)}")
+    return a
+
+
+TACTIC_REPOS = {"lean4": ("leanprover/lean4", LEAN_COMMIT), "mathlib": ("leanprover-community/mathlib4", MATHLIB_COMMIT),
+                "batteries": ("leanprover-community/batteries", BATTERIES_COMMIT)}
+
+
+def origin_link(o, text=None):
+    """A code run for where a tactic word is declared (lean-tactics.json's `origin`), linked at the pinned
+    revision when the package is one the posters link to."""
+    label = text or f"{o['file'].rsplit('/', 1)[-1]}:{o['line']}"
+    if o["where"] == "project":
+        return at(o["file"], o["line"], text=label)
+    if o["where"] in TACTIC_REPOS:
+        repo, rev = TACTIC_REPOS[o["where"]]
+        return f"[[@https://github.com/{repo}/blob/{rev}/{o['file']}#L{o['line']}|`{label}`]]"
+    return f"`{label}`"
 
 
 def library_url(a, package, path, line=None):

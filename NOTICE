@@ -44,6 +44,13 @@ What the diagrams quote is not this repository's work:
     Apache License, Version 2.0, at the revisions the gln checkout
     pins. They remain their authors'.
 
+  * The rule T54's counts are made by is `count-tactics.py` of the
+    proof-posters plugin of riemann-diagrams
+    (https://github.com/scottcochran/riemann-diagrams), which is not
+    in this repository; tools/lean-tactics/families.toml is that
+    plugin's references/families.toml with additions marked as such.
+    The plugin is licensed under the Apache License, Version 2.0.
+
   * The verdicts, times, sizes, hashes and counts on F1 and in R1's
     band 3 are facts reported at https://math.mit.edu/~drew/gln/ by
     Andrew V. Sutherland, read by tools/read-page.py into

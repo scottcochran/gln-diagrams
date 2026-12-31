@@ -58,6 +58,14 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T53 | every sentence under a name in band 3: the first sentence of the library's doc comment, quoted, not the poster's | `lean-library.json` (`LIBRARY_SHA256`), read from the sources at the pinned revisions |
 | T53 | a declaration under a declared prefix is a field, projection, constructor, recursor or generated proof of it; a reading of the names, said as such | the counts are computed; `COUNTS` |
 | T53 | five declarations counted as the library's are the project's: the poster's inference from their names and from the library declaring nothing under that first part | `COUNTS` (the fifth number of a gate) |
+| T54 | the name and the sentence of each family: the poster's grouping of tactic words, after the plugin's, not Lean's | `tools/lean-tactics/families.toml`, whose hash `lean-tactics.json` records; `FAMILIES` |
+| T54 | the words in no family, read from the top, are structure fields and names that open a continued line, not tactics; below the words shown the list was not read | `TOTALS`; the words shown are computed |
+| T54 | each `exact?` is the last arm of a `first | … | exact?` and runs only if the arms before it fail: read in the four lines | `LEFT_IN` |
+| T54 | no step closes a goal without a proof, and the text is a hint where the export's axioms are the fact | `SORRY`, `FAMILIES` (trust is 0), and T1's `AXIOMS` through `load_uses` |
+| T54 | 27 of the 29 theorems name the theorem that does the work | `WITH_BY` |
+| T54 | two declarations were counted by eye and agree with the tool: a record of what was done when the poster was written, not a check the build repeats | `BY_EYE`, a literal the build does not recompute |
+| T55 | a ring is the distance from the nearest theorem, so it can be less than a trace poster's distance from one theorem; the sectors' order (by mean ring), their widths and the shade (the logarithm of the count) are the diagram's own | `SECTORS` (the order), `DEPTH`, `PEAK`; the widths and shades are computed |
+| T55 | "nearest of" is large for a theorem that reaches the bulk by a short route and says nothing of which theorem is harder | `NEAREST`; the caution is the poster's own |
 | F1 | the page's Mathlib tag and the pinned revision are the same commit: true when `lean-library.json` was made, said with its date-less limit (a tag can be moved) | `load_library` and F1's own check of tag and commit |
 | T34 | every gate a proof's text names is one reference below by the export | checked for each step; `CALLS` |
 | T21 to T25 | a theorem that restates others has what lies under them under it | R1's reading of the sources, T1's `REACHES` |

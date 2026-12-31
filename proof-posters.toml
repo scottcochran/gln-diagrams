@@ -27,7 +27,9 @@ expected_names = ["EXPECTED", "CITES", "COUNTS", "VERDICTS", "AGREEMENT", "ABSEN
                   "HEAVIEST", "UNREACHED", "N_THEOREMS", "N_CLAUSES", "N_DECLARED", "N_NAMES", "N_ROOTS",
                   "N_SELF_CONTAINED", "LINES_GAP", "PERCENT", "AXIOMS", "CLOSURE", "REACHES", "SHARED", "CORE", "SMALL",
                   "N_UNREACHED", "THEOREM", "UNDER", "DIRECT", "ROUTE", "CHAIN", "GATES", "LEVELS", "DIRECTORIES", "PLACED", "CITED", "MIDDLE",
-                  "FIRST_GATE", "CHAINS", "ENTRIES", "ROUTES", "DEPTHS", "TOP_DIRECTORY", "STATEMENTS", "CALLS", "N_SHARED", "GATE", "READ_IN", "RUNS"]
+                  "FIRST_GATE", "CHAINS", "ENTRIES", "ROUTES", "DEPTHS", "TOP_DIRECTORY", "STATEMENTS", "CALLS", "N_SHARED", "GATE", "READ_IN", "RUNS",
+                  "RULE", "FAMILIES", "AREAS", "ORIGINS", "SORRY", "LEFT_IN", "WITH_BY", "BY_EYE",
+                  "DEPTH", "PEAK", "SECTORS", "FARTHEST", "N_MARKS", "NEAREST"]
 # A change to these makes a release MINOR: the arrows of R1, and the verdicts of the checks.
 minor_names = ["EXPECTED", "CITES", "VERDICTS", "REACHES", "SHARED", "ROUTE", "CHAIN"]
 
@@ -108,6 +110,18 @@ name = "READINGS_SHA256"
 file = "diagrams/src/readings-checked.json"
 meta = "diagrams/src/readings-checked.json"  # it records the commit whose text was read and who read
 refresh = "python3 tools/check-readings.py dump DIR; a reader that has not seen the readings answers each; python3 tools/check-readings.py record DIR --by WHO; then re-read T52"
+
+[[pins.derived]]
+name = "TACTICS_SHA256"
+file = "diagrams/src/lean-tactics.json"
+meta = "diagrams/src/lean-tactics.json"  # it records the commit, the rule's number, the hashes of count-tactics.py and of families.toml, and the revision of every package read
+refresh = "uv run python tools/lean-tactics/tactics.py --script <plugin>/skills/reading-tactics/scripts/count-tactics.py --library LIB_DIR; then re-read T54 (tools/lean-tactics/README.md)"
+
+[[pins.derived]]
+name = "DEPTH_SHA256"
+file = "diagrams/src/lean-depth.json"
+meta = "diagrams/src/lean-depth.json"  # as lean-uses.json
+refresh = "uv run --no-project --python 3.12 --with numpy python tools/lean-deps/depth.py DATA_DIR/index DATA_DIR/declared.txt DATA_DIR/where.tsv ../gln DATA_DIR/meta.json diagrams/src/lean-traces.json > diagrams/src/lean-depth.json   # after lean-traces.json; then re-read T55"
 
 [release]
 classification = "PLAN.md, Releases: the MAJOR / MINOR / PATCH table"
