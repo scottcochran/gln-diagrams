@@ -104,6 +104,15 @@ library under the seven first gates, 39,811 are placed in a file; the statements
 library's doc comment, and a name of the library on T45 to T51 links to it. Mathlib's tag `v4.34.1` was the pinned
 revision when the file was made, which F1 now says. The fonts gained one character. 58 posters.
 
+## Done (2026-12-30, v0.1.0)
+
+The page re-read at 2026-12-30 15:40 UTC (6 of 8 checks passed, 2 no verdict; comparator passed on a second run
+with an allocator variable added to its sandbox), F1 and R1's band 3 brought up to date, and the first release.
+**v0.1.0**: signed tag on `475ff292c4fd`, release run 52890002178 (tag, regenerate, release, pages build and
+deploy all passed), 58 posters with `SHA256SUMS` and `pins.json`. `verify-release.py v0.1.0`: the 58 assets match
+the tree at the tag, `pins.json` names the tag, and <https://scottcochran.github.io/gln-diagrams/> serves it, a
+poster as `image/svg+xml`.
+
 ## Releases
 
 A release is an annotated, signed `vMAJOR.MINOR.PATCH` tag on `main`, pushed by the custodian and never moved.
@@ -190,4 +199,3 @@ and a scheduled check that gln or the page has moved past the pins (`tools/read-
 - **A later reading of the page.** The reading is of 2026-12-30 15:40 UTC, after comparator ended: 6 of 8 passed,
   2 gave no verdict. The page says checking the whole export with con-ron needs it split, which has not been done;
   if that changes, run `tools/read-page.py --update` and re-read F1 and R1.
-- **CI, releases, a Pages site.** Written (`.github/workflows/`, "Releases" above); no release has been tagged.
