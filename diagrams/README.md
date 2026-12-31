@@ -10,6 +10,7 @@
 | `src/lean-library.json`: where the library's part of each first gate's statement is, in the sources of the ten packages `lake-manifest.json` and `lean-toolchain` pin, and the doc comments of what the project refers to directly | `LIBRARY_SHA256`; the revision of every package against the checkout's `lake-manifest.json`; `MATHLIB_COMMIT`, `BATTERIES_COMMIT`, `LEAN_COMMIT` | `tools/lean-deps/library.py`, outside the build |
 | `src/lean-tactics.json`: the tactic words written in every Lean file of the checkout, by family, directory and declaring line, with the `sorry` tokens and the searches left in | `TACTICS_SHA256`; the commit it records against `GLN_COMMIT`, its files against `gln-tree.json`, the revisions of the library it read against `lake-manifest.json` and `LEAN_COMMIT` | `tools/lean-tactics/tactics.py`, outside the build |
 | `src/lean-depth.json`: every declaration under the theorems by its distance from the nearest and by directory | `DEPTH_SHA256`; its export and commit against `lean-traces.json`, what lies under each theorem against that theorem's trace, the names it marks against the traces' routes and chains | `tools/lean-deps/depth.py`, outside the build |
+| `src/page-record.json`: the 51 files the page links under `record/`, `challenge/` and `exports/` (all but the solution export), each with its size and hash: the operator's log, two timelines, 12 logs of checks, three build logs counted by pattern, 504 memory samples, the challenge export decompressed and hashed | `RECORD_SHA256`; the hash of the page it was fetched from against `sutherland.json` | `tools/read-record.py`, outside the build |
 
 `CHECKED_COMMIT` is the commit the page names. The build fails unless `git diff --name-only` between it and
 `GLN_COMMIT` gives exactly `CHANGED_SINCE_CHECKED` (`README.md`).
@@ -97,6 +98,7 @@ Nothing is elaborated. Each rule is implemented in `src/gln.py` or `tools/scan-t
 | F1 | a verdict differs from `VERDICTS`; any of 16 quantities compares otherwise than `AGREEMENT` says; the line gap is not `LINES_GAP` or not the page's count of removed lines; con-ron's share is not `PERCENT`; the page's summary does not count its own table; what the page says of comparator's two runs is not `RUNS`; the tag of mathlib4 that `lean-library.json` resolved is not the page's, or its commit is not the revision `lakefile.toml` pins |
 | F2 | the names, their kinds, the number of first components or the largest twelve differ from `N_NAMES`, `COUNTS`, `N_ROOTS`, `TOP`; the declarations by keyword differ from `KINDS`; lines, `new_file`, `sorry` or the first line of `Results` differ from `TOTALS`; the file imports anything but Mathlib |
 | F3 | a directory's files differ from `COUNTS`; files, lines, imports, reach or depth differ from `TOTALS`; a directory is not wholly reached (`UNREACHED`); the files nothing imports differ from `TOPS`; the most imported differ from `TOP`; the largest cross-directory imports differ from `HEAVIEST` |
+| F4 | the record's files, bytes, logs, samples or machines differ from `TOTALS`; a check of the page has no log, or another, than `LOGS` says; a log's exit differs from `RUNS`, or from the timeline's; any of 36 quantities the page states compares with the record otherwise than `AGREEMENT` says; any of 13 compares with this repository's readings otherwise than `OURS` says; the hash list, a machine's type, a log's name or the machines the page names differ from `DIFFERS`; the timeline's count of modules compiled is not the build log's |
 | T1 | the export's counts differ from `COUNTS`; what lies under a theorem differs from `CLOSURE`; the theorems reached differ from `REACHES`, or from what R1 reads in the sources; a reached theorem is not mentioned by the proof itself; the theorems several proofs cite differ from `SHARED`; the axioms differ from `AXIOMS`, under any theorem, or from those `comparator.json` permits; the common body differs from `CORE`, `SMALL`; `N_UNREACHED` |
 | T1, F1 | `lean-uses.json` does not hash to `USES_SHA256`; its export's two sha256 values, lines or declaration records are not the page's; it was read at other commits than the pins |
 | T2 to T30 | each trace poster against its own module: what lies under the theorem differs from `UNDER`, or from T1's file; its own references differ from `DIRECT`, `CITED`; the route or the chain of gates differs from `ROUTE`, `CHAIN`, or the route is not a shortest way to the chain's head; the largest gates differ from `GATES`; the levels differ from `LEVELS`, `MIDDLE`; the directories differ from `DIRECTORIES` or do not add up; the poster's id is not the theorem's; (T2) the placement check differs from `PLACED`, the first gates from `FIRST_GATE`; the theorems sharing the common first gate are not exactly those of T1's common body; `lean-traces.json` does not hash to `TRACE_SHA256` or is of another export or commit |
@@ -123,6 +125,10 @@ the two pages.
 
 - That any theorem is proved. F1 reports what the page reports; no check was run again, and the export was not
   downloaded.
+- That a log of the page's record is the log of the run it names. F4 reads the files as text and shows that they
+  agree with the page, with each other and with what this repository holds; no check was run again. The scripts
+  are hashed, not traced; the build logs are counted by pattern; the files in the record's folders that the page
+  does not link (the inputs, the network state, the probes' output) are not read.
 - That a statement means what its name suggests.
 - That the page's Mathlib tag `v4.34.1` is still the revision `lakefile.toml` pins. It was when `lean-library.json` was
   made (`git ls-remote`, recorded there); a tag can be moved and the build does not ask again.
@@ -173,6 +179,7 @@ python3 tools/scan-tree.py        # does the tree file still hold?
 | `src/lean-library.json` | where the library's declarations under the first gates are in the library's sources, and their doc comments, by `tools/lean-deps/library.py`; pinned by `LIBRARY_SHA256` |
 | `src/lean-tactics.json` | the tactic words of the sources, counted as text by `tools/lean-tactics/tactics.py` with `tools/lean-tactics/families.toml`; pinned by `TACTICS_SHA256` |
 | `src/lean-depth.json` | distances from the theorems, by directory, by `tools/lean-deps/depth.py`; pinned by `DEPTH_SHA256` |
+| `src/page-record.json` | what the files the page links say, by `tools/read-record.py`; pinned by `RECORD_SHA256` |
 | `src/readings-checked.json` | a second reader's answer on each reading of T45 to T51, by `tools/check-readings.py`; pinned by `READINGS_SHA256` |
 | `src/interpreting.py` | what T46 to T51 share: the checks of a reading against its lines, and the drawing; the readings themselves are written by hand in each module |
 | `src/lean-gates.json` | what each gate's statement mentions and what it takes to state it, by `tools/lean-deps/gates.py`; pinned by `GATES_SHA256` |

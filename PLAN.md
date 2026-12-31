@@ -139,6 +139,16 @@ release: its run 52898404966 regenerated the posters and then failed writing the
 `tools/release-notes.py` had no line for the two new derived files. The tag is left as it is; the posters workflow
 now runs the release tools on every push.
 
+## Done (2026-12-31, F4)
+
+F4, the page's record (`tools/read-record.py`, `page-record.json`, `RECORD_SHA256`): the 51 files the page links,
+all but the 12.2 GB solution export, fetched while the page was at its state of 2026-12-30 15:40 UTC and read by
+rule. The run on one time axis; the 12 logs beside the page's rows; 36 quantities the page states, 35 the same in
+the record and one (what con-ron accepted on a prefix) not in the files linked; 13 quantities the same as this
+repository's own readings, among them the export's hashes, its 2,314,919 declarations and the 516 `sorry` of the
+challenge. Inside the record: two scripts do not hash to the operator's list, `run.conf` and the operator's log
+give one machine two types, and a second check machine has no file linked. 61 posters.
+
 ## Releases
 
 A release is an annotated, signed `vMAJOR.MINOR.PATCH` tag on `main`, pushed by the custodian and never moved.
@@ -220,8 +230,10 @@ and a scheduled check that gln or the page has moved past the pins (`tools/read-
 - **Tactics, further.** T54 counts words. The words in no family were read only from the top; no count was joined
   to the traces, whose gates are mostly term proofs; and which lemmas a tactic left in a proof term (a footprint in
   the export) was not read.
-- **The page's record.** The logs, timelines and scripts the page links were not read; F1 rests on the page alone.
-  The companion procedure page is linked, not drawn.
+- **The page's record, further.** F4 reads the 51 files the page links. The record's folders on the server hold
+  more that the page does not link: the inputs, the network state read back after each cut, the probes' output
+  (which would settle the one row of F4 that is "not in the record"). The scripts are hashed, not traced. The
+  companion procedure page is linked, not drawn.
 - **What the statements mean.** No poster reads the 4,483 definitions of `Challenge.lean`. R2 links each clause to
   its declaration and stops there.
 - **A later reading of the page.** The reading is of 2026-12-30 15:40 UTC, after comparator ended: 6 of 8 passed,

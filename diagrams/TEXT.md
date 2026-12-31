@@ -74,3 +74,8 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 
 The clause split, the restatement and proof-citation arrows of R1, and the declaration lines R2 links to are read
 from text by the rules in `README.md`, not from Lean. Each poster says so in its subtitle or sources line.
+| F4 | a log's row of band 2 is "the same" as the page's when exit code, minute and release agree | computed; `AGREEMENT`, `RUNS`, `LOGS` |
+| F4 | the page's "about 110 GB" is the record's 105 units, a unit being 2³⁰ bytes | the divisor is read from `check-vm.sh` into `page-record.json`; `AGREEMENT` |
+| F4 | `aws.sh` and `run.conf` were changed after the operator's hash list was made | marked on the poster as its inference; the hashes and the times it rests on are computed (`DIFFERS`) |
+| F4 | `con-ron` is sampled again on 29 Dec because the probe scripts run it | the poster's own reading of the samples and the scripts' names; nothing guards it |
+| F4 | none of the record's differences touches a verdict; that a log is genuine is the page's account | the poster's own; `RUNS` and `AGREEMENT` hold the verdicts' side |

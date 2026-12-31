@@ -55,6 +55,10 @@ What the diagrams quote is not this repository's work:
     band 3 are facts reported at https://math.mit.edu/~drew/gln/ by
     Andrew V. Sutherland, read by tools/read-page.py into
     diagrams/src/sutherland.json. The posters paraphrase the page and
-    quote two tool messages; they do not reproduce its prose. Nothing
+    quote two tool messages; they do not reproduce its prose. The
+    times, exit codes, counts, hashes and tool messages on F4 are read
+    from the files that page links (its record) by
+    tools/read-record.py into diagrams/src/page-record.json; the files
+    themselves are not in this repository. Nothing
     here was run or verified by that page's author for these posters,
     and nothing on the posters is endorsed by him.

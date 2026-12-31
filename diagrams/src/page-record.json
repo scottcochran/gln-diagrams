@@ -1,0 +1,6015 @@
+{
+ "about": {
+  "bytes": 261738922,
+  "files": 51,
+  "not_fetched": [
+   "exports/Results-solution.ndjson.zst"
+  ],
+  "page_sha256": "ea1c6721c0130a36fa2e3795a45b3e706253c7154e7a81cb10a5c24fa73adf13",
+  "rule": 1,
+  "url": "https://math.mit.edu/~drew/gln/"
+ },
+ "build": {
+  "build_start": "2026-12-28T03:10:23Z",
+  "cpus": 192,
+  "cut": "2026-12-28T03:10:20Z",
+  "deleted_gb": 786,
+  "done": "2026-12-28T18:51:45Z",
+  "export": {
+   "bytes": 99741333546,
+   "exit": 0,
+   "module": "Results.All",
+   "name": "Results-solution",
+   "sha256": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7",
+   "time": "2026-12-28T18:49:57Z"
+  },
+  "failed": [
+   [
+    "2026-12-28T12:34:46Z",
+    "build"
+   ],
+   [
+    "2026-12-28T15:21:59Z",
+    "sudo works"
+   ]
+  ],
+  "lean_files": 129496,
+  "log_first": {
+   "built": {
+    "AbcConjecture": {
+     "modules": 5182,
+     "root": 0
+    },
+    "AbelianVarieties": {
+     "modules": 2470,
+     "root": 0
+    },
+    "AlgebraicGeometry": {
+     "modules": 2742,
+     "root": 0
+    },
+    "AnabelianGeometry": {
+     "modules": 42809,
+     "root": 0
+    },
+    "ArtinConjecture": {
+     "modules": 18777,
+     "root": 0
+    },
+    "AutomorphicForms": {
+     "modules": 6506,
+     "root": 0
+    },
+    "ForMathlib": {
+     "modules": 767,
+     "root": 0
+    },
+    "Functoriality": {
+     "modules": 5571,
+     "root": 0
+    },
+    "GaussianModel": {
+     "modules": 25182,
+     "root": 0
+    },
+    "Motives": {
+     "modules": 1221,
+     "root": 0
+    },
+    "PCurvature": {
+     "modules": 659,
+     "root": 0
+    },
+    "PadicHodgeTheory": {
+     "modules": 144,
+     "root": 0
+    },
+    "Reciprocity": {
+     "modules": 3376,
+     "root": 0
+    },
+    "Results": {
+     "modules": 807,
+     "root": 0
+    },
+    "ZilberPink": {
+     "modules": 939,
+     "root": 0
+    }
+   },
+   "completed_jobs": null,
+   "error_lines": 7,
+   "failed": [
+    "AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.SemialgebraHom",
+    "ArtinConjecture.SolubleLayers.AutomorphicForms.RankinSelberg.DefiniteUnitaryGroup",
+    "GaussianModel.AbcAndZeta.ModuloPrime.SpectralMeasure.Orbit.Lines",
+    "GaussianModel.FormsAsCovers.MainTheorem.ExactTests.Purity.HessianBound",
+    "GaussianModel.RankTwo.TameSystems.GeneralSubspaces.Submodularity",
+    "GaussianModel.RationalPoints.Theorems"
+   ],
+   "lines": 703839,
+   "panic_files": [],
+   "panic_lines": 3,
+   "sorry_warnings": 0
+  },
+  "log_second": {
+   "built": {
+    "AbcConjecture": {
+     "modules": 1,
+     "root": 0
+    },
+    "AlgebraicGeometry": {
+     "modules": 5,
+     "root": 0
+    },
+    "AnabelianGeometry": {
+     "modules": 38,
+     "root": 0
+    },
+    "ArtinConjecture": {
+     "modules": 5889,
+     "root": 0
+    },
+    "AutomorphicForms": {
+     "modules": 1333,
+     "root": 0
+    },
+    "Functoriality": {
+     "modules": 747,
+     "root": 0
+    },
+    "GaussianModel": {
+     "modules": 1726,
+     "root": 0
+    },
+    "Motives": {
+     "modules": 14,
+     "root": 0
+    },
+    "PadicHodgeTheory": {
+     "modules": 16,
+     "root": 0
+    },
+    "Reciprocity": {
+     "modules": 1640,
+     "root": 0
+    },
+    "Results": {
+     "modules": 935,
+     "root": 0
+    }
+   },
+   "completed_jobs": 138427,
+   "error_lines": 0,
+   "failed": [],
+   "lines": 754677,
+   "panic_files": [
+    "GaussianModel/AbcAndZeta/ModuloPrime/SpectralMeasure/Orbit/Lines.lean",
+    "GaussianModel/FormsAsCovers/MainTheorem/ExactTests/Purity/HessianBound.lean",
+    "GaussianModel/RankTwo/HybridCorrelationCriterion/Tower/Balls/SectionCounting/RoofFrameProduct.lean",
+    "GaussianModel/RankTwo/TameSystems/GeneralSubspaces/Submodularity.lean"
+   ],
+   "panic_lines": 942,
+   "sorry_warnings": 0
+  },
+  "machine": "build-gln3",
+  "memory_gb": 370,
+  "net_before": [
+   "reachable",
+   "resolves",
+   "reachable",
+   "reachable"
+  ],
+  "net_cut": [
+   "unreachable",
+   "does not resolve",
+   "unreachable",
+   "unreachable"
+  ],
+  "other_files": [
+   "lake-manifest.json",
+   "lakefile.toml",
+   "lean-toolchain"
+  ],
+  "passes": [
+   {
+    "errors": 7,
+    "exit": 1,
+    "exit_time": "2026-12-28T12:34:46Z",
+    "panics": null,
+    "sorry": 0
+   },
+   {
+    "errors": 0,
+    "exit": 0,
+    "exit_time": "2026-12-28T17:17:33Z",
+    "panics": 942,
+    "sorry": 0
+   }
+  ],
+  "patch": {
+   "added": 0,
+   "files": 5,
+   "removed": 5
+  },
+  "patched": [
+   {
+    "file": "AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/Algebra/SemialgebraHom.lean",
+    "line": 11,
+    "text": "add_decl_doc SemialgHom.toRingHom"
+   },
+   {
+    "file": "ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/DefiniteUnitaryGroup.lean",
+    "line": 115,
+    "text": "#guard_msgs in #print axioms compactUnitaryTraceFormulaClaim_holds"
+   },
+   {
+    "file": "GaussianModel/RationalPoints/Theorems.lean",
+    "line": 15,
+    "text": "#guard_msgs in #print axioms GaussianFoundations.Points.first"
+   },
+   {
+    "file": "GaussianModel/RationalPoints/Main.lean",
+    "line": 14,
+    "text": "#guard_msgs in #print axioms GaussianFoundations.Points.main"
+   },
+   {
+    "file": "ArtinConjecture/SolubleLayers/AutomorphicForms/AutomorphicFamilies/WhittakerMeasureStatement.lean",
+    "line": 9,
+    "text": "#guard_msgs in #print axioms firstSpectralMeasureComparison_holds"
+   }
+  ],
+  "resumed": "2026-12-28T15:23:24Z",
+  "start": "2026-12-28T03:07:17Z"
+ },
+ "challenge_export": {
+  "bytes": 1081293505,
+  "sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803"
+ },
+ "check": {
+  "again_env": {
+   "setting": "MIMALLOC_GENERIC_COLLECT=1000000",
+   "time": "2026-12-29T17:51:01Z"
+  },
+  "again_wrapper": {
+   "setting": "MIMALLOC_GENERIC_COLLECT=1000000",
+   "time": "2026-12-29T18:31:44Z"
+  },
+  "build_counts": {
+   "errors": 0,
+   "panics": 0,
+   "sorry": 516
+  },
+  "build_exit": {
+   "exit": 0,
+   "time": "2026-12-28T19:18:41Z"
+  },
+  "build_start": "2026-12-28T19:03:03Z",
+  "challenge_export_bytes": 1081293505,
+  "challenge_log": {
+   "built": {
+    "Aesop": {
+     "modules": 131,
+     "root": 1
+    },
+    "Batteries": {
+     "modules": 191,
+     "root": 1
+    },
+    "Challenge": {
+     "modules": 0,
+     "root": 1
+    },
+    "ImportGraph": {
+     "modules": 10,
+     "root": 0
+    },
+    "LeanSearchClient": {
+     "modules": 3,
+     "root": 1
+    },
+    "Mathlib": {
+     "modules": 8529,
+     "root": 1
+    },
+    "Plausible": {
+     "modules": 12,
+     "root": 1
+    },
+    "ProofWidgets": {
+     "modules": 13,
+     "root": 0
+    },
+    "Qq": {
+     "modules": 13,
+     "root": 1
+    }
+   },
+   "completed_jobs": 8925,
+   "error_lines": 0,
+   "failed": [],
+   "lines": 9426,
+   "panic_files": [],
+   "panic_lines": 0,
+   "sorry_warnings": 516
+  },
+  "compiled": {
+   "Aesop": 131,
+   "Batteries": 191,
+   "ImportGraph": 10,
+   "LeanSearchClient": 3,
+   "Mathlib": 8529,
+   "Plausible": 12,
+   "ProofWidgets": 13,
+   "Qq": 13
+  },
+  "cpus": 192,
+  "cut": "2026-12-28T19:03:03Z",
+  "exits": [
+   {
+    "exit": 0,
+    "name": "Results-challenge-export",
+    "time": "2026-12-28T19:19:20Z"
+   },
+   {
+    "exit": 2,
+    "name": "Results-con-ron",
+    "time": "2026-12-28T19:26:40Z"
+   },
+   {
+    "exit": 0,
+    "name": "Results-con-leche-v4.37",
+    "time": "2026-12-28T19:29:09Z"
+   },
+   {
+    "exit": 2,
+    "name": "Results-con-ron-compare",
+    "time": "2026-12-28T19:29:09Z"
+   },
+   {
+    "exit": 2,
+    "name": "Results-con-ron-v4.37",
+    "time": "2026-12-28T19:29:10Z"
+   },
+   {
+    "exit": 0,
+    "name": "Results-con-leche-compare",
+    "time": "2026-12-28T19:29:18Z"
+   },
+   {
+    "exit": 2,
+    "name": "Results-con-leche",
+    "time": "2026-12-28T19:29:24Z"
+   },
+   {
+    "exit": 0,
+    "name": "Results-nanoda",
+    "time": "2026-12-28T21:01:27Z"
+   },
+   {
+    "exit": 0,
+    "name": "Results-lean-paranoid",
+    "time": "2026-12-29T15:27:26Z"
+   },
+   {
+    "exit": 143,
+    "name": "Results-comparator-collect",
+    "time": "2026-12-29T18:30:55Z"
+   },
+   {
+    "exit": 0,
+    "name": "Results-comparator-collect",
+    "time": "2026-12-30T13:01:48Z"
+   }
+  ],
+  "first_ends": {
+   "continues_on": "check-gln2",
+   "time": "2026-12-30T13:24:37Z"
+  },
+  "machine": "check-gln",
+  "memory_gb": 1484,
+  "net_before": [
+   "reachable",
+   "resolves",
+   "reachable",
+   "reachable"
+  ],
+  "net_cut": [
+   [
+    "unreachable",
+    "does not resolve",
+    "unreachable",
+    "unreachable"
+   ],
+   [
+    "unreachable",
+    "does not resolve",
+    "unreachable",
+    "unreachable"
+   ]
+  ],
+  "packages": 9,
+  "solution_bytes": 99741333546,
+  "solution_matched": "2026-12-28T19:22:27Z",
+  "start": "2026-12-28T18:59:50Z",
+  "stopped": {
+   "exit": 143,
+   "time": "2026-12-29T18:31:24Z"
+  },
+  "timer_hours": 48
+ },
+ "comparator_json": {
+  "challenge_module": "Challenge",
+  "enable_nanoda": false,
+  "solution_module": "Results.All"
+ },
+ "env": {
+  "build-gln3": {
+   "cpu": "AMD EPYC 9R45",
+   "cpus": 192,
+   "lean": [
+    [
+     "4.34.1",
+     "5045d0056413266e57c625dcd7c365b10e377c52"
+    ]
+   ],
+   "os": "Ubuntu 24.04.5 LTS"
+  },
+  "check-gln": {
+   "cpu": "AMD EPYC 9R45",
+   "cpus": 192,
+   "lean": [
+    [
+     "4.34.1",
+     "5045d0056413266e57c625dcd7c365b10e377c52"
+    ],
+    [
+     "4.36.0",
+     "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
+    ],
+    [
+     "4.37.0-rc2",
+     "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+    ]
+   ],
+   "os": "Ubuntu 24.04.5 LTS"
+  }
+ },
+ "files": [
+  {
+   "bytes": 1927468,
+   "path": "challenge/Challenge.lean",
+   "sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d"
+  },
+  {
+   "bytes": 227659,
+   "path": "challenge/comparator.json",
+   "sha256": "ed38cb3f4b485b1110c11b77529d609d00f75b31283bc1e75ced2452e8e7b18e"
+  },
+  {
+   "bytes": 3161,
+   "path": "challenge/lake-manifest.json",
+   "sha256": "ec42514aec67ffd7afddc25efc49c3392cf19ccf463c3c28b8b844c6de76afb4"
+  },
+  {
+   "bytes": 581,
+   "path": "challenge/lakefile.toml",
+   "sha256": "a2b07f7c8935019f5700bc25d5bc2edd90875acf5727468856ea92349a6a2be1"
+  },
+  {
+   "bytes": 25,
+   "path": "challenge/lean-toolchain",
+   "sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+  },
+  {
+   "bytes": 200746,
+   "path": "challenge/names-Results.txt",
+   "sha256": "ab1e2bb875232cebd893b59fd4dc881fc671071b53e173cfebdc9ead792f9122"
+  },
+  {
+   "bytes": 137380495,
+   "path": "exports/Results-challenge.ndjson.zst",
+   "sha256": "803c1bed10f74e2dff278e6162e6cc042814573a882150335451a0e18b9c2748"
+  },
+  {
+   "bytes": 370,
+   "path": "exports/SHA256SUMS",
+   "sha256": "f28cfb549614cd966ce58eddb149d082314b18823c623213bbc288488e551bab"
+  },
+  {
+   "bytes": 55961496,
+   "path": "record/build-gln3/build.log",
+   "sha256": "f04cab1e3277db95601cbd78cfe24822d24b43f97620b2faeff90e517ae6c883"
+  },
+  {
+   "bytes": 2699,
+   "path": "record/build-gln3/env.txt",
+   "sha256": "6928b8e65ac8449b4087e7bffbc46f81834d61f72e6e1a5e53fa6dd6b2897dcf"
+  },
+  {
+   "bytes": 65172735,
+   "path": "record/build-gln3/final/build2.log",
+   "sha256": "26772fe686b52cb3499e967453613589ad46f7967f4d3b773fdfce5403758ec3"
+  },
+  {
+   "bytes": 2390,
+   "path": "record/build-gln3/final/patch/patch.diff",
+   "sha256": "4138d1873468988411e2552de8611be188ee36fc1279856037753cd3b4934312"
+  },
+  {
+   "bytes": 2415,
+   "path": "record/build-gln3/final/timeline.txt",
+   "sha256": "f62dfb1ebfd6c0dac32f3482547b3c212fd99aad6c21f158d25b9f35f09ef752"
+  },
+  {
+   "bytes": 1497,
+   "path": "record/check-gln/Results-challenge-export/log",
+   "sha256": "4cb268b510dadb560456d04f25cd48bd35e002f1a2e8b996b7d264ad34a6911b"
+  },
+  {
+   "bytes": 1640,
+   "path": "record/check-gln/Results-comparator-collect-attempt1/log",
+   "sha256": "81744b95a22ff55ed4cbea1656d0d8846e5e0c9c61fe389ec68a2ce2fce72dbe"
+  },
+  {
+   "bytes": 1807,
+   "path": "record/check-gln/Results-comparator-collect/log",
+   "sha256": "cf2f9e0c09adb2eef91cfcbccb4ac663c0b86cfb9f5025a07f93d8c190833a29"
+  },
+  {
+   "bytes": 400,
+   "path": "record/check-gln/Results-comparator/log",
+   "sha256": "7cfbf851702e99106613eb27fa3ff5eec8cfbd64d7a9b5ff649c6993fef104f7"
+  },
+  {
+   "bytes": 46547,
+   "path": "record/check-gln/Results-con-leche-compare/log",
+   "sha256": "1fed9414297de8397ece71ae60e18891793f441078638f2a0d7b9f8eedc6cf72"
+  },
+  {
+   "bytes": 1964,
+   "path": "record/check-gln/Results-con-leche-v4.37/log",
+   "sha256": "b462d0ae5ea3da391e886d399fc9dffdc7e473dc74d3297a11a1c8bff1b90fb2"
+  },
+  {
+   "bytes": 1371,
+   "path": "record/check-gln/Results-con-leche/log",
+   "sha256": "b97bf12e327261e7669857c13ffca5ee610767c1667d3bdfb2c4c1622b2acd24"
+  },
+  {
+   "bytes": 1462,
+   "path": "record/check-gln/Results-con-ron-compare/log",
+   "sha256": "8ace1dd0dd0cf07ee2eaeef364c65199703283028d4fb5ced8542b54b12b4dc7"
+  },
+  {
+   "bytes": 1346,
+   "path": "record/check-gln/Results-con-ron-v4.37/log",
+   "sha256": "1b723e4ed3b335a6017da4e533f3f1473f28e936f24efdb45eb2fe9b153df929"
+  },
+  {
+   "bytes": 1359,
+   "path": "record/check-gln/Results-con-ron/log",
+   "sha256": "2dc052fe2d05750d077e4b31218da17ae48398e013aa9d2747e14cbb5bbc286a"
+  },
+  {
+   "bytes": 1381,
+   "path": "record/check-gln/Results-lean-paranoid/log",
+   "sha256": "67aff61193f977b4026a3da76290b983336e98c1cf346f3215651daa669ad9fb"
+  },
+  {
+   "bytes": 1180,
+   "path": "record/check-gln/Results-nanoda/log",
+   "sha256": "5db371e35475518ad6823176c9d5a472fb7630e7bcf6c19b8c6cdfb57eedafcf"
+  },
+  {
+   "bytes": 643892,
+   "path": "record/check-gln/challenge-build.log",
+   "sha256": "544bd1a5314d6c1e8b8aec9e91c814ce95ea0d78c2032f837885ac73aae9924d"
+  },
+  {
+   "bytes": 3065,
+   "path": "record/check-gln/env.txt",
+   "sha256": "e50892fcb432516be346f5603c8e89fc82a2cf350f98a75f3f9397c45f586238"
+  },
+  {
+   "bytes": 69531,
+   "path": "record/check-gln/memory.txt",
+   "sha256": "803445eb6cc7c8c364ac42bffbf59cee2bbc2c615681e1e9368a43af61bc8255"
+  },
+  {
+   "bytes": 1073,
+   "path": "record/check-gln/packages.txt",
+   "sha256": "e170c20f0431d2b3fa289b61ae953e8f2eed32e594fd6e565c5dd74eb0898981"
+  },
+  {
+   "bytes": 2875,
+   "path": "record/check-gln/timeline.txt",
+   "sha256": "b23b98d4399c84b463ea5e32287e9aa9517a570bb9e78c87eafc81e202f716d9"
+  },
+  {
+   "bytes": 273,
+   "path": "record/check-gln/wrap/bwrap",
+   "sha256": "3f798d542279926df685023702694a1306b0b29b27e791dd08c54cee38ea5017"
+  },
+  {
+   "bytes": 1398,
+   "path": "record/operator/drive-build-gln3.log",
+   "sha256": "0ca0aa93b9f9a05fde54ef35f3de05b0853666b9687f08a855c74bd310dea2c9"
+  },
+  {
+   "bytes": 1085,
+   "path": "record/operator/drive-check-gln.log",
+   "sha256": "0b4a95ff4276e2da2fccde86a26cbeffd52c782c3b18cb5c77270f4caf656ef8"
+  },
+  {
+   "bytes": 934,
+   "path": "record/operator/operator-files.sha256",
+   "sha256": "9bec2989c27fa8625f4503dab505b7b1926c6188db5230b336d29b183ff4dcc1"
+  },
+  {
+   "bytes": 7482,
+   "path": "record/operator/operator-log.txt",
+   "sha256": "6ad67b2e6dc1d48f2f9c84e77159358ee19182104e977cccd5d77595ff84a639"
+  },
+  {
+   "bytes": 601,
+   "path": "record/operator/operator-setup.out",
+   "sha256": "3ae6c10658165144b5ada8b3f94a892f076b9996fea60c19fef20431383c176c"
+  },
+  {
+   "bytes": 1057,
+   "path": "record/operator/operator-vm-log.txt",
+   "sha256": "82b384792ba5578c83046fcdfd58c11e7d87b934508f34686c43d696a86eac51"
+  },
+  {
+   "bytes": 363,
+   "path": "record/operator/zones.txt",
+   "sha256": "71ef8d93ca0c588506a6d106e3cca5fdd02c2543bdd092b5aaca2a6db50966c2"
+  },
+  {
+   "bytes": 10646,
+   "path": "record/scripts/aws.sh",
+   "sha256": "b4a5cdafe88359f0c4a423cccc77ad81a681a042e03a540481bcd840449fe883"
+  },
+  {
+   "bytes": 8467,
+   "path": "record/scripts/build-vm.sh",
+   "sha256": "e04d084b4483242ecd91d57149bc2443b0195185aac4a4ff9ca5135c49122b46"
+  },
+  {
+   "bytes": 17934,
+   "path": "record/scripts/check-vm.sh",
+   "sha256": "53eb5c0a35c28683b2eca41ab5659d2ffc0c96bf2b1608b844ac42666465dabc"
+  },
+  {
+   "bytes": 2261,
+   "path": "record/scripts/cmp3-vm.sh",
+   "sha256": "91bf580be172087fd4b99e5fe2f32e5110d7c7dcf90860c5c7664088f0200b64"
+  },
+  {
+   "bytes": 2432,
+   "path": "record/scripts/operate.sh",
+   "sha256": "57793a553f45d5b379ea97081a66478df85c5b94a1a52e59943e81e5e04fa98d"
+  },
+  {
+   "bytes": 1370,
+   "path": "record/scripts/operator-policy.json",
+   "sha256": "36d82ee991383f1df29f6d84f16c7bba3c4c3302ebfd62a62aa26ddfe7659b75"
+  },
+  {
+   "bytes": 1556,
+   "path": "record/scripts/operator-setup.sh",
+   "sha256": "686acf6cdd69a7d5df245edc59da55351f18ca0271773e6680844afc5120f7e5"
+  },
+  {
+   "bytes": 7936,
+   "path": "record/scripts/operator-vm.sh",
+   "sha256": "0ceb87043808feedfd39dfbd9f1149a5ec91904d1f66823cc587ddfa6c396e6f"
+  },
+  {
+   "bytes": 981,
+   "path": "record/scripts/probe-vm.sh",
+   "sha256": "1f12625cc6002ac96d5726b96952508d5da4295a9d9ae4b6445204e261651350"
+  },
+  {
+   "bytes": 985,
+   "path": "record/scripts/probe2-vm.sh",
+   "sha256": "a64a70464b5bd50e17c2cddd6ddf84925bc23dfa8f8d7d5d43fa5d0d3ce1f3a6"
+  },
+  {
+   "bytes": 3421,
+   "path": "record/scripts/resume-vm.sh",
+   "sha256": "a7d84848220fc63dda717fc6e677f2ec87a8c5830552bc3f4ec793c39e339944"
+  },
+  {
+   "bytes": 1880,
+   "path": "record/scripts/run.conf",
+   "sha256": "f04bb30746a1a0aad73cd86cddbd4232292a4c1ab747e3dbb9621b9de8f0b87d"
+  },
+  {
+   "bytes": 1230,
+   "path": "record/scripts/wrap-setup.sh",
+   "sha256": "93e298f7b8cbd2877629283d8042f682b624991b008720cba9b45a65f918ec0b"
+  }
+ ],
+ "hash_list": [
+  {
+   "name": "aws.sh",
+   "posted": "record/scripts/aws.sh",
+   "same": false,
+   "sha256": "4046300aa7a96bf078c837ce1e13ec03d133b9c7da3e30ea74372f1cd3948be9"
+  },
+  {
+   "name": "build-vm.sh",
+   "posted": "record/scripts/build-vm.sh",
+   "same": true,
+   "sha256": "e04d084b4483242ecd91d57149bc2443b0195185aac4a4ff9ca5135c49122b46"
+  },
+  {
+   "name": "inputs/archive.sha256",
+   "posted": null,
+   "same": null,
+   "sha256": "6eb38e85110b73c39b90d0fead3ca204bbff019d5361f9af915e75e56e681445"
+  },
+  {
+   "name": "inputs/inputs.sha256",
+   "posted": null,
+   "same": null,
+   "sha256": "2e0de4e436d411fb0c355fe1a3b13a683ba603db0473f68cee32e2dcfb9f6da1"
+  },
+  {
+   "name": "inputs/names-Results.txt",
+   "posted": null,
+   "same": null,
+   "sha256": "8bb8082a5b35e8d43791558175b3174135edd878ac2a2ab592af69b4cf7d1154"
+  },
+  {
+   "name": "inputs/parts.sha256",
+   "posted": null,
+   "same": null,
+   "sha256": "f63d328541d93cad34102a777fa01fc0886c3ff93b107cffa129df02a5ebfd39"
+  },
+  {
+   "name": "inputs/theorems.txt",
+   "posted": null,
+   "same": null,
+   "sha256": "870b0806c68f2caebeebf7c1b5119cb498c7d6e86d2821a8a0c4148c3dcdcc5b"
+  },
+  {
+   "name": "operate.sh",
+   "posted": "record/scripts/operate.sh",
+   "same": true,
+   "sha256": "57793a553f45d5b379ea97081a66478df85c5b94a1a52e59943e81e5e04fa98d"
+  },
+  {
+   "name": "operator-policy.json",
+   "posted": "record/scripts/operator-policy.json",
+   "same": true,
+   "sha256": "36d82ee991383f1df29f6d84f16c7bba3c4c3302ebfd62a62aa26ddfe7659b75"
+  },
+  {
+   "name": "operator-setup.sh",
+   "posted": "record/scripts/operator-setup.sh",
+   "same": true,
+   "sha256": "686acf6cdd69a7d5df245edc59da55351f18ca0271773e6680844afc5120f7e5"
+  },
+  {
+   "name": "run.conf",
+   "posted": "record/scripts/run.conf",
+   "same": false,
+   "sha256": "197c905f3808316f5a14e25001ccc2189246f209634dfaccb6603a1298e838b6"
+  }
+ ],
+ "logs": {
+  "Results-challenge-export": {
+   "accepted": [],
+   "axioms_justified": null,
+   "compare": false,
+   "elapsed": 35,
+   "end": "2026-12-28T19:19:20Z",
+   "env": [],
+   "exit": 0,
+   "jobs": null,
+   "justified": 0,
+   "justified_kinds": [],
+   "logged_as": "Results-challenge-export",
+   "max_rss_kb": 8039408,
+   "messages": [],
+   "peak_rss_gib": [],
+   "sandbox": false,
+   "start": "2026-12-28T19:18:45Z",
+   "time_exit": 0,
+   "tool": "lean4export",
+   "toolchain": null,
+   "wrapper": false
+  },
+  "Results-comparator": {
+   "accepted": [],
+   "axioms_justified": null,
+   "compare": false,
+   "elapsed": null,
+   "end": null,
+   "env": [],
+   "exit": null,
+   "jobs": null,
+   "justified": 0,
+   "justified_kinds": [],
+   "logged_as": null,
+   "max_rss_kb": null,
+   "messages": [
+    "Running Lean default kernel on solution"
+   ],
+   "peak_rss_gib": [],
+   "sandbox": false,
+   "start": "2026-12-28T19:22:27Z",
+   "time_exit": null,
+   "tool": "comparator",
+   "toolchain": "v4.36.0",
+   "wrapper": false
+  },
+  "Results-comparator-collect": {
+   "accepted": [],
+   "axioms_justified": null,
+   "compare": false,
+   "elapsed": 66604,
+   "end": "2026-12-30T13:01:48Z",
+   "env": [],
+   "exit": 0,
+   "jobs": null,
+   "justified": 0,
+   "justified_kinds": [],
+   "logged_as": "Results-comparator-collect",
+   "max_rss_kb": 156469916,
+   "messages": [
+    "Running Lean default kernel on solution",
+    "Lean default kernel accepts the solution",
+    "Your solution is okay!"
+   ],
+   "peak_rss_gib": [],
+   "sandbox": false,
+   "start": "2026-12-29T18:31:44Z",
+   "time_exit": 0,
+   "tool": "comparator",
+   "toolchain": "v4.36.0",
+   "wrapper": true
+  },
+  "Results-comparator-collect-attempt1": {
+   "accepted": [],
+   "axioms_justified": null,
+   "compare": false,
+   "elapsed": 2394,
+   "end": "2026-12-29T18:30:55Z",
+   "env": [
+    "MIMALLOC_GENERIC_COLLECT=1000000"
+   ],
+   "exit": 143,
+   "jobs": null,
+   "justified": 0,
+   "justified_kinds": [],
+   "logged_as": "Results-comparator-collect",
+   "max_rss_kb": 156469776,
+   "messages": [
+    "Running Lean default kernel on solution",
+    "Command terminated by signal 15"
+   ],
+   "peak_rss_gib": [],
+   "sandbox": false,
+   "start": "2026-12-29T17:51:01Z",
+   "time_exit": 0,
+   "tool": "comparator",
+   "toolchain": "v4.36.0",
+   "wrapper": false
+  },
+  "Results-con-leche": {
+   "accepted": [],
+   "axioms_justified": null,
+   "compare": false,
+   "elapsed": 416,
+   "end": "2026-12-28T19:29:24Z",
+   "env": [],
+   "exit": 2,
+   "jobs": 32,
+   "justified": 0,
+   "justified_kinds": [],
+   "logged_as": "Results-con-leche",
+   "max_rss_kb": 3100,
+   "messages": [
+    "con-leche: declined: in-process model of Hironaka.PrincCert: reflexive member Hironaka.PrincCert (--verified)",
+    "Command exited with non-zero status 2"
+   ],
+   "peak_rss_gib": [],
+   "sandbox": true,
+   "start": "2026-12-28T19:22:27Z",
+   "time_exit": 2,
+   "tool": "con-leche",
+   "toolchain": "v4.36.0",
+   "wrapper": false
+  },
+  "Results-con-leche-compare": {
+   "accepted": [
+    114378
+   ],
+   "axioms_justified": 516,
+   "compare": true,
+   "elapsed": 410,
+   "end": "2026-12-28T19:29:18Z",
+   "env": [],
+   "exit": 0,
+   "jobs": 32,
+   "justified": 516,
+   "justified_kinds": [
+    "theorem"
+   ],
+   "logged_as": "Results-con-leche-compare",
+   "max_rss_kb": 3108,
+   "messages": [
+    "con-leche: accepted 114378 declarations, 516 axioms justified by the solution /home/ubuntu/work/x/Results-solution.ndjson (2314919 declarations accepted) (--verified)"
+   ],
+   "peak_rss_gib": [
+    70.65
+   ],
+   "sandbox": true,
+   "start": "2026-12-28T19:22:27Z",
+   "time_exit": 0,
+   "tool": "con-leche",
+   "toolchain": "v4.37.0-rc2",
+   "wrapper": false
+  },
+  "Results-con-leche-v4.37": {
+   "accepted": [
+    2314919
+   ],
+   "axioms_justified": null,
+   "compare": false,
+   "elapsed": 401,
+   "end": "2026-12-28T19:29:09Z",
+   "env": [],
+   "exit": 0,
+   "jobs": 32,
+   "justified": 0,
+   "justified_kinds": [],
+   "logged_as": "Results-con-leche-v4.37",
+   "max_rss_kb": 3104,
+   "messages": [
+    "con-leche: accepted 2314919 declarations (--verified)"
+   ],
+   "peak_rss_gib": [
+    69.96
+   ],
+   "sandbox": true,
+   "start": "2026-12-28T19:22:27Z",
+   "time_exit": 0,
+   "tool": "con-leche",
+   "toolchain": "v4.37.0-rc2",
+   "wrapper": false
+  },
+  "Results-con-ron": {
+   "accepted": [],
+   "axioms_justified": null,
+   "compare": false,
+   "elapsed": 252,
+   "end": "2026-12-28T19:26:40Z",
+   "env": [],
+   "exit": 2,
+   "jobs": 32,
+   "justified": 0,
+   "justified_kinds": [],
+   "logged_as": "Results-con-ron",
+   "max_rss_kb": 3124,
+   "messages": [
+    "con-ron: declined: in-process model of Hironaka.PrincCert: reflexive member Hironaka.PrincCert (--verified)",
+    "Command exited with non-zero status 2"
+   ],
+   "peak_rss_gib": [],
+   "sandbox": true,
+   "start": "2026-12-28T19:22:27Z",
+   "time_exit": 2,
+   "tool": "con-ron",
+   "toolchain": "v4.36.0",
+   "wrapper": false
+  },
+  "Results-con-ron-compare": {
+   "accepted": [],
+   "axioms_justified": null,
+   "compare": true,
+   "elapsed": 402,
+   "end": "2026-12-28T19:29:09Z",
+   "env": [],
+   "exit": 2,
+   "jobs": 32,
+   "justified": 0,
+   "justified_kinds": [],
+   "logged_as": "Results-con-ron-compare",
+   "max_rss_kb": 3116,
+   "messages": [
+    "con-ron: declined: arena: expr constructor at capacity",
+    "Command exited with non-zero status 2"
+   ],
+   "peak_rss_gib": [],
+   "sandbox": true,
+   "start": "2026-12-28T19:22:27Z",
+   "time_exit": 2,
+   "tool": "con-ron",
+   "toolchain": "v4.37.0-rc2",
+   "wrapper": false
+  },
+  "Results-con-ron-v4.37": {
+   "accepted": [],
+   "axioms_justified": null,
+   "compare": false,
+   "elapsed": 402,
+   "end": "2026-12-28T19:29:10Z",
+   "env": [],
+   "exit": 2,
+   "jobs": 32,
+   "justified": 0,
+   "justified_kinds": [],
+   "logged_as": "Results-con-ron-v4.37",
+   "max_rss_kb": 3156,
+   "messages": [
+    "con-ron: declined: arena: expr constructor at capacity",
+    "Command exited with non-zero status 2"
+   ],
+   "peak_rss_gib": [],
+   "sandbox": true,
+   "start": "2026-12-28T19:22:27Z",
+   "time_exit": 2,
+   "tool": "con-ron",
+   "toolchain": "v4.37.0-rc2",
+   "wrapper": false
+  },
+  "Results-lean-paranoid": {
+   "accepted": [],
+   "axioms_justified": null,
+   "compare": false,
+   "elapsed": 72298,
+   "end": "2026-12-29T15:27:26Z",
+   "env": [
+    "MIMALLOC_GENERIC_COLLECT=1000000"
+   ],
+   "exit": 0,
+   "jobs": null,
+   "justified": 0,
+   "justified_kinds": [],
+   "logged_as": "Results-lean-paranoid",
+   "max_rss_kb": 3124,
+   "messages": [
+    "Lean default kernel accepts the solution"
+   ],
+   "peak_rss_gib": [],
+   "sandbox": true,
+   "start": "2026-12-28T19:22:27Z",
+   "time_exit": 0,
+   "tool": "leanchecker-paranoid",
+   "toolchain": "v4.36.0",
+   "wrapper": false
+  },
+  "Results-nanoda": {
+   "accepted": [],
+   "axioms_justified": null,
+   "compare": false,
+   "elapsed": 5940,
+   "end": "2026-12-28T21:01:27Z",
+   "env": [],
+   "exit": 0,
+   "jobs": null,
+   "justified": 0,
+   "justified_kinds": [],
+   "logged_as": "Results-nanoda",
+   "max_rss_kb": 3088,
+   "messages": [],
+   "peak_rss_gib": [],
+   "sandbox": true,
+   "start": "2026-12-28T19:22:27Z",
+   "time_exit": 0,
+   "tool": "nanoda",
+   "toolchain": "v4.36.0",
+   "wrapper": false
+  }
+ },
+ "machines": {
+  "build-gln": {
+   "cut": [
+    "2026-12-28T01:42:20Z"
+   ],
+   "market": [
+    "spot"
+   ],
+   "no_capacity": 0,
+   "refused": 0,
+   "run_conf": {
+    "market": "spot",
+    "type": "c8a.48xlarge"
+   },
+   "terminated": [
+    "2026-12-28T03:13:26Z"
+   ],
+   "type": [
+    "c8a.48xlarge"
+   ],
+   "up": [
+    "2026-12-28T01:40:27Z"
+   ],
+   "zones": null
+  },
+  "build-gln2": {
+   "cut": [
+    "2026-12-28T01:59:46Z"
+   ],
+   "market": [
+    "spot"
+   ],
+   "no_capacity": 0,
+   "refused": 2,
+   "run_conf": {
+    "market": "spot",
+    "type": "c8a.48xlarge"
+   },
+   "terminated": [
+    "2026-12-28T03:13:42Z"
+   ],
+   "type": [
+    "c8a.48xlarge"
+   ],
+   "up": [
+    "2026-12-28T01:57:47Z"
+   ],
+   "zones": null
+  },
+  "build-gln3": {
+   "cut": [
+    "2026-12-28T03:08:49Z"
+   ],
+   "market": [
+    "on-demand"
+   ],
+   "no_capacity": 0,
+   "refused": 0,
+   "run_conf": {
+    "market": "on-demand",
+    "type": "c8a.48xlarge"
+   },
+   "terminated": [
+    "2026-12-28T18:58:36Z"
+   ],
+   "type": [
+    "c8a.48xlarge"
+   ],
+   "up": [
+    "2026-12-28T03:06:53Z"
+   ],
+   "zones": {
+    "state": "terminated",
+    "type": "c8a.48xlarge",
+    "zone": "us-east-1b"
+   }
+  },
+  "check-gln": {
+   "cut": [
+    "2026-12-28T19:01:22Z"
+   ],
+   "market": [
+    "on-demand"
+   ],
+   "no_capacity": 0,
+   "refused": 2,
+   "run_conf": {
+    "market": "on-demand",
+    "type": "r8a.48xlarge"
+   },
+   "terminated": [
+    "2026-12-30T13:28:33Z"
+   ],
+   "type": [
+    "r8a.48xlarge"
+   ],
+   "up": [
+    "2026-12-28T18:59:30Z"
+   ],
+   "zones": {
+    "state": "terminated",
+    "type": "r8a.48xlarge",
+    "zone": "us-east-1f"
+   }
+  },
+  "check-gln2": {
+   "cut": [
+    "2026-12-29T18:50:19Z"
+   ],
+   "market": [
+    "on-demand"
+   ],
+   "no_capacity": 4,
+   "refused": 16,
+   "run_conf": {
+    "market": "on-demand",
+    "type": "r8a.12xlarge"
+   },
+   "terminated": [
+    "2026-12-30T15:23:38Z"
+   ],
+   "type": [
+    "r7a.12xlarge"
+   ],
+   "up": [
+    "2026-12-29T18:48:37Z"
+   ],
+   "zones": {
+    "state": "terminated",
+    "type": "r7a.12xlarge",
+    "zone": "us-east-1c"
+   }
+  }
+ },
+ "manifest": [
+  {
+   "name": "Cli",
+   "rev": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+  },
+  {
+   "name": "LeanSearchClient",
+   "rev": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+  },
+  {
+   "name": "Qq",
+   "rev": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+  },
+  {
+   "name": "aesop",
+   "rev": "355695d523e41d0554926416cba2a2b3544fbbc9"
+  },
+  {
+   "name": "batteries",
+   "rev": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+  },
+  {
+   "name": "importGraph",
+   "rev": "e928b72544873815af278d38681b31c0293588e3"
+  },
+  {
+   "name": "mathlib",
+   "rev": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+  },
+  {
+   "name": "plausible",
+   "rev": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+  },
+  {
+   "name": "proofwidgets",
+   "rev": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+  }
+ ],
+ "memory": {
+  "columns": [
+   "available",
+   "comparator's kernel",
+   "leanchecker-paranoid",
+   "nanoda",
+   "con-leche",
+   "con-ron"
+  ],
+  "kb_per_unit": 1048576,
+  "times": [
+   "2026-12-28T19:22:30Z",
+   "2026-12-28T19:27:31Z",
+   "2026-12-28T19:32:32Z",
+   "2026-12-28T19:37:32Z",
+   "2026-12-28T19:42:33Z",
+   "2026-12-28T19:47:34Z",
+   "2026-12-28T19:52:34Z",
+   "2026-12-28T19:57:35Z",
+   "2026-12-28T20:02:35Z",
+   "2026-12-28T20:07:36Z",
+   "2026-12-28T20:12:37Z",
+   "2026-12-28T20:17:37Z",
+   "2026-12-28T20:22:38Z",
+   "2026-12-28T20:27:39Z",
+   "2026-12-28T20:32:39Z",
+   "2026-12-28T20:37:40Z",
+   "2026-12-28T20:42:40Z",
+   "2026-12-28T20:47:41Z",
+   "2026-12-28T20:52:42Z",
+   "2026-12-28T20:57:42Z",
+   "2026-12-28T21:02:43Z",
+   "2026-12-28T21:07:44Z",
+   "2026-12-28T21:12:44Z",
+   "2026-12-28T21:17:45Z",
+   "2026-12-28T21:22:46Z",
+   "2026-12-28T21:27:46Z",
+   "2026-12-28T21:32:47Z",
+   "2026-12-28T21:37:47Z",
+   "2026-12-28T21:42:48Z",
+   "2026-12-28T21:47:49Z",
+   "2026-12-28T21:52:49Z",
+   "2026-12-28T21:57:50Z",
+   "2026-12-28T22:02:51Z",
+   "2026-12-28T22:07:51Z",
+   "2026-12-28T22:12:52Z",
+   "2026-12-28T22:17:52Z",
+   "2026-12-28T22:22:53Z",
+   "2026-12-28T22:27:54Z",
+   "2026-12-28T22:32:54Z",
+   "2026-12-28T22:37:55Z",
+   "2026-12-28T22:42:56Z",
+   "2026-12-28T22:47:56Z",
+   "2026-12-28T22:52:57Z",
+   "2026-12-28T22:57:58Z",
+   "2026-12-28T23:02:58Z",
+   "2026-12-28T23:07:59Z",
+   "2026-12-28T23:12:59Z",
+   "2026-12-28T23:18:00Z",
+   "2026-12-28T23:23:01Z",
+   "2026-12-28T23:28:01Z",
+   "2026-12-28T23:33:02Z",
+   "2026-12-28T23:38:03Z",
+   "2026-12-28T23:43:03Z",
+   "2026-12-28T23:48:04Z",
+   "2026-12-28T23:53:05Z",
+   "2026-12-28T23:58:05Z",
+   "2026-12-29T00:03:06Z",
+   "2026-12-29T00:08:06Z",
+   "2026-12-29T00:13:07Z",
+   "2026-12-29T00:18:08Z",
+   "2026-12-29T00:23:08Z",
+   "2026-12-29T00:28:09Z",
+   "2026-12-29T00:33:10Z",
+   "2026-12-29T00:38:10Z",
+   "2026-12-29T00:43:11Z",
+   "2026-12-29T00:48:12Z",
+   "2026-12-29T00:53:12Z",
+   "2026-12-29T00:58:13Z",
+   "2026-12-29T01:03:13Z",
+   "2026-12-29T01:08:14Z",
+   "2026-12-29T01:13:15Z",
+   "2026-12-29T01:18:15Z",
+   "2026-12-29T01:23:16Z",
+   "2026-12-29T01:28:17Z",
+   "2026-12-29T01:33:17Z",
+   "2026-12-29T01:38:18Z",
+   "2026-12-29T01:43:19Z",
+   "2026-12-29T01:48:19Z",
+   "2026-12-29T01:53:20Z",
+   "2026-12-29T01:58:20Z",
+   "2026-12-29T02:03:21Z",
+   "2026-12-29T02:08:22Z",
+   "2026-12-29T02:13:22Z",
+   "2026-12-29T02:18:23Z",
+   "2026-12-29T02:23:24Z",
+   "2026-12-29T02:28:24Z",
+   "2026-12-29T02:33:25Z",
+   "2026-12-29T02:38:26Z",
+   "2026-12-29T02:43:26Z",
+   "2026-12-29T02:48:27Z",
+   "2026-12-29T02:53:27Z",
+   "2026-12-29T02:58:28Z",
+   "2026-12-29T03:03:29Z",
+   "2026-12-29T03:08:29Z",
+   "2026-12-29T03:13:30Z",
+   "2026-12-29T03:18:31Z",
+   "2026-12-29T03:23:31Z",
+   "2026-12-29T03:28:32Z",
+   "2026-12-29T03:33:33Z",
+   "2026-12-29T03:38:33Z",
+   "2026-12-29T03:43:34Z",
+   "2026-12-29T03:48:34Z",
+   "2026-12-29T03:53:35Z",
+   "2026-12-29T03:58:36Z",
+   "2026-12-29T04:03:36Z",
+   "2026-12-29T04:08:37Z",
+   "2026-12-29T04:13:38Z",
+   "2026-12-29T04:18:38Z",
+   "2026-12-29T04:23:39Z",
+   "2026-12-29T04:28:39Z",
+   "2026-12-29T04:33:40Z",
+   "2026-12-29T04:38:41Z",
+   "2026-12-29T04:43:41Z",
+   "2026-12-29T04:48:42Z",
+   "2026-12-29T04:53:43Z",
+   "2026-12-29T04:58:43Z",
+   "2026-12-29T05:03:44Z",
+   "2026-12-29T05:08:45Z",
+   "2026-12-29T05:13:45Z",
+   "2026-12-29T05:18:46Z",
+   "2026-12-29T05:23:46Z",
+   "2026-12-29T05:28:47Z",
+   "2026-12-29T05:33:48Z",
+   "2026-12-29T05:38:48Z",
+   "2026-12-29T05:43:49Z",
+   "2026-12-29T05:48:50Z",
+   "2026-12-29T05:53:50Z",
+   "2026-12-29T05:58:51Z",
+   "2026-12-29T06:03:51Z",
+   "2026-12-29T06:08:52Z",
+   "2026-12-29T06:13:53Z",
+   "2026-12-29T06:18:53Z",
+   "2026-12-29T06:23:54Z",
+   "2026-12-29T06:28:55Z",
+   "2026-12-29T06:33:55Z",
+   "2026-12-29T06:38:56Z",
+   "2026-12-29T06:43:57Z",
+   "2026-12-29T06:48:57Z",
+   "2026-12-29T06:53:58Z",
+   "2026-12-29T06:58:58Z",
+   "2026-12-29T07:03:59Z",
+   "2026-12-29T07:09:00Z",
+   "2026-12-29T07:14:00Z",
+   "2026-12-29T07:19:01Z",
+   "2026-12-29T07:24:02Z",
+   "2026-12-29T07:29:02Z",
+   "2026-12-29T07:34:03Z",
+   "2026-12-29T07:39:04Z",
+   "2026-12-29T07:44:04Z",
+   "2026-12-29T07:49:05Z",
+   "2026-12-29T07:54:06Z",
+   "2026-12-29T07:59:07Z",
+   "2026-12-29T08:04:07Z",
+   "2026-12-29T08:09:08Z",
+   "2026-12-29T08:14:09Z",
+   "2026-12-29T08:19:10Z",
+   "2026-12-29T08:24:10Z",
+   "2026-12-29T08:29:11Z",
+   "2026-12-29T08:34:12Z",
+   "2026-12-29T08:39:12Z",
+   "2026-12-29T08:44:13Z",
+   "2026-12-29T08:49:14Z",
+   "2026-12-29T08:54:15Z",
+   "2026-12-29T08:59:15Z",
+   "2026-12-29T09:04:16Z",
+   "2026-12-29T09:09:17Z",
+   "2026-12-29T09:14:18Z",
+   "2026-12-29T09:19:18Z",
+   "2026-12-29T09:24:19Z",
+   "2026-12-29T09:29:20Z",
+   "2026-12-29T09:34:20Z",
+   "2026-12-29T09:39:21Z",
+   "2026-12-29T09:44:22Z",
+   "2026-12-29T09:49:23Z",
+   "2026-12-29T09:54:23Z",
+   "2026-12-29T09:59:24Z",
+   "2026-12-29T10:04:25Z",
+   "2026-12-29T10:09:25Z",
+   "2026-12-29T10:14:26Z",
+   "2026-12-29T10:19:27Z",
+   "2026-12-29T10:24:28Z",
+   "2026-12-29T10:29:28Z",
+   "2026-12-29T10:34:29Z",
+   "2026-12-29T10:39:30Z",
+   "2026-12-29T10:44:30Z",
+   "2026-12-29T10:49:31Z",
+   "2026-12-29T10:54:32Z",
+   "2026-12-29T10:59:33Z",
+   "2026-12-29T11:04:33Z",
+   "2026-12-29T11:09:34Z",
+   "2026-12-29T11:14:35Z",
+   "2026-12-29T11:19:36Z",
+   "2026-12-29T11:24:36Z",
+   "2026-12-29T11:29:37Z",
+   "2026-12-29T11:34:38Z",
+   "2026-12-29T11:39:39Z",
+   "2026-12-29T11:44:39Z",
+   "2026-12-29T11:49:40Z",
+   "2026-12-29T11:54:41Z",
+   "2026-12-29T11:59:41Z",
+   "2026-12-29T12:04:42Z",
+   "2026-12-29T12:09:43Z",
+   "2026-12-29T12:14:44Z",
+   "2026-12-29T12:19:44Z",
+   "2026-12-29T12:24:45Z",
+   "2026-12-29T12:29:46Z",
+   "2026-12-29T12:34:46Z",
+   "2026-12-29T12:39:47Z",
+   "2026-12-29T12:44:48Z",
+   "2026-12-29T12:49:49Z",
+   "2026-12-29T12:54:49Z",
+   "2026-12-29T12:59:50Z",
+   "2026-12-29T13:04:51Z",
+   "2026-12-29T13:09:52Z",
+   "2026-12-29T13:14:52Z",
+   "2026-12-29T13:19:53Z",
+   "2026-12-29T13:24:54Z",
+   "2026-12-29T13:29:54Z",
+   "2026-12-29T13:34:55Z",
+   "2026-12-29T13:39:56Z",
+   "2026-12-29T13:44:57Z",
+   "2026-12-29T13:49:57Z",
+   "2026-12-29T13:54:58Z",
+   "2026-12-29T13:59:59Z",
+   "2026-12-29T14:05:00Z",
+   "2026-12-29T14:10:00Z",
+   "2026-12-29T14:15:01Z",
+   "2026-12-29T14:20:02Z",
+   "2026-12-29T14:25:02Z",
+   "2026-12-29T14:30:03Z",
+   "2026-12-29T14:35:04Z",
+   "2026-12-29T14:40:05Z",
+   "2026-12-29T14:45:05Z",
+   "2026-12-29T14:50:06Z",
+   "2026-12-29T14:55:07Z",
+   "2026-12-29T15:00:07Z",
+   "2026-12-29T15:05:08Z",
+   "2026-12-29T15:10:09Z",
+   "2026-12-29T15:15:10Z",
+   "2026-12-29T15:20:10Z",
+   "2026-12-29T15:25:11Z",
+   "2026-12-29T15:30:12Z",
+   "2026-12-29T15:35:12Z",
+   "2026-12-29T15:40:13Z",
+   "2026-12-29T15:45:14Z",
+   "2026-12-29T15:50:14Z",
+   "2026-12-29T15:55:15Z",
+   "2026-12-29T16:00:16Z",
+   "2026-12-29T16:05:16Z",
+   "2026-12-29T16:10:17Z",
+   "2026-12-29T16:15:18Z",
+   "2026-12-29T16:20:19Z",
+   "2026-12-29T16:25:19Z",
+   "2026-12-29T16:30:20Z",
+   "2026-12-29T16:35:21Z",
+   "2026-12-29T16:40:21Z",
+   "2026-12-29T16:45:22Z",
+   "2026-12-29T16:50:23Z",
+   "2026-12-29T16:55:23Z",
+   "2026-12-29T17:00:24Z",
+   "2026-12-29T17:05:25Z",
+   "2026-12-29T17:10:25Z",
+   "2026-12-29T17:15:26Z",
+   "2026-12-29T17:20:27Z",
+   "2026-12-29T17:25:27Z",
+   "2026-12-29T17:30:28Z",
+   "2026-12-29T17:35:29Z",
+   "2026-12-29T17:40:29Z",
+   "2026-12-29T17:45:30Z",
+   "2026-12-29T17:50:31Z",
+   "2026-12-29T17:55:31Z",
+   "2026-12-29T18:00:32Z",
+   "2026-12-29T18:05:33Z",
+   "2026-12-29T18:10:33Z",
+   "2026-12-29T18:15:34Z",
+   "2026-12-29T18:20:35Z",
+   "2026-12-29T18:25:35Z",
+   "2026-12-29T18:30:36Z",
+   "2026-12-29T18:35:36Z",
+   "2026-12-29T18:40:37Z",
+   "2026-12-29T18:45:38Z",
+   "2026-12-29T18:50:39Z",
+   "2026-12-29T18:55:39Z",
+   "2026-12-29T19:00:40Z",
+   "2026-12-29T19:05:41Z",
+   "2026-12-29T19:10:41Z",
+   "2026-12-29T19:15:42Z",
+   "2026-12-29T19:20:43Z",
+   "2026-12-29T19:25:43Z",
+   "2026-12-29T19:30:44Z",
+   "2026-12-29T19:35:45Z",
+   "2026-12-29T19:40:45Z",
+   "2026-12-29T19:45:46Z",
+   "2026-12-29T19:50:46Z",
+   "2026-12-29T19:55:47Z",
+   "2026-12-29T20:00:48Z",
+   "2026-12-29T20:05:48Z",
+   "2026-12-29T20:10:49Z",
+   "2026-12-29T20:15:49Z",
+   "2026-12-29T20:20:50Z",
+   "2026-12-29T20:25:51Z",
+   "2026-12-29T20:30:51Z",
+   "2026-12-29T20:35:52Z",
+   "2026-12-29T20:40:52Z",
+   "2026-12-29T20:45:53Z",
+   "2026-12-29T20:50:54Z",
+   "2026-12-29T20:55:54Z",
+   "2026-12-29T21:00:55Z",
+   "2026-12-29T21:05:55Z",
+   "2026-12-29T21:10:56Z",
+   "2026-12-29T21:15:57Z",
+   "2026-12-29T21:20:57Z",
+   "2026-12-29T21:25:58Z",
+   "2026-12-29T21:30:59Z",
+   "2026-12-29T21:35:59Z",
+   "2026-12-29T21:41:00Z",
+   "2026-12-29T21:46:00Z",
+   "2026-12-29T21:51:01Z",
+   "2026-12-29T21:56:02Z",
+   "2026-12-29T22:01:02Z",
+   "2026-12-29T22:06:03Z",
+   "2026-12-29T22:11:04Z",
+   "2026-12-29T22:16:04Z",
+   "2026-12-29T22:21:05Z",
+   "2026-12-29T22:26:05Z",
+   "2026-12-29T22:31:06Z",
+   "2026-12-29T22:36:07Z",
+   "2026-12-29T22:41:07Z",
+   "2026-12-29T22:46:08Z",
+   "2026-12-29T22:51:08Z",
+   "2026-12-29T22:56:09Z",
+   "2026-12-29T23:01:10Z",
+   "2026-12-29T23:06:10Z",
+   "2026-12-29T23:11:11Z",
+   "2026-12-29T23:16:12Z",
+   "2026-12-29T23:21:12Z",
+   "2026-12-29T23:26:13Z",
+   "2026-12-29T23:31:13Z",
+   "2026-12-29T23:36:14Z",
+   "2026-12-29T23:41:15Z",
+   "2026-12-29T23:46:15Z",
+   "2026-12-29T23:51:16Z",
+   "2026-12-29T23:56:16Z",
+   "2026-12-30T00:01:17Z",
+   "2026-12-30T00:06:18Z",
+   "2026-12-30T00:11:18Z",
+   "2026-12-30T00:16:19Z",
+   "2026-12-30T00:21:19Z",
+   "2026-12-30T00:26:20Z",
+   "2026-12-30T00:31:21Z",
+   "2026-12-30T00:36:21Z",
+   "2026-12-30T00:41:22Z",
+   "2026-12-30T00:46:22Z",
+   "2026-12-30T00:51:23Z",
+   "2026-12-30T00:56:24Z",
+   "2026-12-30T01:01:24Z",
+   "2026-12-30T01:06:25Z",
+   "2026-12-30T01:11:25Z",
+   "2026-12-30T01:16:26Z",
+   "2026-12-30T01:21:27Z",
+   "2026-12-30T01:26:27Z",
+   "2026-12-30T01:31:28Z",
+   "2026-12-30T01:36:28Z",
+   "2026-12-30T01:41:29Z",
+   "2026-12-30T01:46:30Z",
+   "2026-12-30T01:51:30Z",
+   "2026-12-30T01:56:31Z",
+   "2026-12-30T02:01:32Z",
+   "2026-12-30T02:06:32Z",
+   "2026-12-30T02:11:33Z",
+   "2026-12-30T02:16:33Z",
+   "2026-12-30T02:21:34Z",
+   "2026-12-30T02:26:35Z",
+   "2026-12-30T02:31:35Z",
+   "2026-12-30T02:36:36Z",
+   "2026-12-30T02:41:36Z",
+   "2026-12-30T02:46:37Z",
+   "2026-12-30T02:51:38Z",
+   "2026-12-30T02:56:38Z",
+   "2026-12-30T03:01:39Z",
+   "2026-12-30T03:06:40Z",
+   "2026-12-30T03:11:40Z",
+   "2026-12-30T03:16:41Z",
+   "2026-12-30T03:21:41Z",
+   "2026-12-30T03:26:42Z",
+   "2026-12-30T03:31:43Z",
+   "2026-12-30T03:36:43Z",
+   "2026-12-30T03:41:44Z",
+   "2026-12-30T03:46:44Z",
+   "2026-12-30T03:51:45Z",
+   "2026-12-30T03:56:46Z",
+   "2026-12-30T04:01:46Z",
+   "2026-12-30T04:06:47Z",
+   "2026-12-30T04:11:47Z",
+   "2026-12-30T04:16:48Z",
+   "2026-12-30T04:21:49Z",
+   "2026-12-30T04:26:49Z",
+   "2026-12-30T04:31:50Z",
+   "2026-12-30T04:36:50Z",
+   "2026-12-30T04:41:51Z",
+   "2026-12-30T04:46:52Z",
+   "2026-12-30T04:51:52Z",
+   "2026-12-30T04:56:53Z",
+   "2026-12-30T05:01:53Z",
+   "2026-12-30T05:06:54Z",
+   "2026-12-30T05:11:55Z",
+   "2026-12-30T05:16:55Z",
+   "2026-12-30T05:21:56Z",
+   "2026-12-30T05:26:56Z",
+   "2026-12-30T05:31:57Z",
+   "2026-12-30T05:36:58Z",
+   "2026-12-30T05:41:58Z",
+   "2026-12-30T05:46:59Z",
+   "2026-12-30T05:51:59Z",
+   "2026-12-30T05:57:00Z",
+   "2026-12-30T06:02:01Z",
+   "2026-12-30T06:07:01Z",
+   "2026-12-30T06:12:02Z",
+   "2026-12-30T06:17:02Z",
+   "2026-12-30T06:22:03Z",
+   "2026-12-30T06:27:04Z",
+   "2026-12-30T06:32:04Z",
+   "2026-12-30T06:37:05Z",
+   "2026-12-30T06:42:06Z",
+   "2026-12-30T06:47:06Z",
+   "2026-12-30T06:52:07Z",
+   "2026-12-30T06:57:07Z",
+   "2026-12-30T07:02:08Z",
+   "2026-12-30T07:07:09Z",
+   "2026-12-30T07:12:09Z",
+   "2026-12-30T07:17:10Z",
+   "2026-12-30T07:22:11Z",
+   "2026-12-30T07:27:11Z",
+   "2026-12-30T07:32:12Z",
+   "2026-12-30T07:37:12Z",
+   "2026-12-30T07:42:13Z",
+   "2026-12-30T07:47:13Z",
+   "2026-12-30T07:52:14Z",
+   "2026-12-30T07:57:15Z",
+   "2026-12-30T08:02:15Z",
+   "2026-12-30T08:07:16Z",
+   "2026-12-30T08:12:17Z",
+   "2026-12-30T08:17:17Z",
+   "2026-12-30T08:22:18Z",
+   "2026-12-30T08:27:19Z",
+   "2026-12-30T08:32:19Z",
+   "2026-12-30T08:37:20Z",
+   "2026-12-30T08:42:20Z",
+   "2026-12-30T08:47:21Z",
+   "2026-12-30T08:52:22Z",
+   "2026-12-30T08:57:22Z",
+   "2026-12-30T09:02:23Z",
+   "2026-12-30T09:07:23Z",
+   "2026-12-30T09:12:24Z",
+   "2026-12-30T09:17:25Z",
+   "2026-12-30T09:22:25Z",
+   "2026-12-30T09:27:26Z",
+   "2026-12-30T09:32:26Z",
+   "2026-12-30T09:37:27Z",
+   "2026-12-30T09:42:28Z",
+   "2026-12-30T09:47:28Z",
+   "2026-12-30T09:52:29Z",
+   "2026-12-30T09:57:30Z",
+   "2026-12-30T10:02:30Z",
+   "2026-12-30T10:07:31Z",
+   "2026-12-30T10:12:32Z",
+   "2026-12-30T10:17:32Z",
+   "2026-12-30T10:22:33Z",
+   "2026-12-30T10:27:33Z",
+   "2026-12-30T10:32:34Z",
+   "2026-12-30T10:37:35Z",
+   "2026-12-30T10:42:35Z",
+   "2026-12-30T10:47:36Z",
+   "2026-12-30T10:52:37Z",
+   "2026-12-30T10:57:37Z",
+   "2026-12-30T11:02:38Z",
+   "2026-12-30T11:07:38Z",
+   "2026-12-30T11:12:39Z",
+   "2026-12-30T11:17:40Z",
+   "2026-12-30T11:22:40Z",
+   "2026-12-30T11:27:41Z",
+   "2026-12-30T11:32:42Z",
+   "2026-12-30T11:37:42Z",
+   "2026-12-30T11:42:43Z",
+   "2026-12-30T11:47:43Z",
+   "2026-12-30T11:52:44Z",
+   "2026-12-30T11:57:45Z",
+   "2026-12-30T12:02:45Z",
+   "2026-12-30T12:07:46Z",
+   "2026-12-30T12:12:47Z",
+   "2026-12-30T12:17:47Z",
+   "2026-12-30T12:22:48Z",
+   "2026-12-30T12:27:48Z",
+   "2026-12-30T12:32:49Z",
+   "2026-12-30T12:37:50Z",
+   "2026-12-30T12:42:50Z",
+   "2026-12-30T12:47:51Z",
+   "2026-12-30T12:52:51Z",
+   "2026-12-30T12:57:52Z",
+   "2026-12-30T13:02:53Z",
+   "2026-12-30T13:07:53Z",
+   "2026-12-30T13:12:54Z",
+   "2026-12-30T13:17:55Z",
+   "2026-12-30T13:22:55Z"
+  ],
+  "values": [
+   [
+    1454,
+    null,
+    0,
+    0,
+    14,
+    2
+   ],
+   [
+    1133,
+    null,
+    23,
+    23,
+    169,
+    83
+   ],
+   [
+    1333,
+    null,
+    46,
+    41,
+    null,
+    null
+   ],
+   [
+    1261,
+    null,
+    66,
+    65,
+    null,
+    null
+   ],
+   [
+    1196,
+    null,
+    93,
+    82,
+    null,
+    null
+   ],
+   [
+    1125,
+    null,
+    112,
+    82,
+    null,
+    null
+   ],
+   [
+    1149,
+    null,
+    132,
+    82,
+    null,
+    null
+   ],
+   [
+    1149,
+    null,
+    131,
+    82,
+    null,
+    null
+   ],
+   [
+    1148,
+    null,
+    131,
+    83,
+    null,
+    null
+   ],
+   [
+    1167,
+    8,
+    131,
+    82,
+    null,
+    null
+   ],
+   [
+    1140,
+    35,
+    131,
+    83,
+    null,
+    null
+   ],
+   [
+    1117,
+    56,
+    131,
+    84,
+    null,
+    null
+   ],
+   [
+    1091,
+    84,
+    131,
+    83,
+    null,
+    null
+   ],
+   [
+    1069,
+    105,
+    131,
+    83,
+    null,
+    null
+   ],
+   [
+    1065,
+    105,
+    131,
+    88,
+    null,
+    null
+   ],
+   [
+    1068,
+    105,
+    131,
+    85,
+    null,
+    null
+   ],
+   [
+    1068,
+    105,
+    131,
+    84,
+    null,
+    null
+   ],
+   [
+    1071,
+    105,
+    131,
+    82,
+    null,
+    null
+   ],
+   [
+    1071,
+    105,
+    131,
+    82,
+    null,
+    null
+   ],
+   [
+    1062,
+    105,
+    131,
+    90,
+    null,
+    null
+   ],
+   [
+    1152,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1152,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1149,
+    105,
+    131,
+    null,
+    null,
+    5
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1141,
+    105,
+    131,
+    null,
+    null,
+    12
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1129,
+    105,
+    131,
+    null,
+    null,
+    25
+   ],
+   [
+    1151,
+    105,
+    131,
+    null,
+    null,
+    2
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1131,
+    106,
+    131,
+    null,
+    null,
+    22
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1135,
+    105,
+    132,
+    null,
+    null,
+    17
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1132,
+    105,
+    131,
+    null,
+    null,
+    22
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1135,
+    105,
+    131,
+    null,
+    null,
+    18
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1131,
+    105,
+    131,
+    null,
+    null,
+    22
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    106,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1154,
+    105,
+    131,
+    null,
+    null,
+    null
+   ],
+   [
+    1153,
+    105,
+    132,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    106,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1263,
+    106,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1239,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1211,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1190,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1169,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1180,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1180,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1189,
+    124,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1266,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1242,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1213,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1192,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1171,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1180,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1180,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1180,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1228,
+    111,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1200,
+    139,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1179,
+    160,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1151,
+    189,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1130,
+    209,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1127,
+    212,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1128,
+    211,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1286,
+    105,
+    null,
+    null,
+    null,
+    null
+   ]
+  ]
+ },
+ "names": {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "axioms_listed": 3,
+  "distinct": 3891,
+  "lines": 3891,
+  "others": [
+   "Char",
+   "Char.ofNat",
+   "List",
+   "Nat",
+   "Nat.add",
+   "Nat.beq",
+   "Nat.ble",
+   "Nat.div",
+   "Nat.gcd",
+   "Nat.land",
+   "Nat.lor",
+   "Nat.mod",
+   "Nat.mul",
+   "Nat.pow",
+   "Nat.shiftLeft",
+   "Nat.shiftRight",
+   "Nat.sub",
+   "Nat.xor",
+   "Quot",
+   "Quot.ind",
+   "Quot.lift",
+   "Quot.mk",
+   "String",
+   "String.mk",
+   "String.ofList",
+   "autoParam",
+   "eagerReduce",
+   "optParam",
+   "outParam",
+   "semiOutParam"
+  ],
+  "theorems": 3858,
+  "theorems_listed": 3858
+ },
+ "operator": {
+  "copied_from": [
+   "2026-12-30T15:27:44Z",
+   "2026-12-30T15:39:09Z"
+  ],
+  "copied_to": [
+   "run.conf",
+   "aws.sh",
+   "operate.sh",
+   "build-vm.sh",
+   "operator-setup.sh",
+   "operator-policy.json",
+   "inputs",
+   "parts"
+  ],
+  "copied_to_at": "2026-12-28T01:39:35Z",
+  "last": "2026-12-30T15:40:14Z",
+  "role": "2026-12-28T01:38:12Z",
+  "terminated": "2026-12-30T15:39:41Z",
+  "type": "m7a.xlarge",
+  "up": "2026-12-28T01:38:54Z",
+  "zones": {
+   "state": "terminated",
+   "type": "m7a.xlarge",
+   "zone": "us-east-1a"
+  }
+ },
+ "packages": [
+  {
+   "name": "mathlib",
+   "rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+   "url": "https://github.com/leanprover-community/mathlib4.git"
+  },
+  {
+   "name": "plausible",
+   "rev": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+   "url": "https://github.com/leanprover-community/plausible"
+  },
+  {
+   "name": "LeanSearchClient",
+   "rev": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+   "url": "https://github.com/leanprover-community/LeanSearchClient"
+  },
+  {
+   "name": "importGraph",
+   "rev": "e928b72544873815af278d38681b31c0293588e3",
+   "url": "https://github.com/leanprover-community/import-graph"
+  },
+  {
+   "name": "proofwidgets",
+   "rev": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+   "url": "https://github.com/leanprover-community/ProofWidgets4"
+  },
+  {
+   "name": "aesop",
+   "rev": "355695d523e41d0554926416cba2a2b3544fbbc9",
+   "url": "https://github.com/leanprover-community/aesop"
+  },
+  {
+   "name": "Qq",
+   "rev": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+   "url": "https://github.com/leanprover-community/quote4"
+  },
+  {
+   "name": "batteries",
+   "rev": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+   "url": "https://github.com/leanprover-community/batteries"
+  },
+  {
+   "name": "Cli",
+   "rev": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+   "url": "https://github.com/leanprover/lean4-cli"
+  }
+ ],
+ "page_names": {
+  "build-gln": 0,
+  "build-gln2": 0,
+  "build-gln3": 1,
+  "check-gln": 1,
+  "check-gln2": 0
+ },
+ "probes": {
+  "probe-vm.sh": [
+   857000000,
+   1285000000,
+   428000000,
+   1071000000,
+   643000000
+  ],
+  "probe2-vm.sh": [
+   1178000000,
+   1232000000,
+   1125000000,
+   1259000000,
+   1098000000
+  ]
+ },
+ "scripts": [
+  {
+   "lines": 104,
+   "path": "record/scripts/aws.sh"
+  },
+  {
+   "lines": 100,
+   "path": "record/scripts/build-vm.sh"
+  },
+  {
+   "lines": 180,
+   "path": "record/scripts/check-vm.sh"
+  },
+  {
+   "lines": 19,
+   "path": "record/scripts/cmp3-vm.sh"
+  },
+  {
+   "lines": 33,
+   "path": "record/scripts/operate.sh"
+  },
+  {
+   "lines": 61,
+   "path": "record/scripts/operator-policy.json"
+  },
+  {
+   "lines": 17,
+   "path": "record/scripts/operator-setup.sh"
+  },
+  {
+   "lines": 89,
+   "path": "record/scripts/operator-vm.sh"
+  },
+  {
+   "lines": 10,
+   "path": "record/scripts/probe-vm.sh"
+  },
+  {
+   "lines": 10,
+   "path": "record/scripts/probe2-vm.sh"
+  },
+  {
+   "lines": 42,
+   "path": "record/scripts/resume-vm.sh"
+  },
+  {
+   "lines": 20,
+   "path": "record/scripts/run.conf"
+  },
+  {
+   "lines": 15,
+   "path": "record/scripts/wrap-setup.sh"
+  }
+ ],
+ "sha256sums": {
+  "Results-challenge.ndjson": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+  "Results-challenge.ndjson.zst": "803c1bed10f74e2dff278e6162e6cc042814573a882150335451a0e18b9c2748",
+  "Results-solution.ndjson": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7",
+  "Results-solution.ndjson.zst": "257599ce1ff67123c6f83d8e811325f8a4a8e78fc0b979e37ea6f631adcb9594"
+ },
+ "toolchain": "leanprover/lean4:v4.34.1"
+}

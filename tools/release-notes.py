@@ -25,7 +25,8 @@ WHAT = {"TREE_SHA256": "sizes and imports of every Lean file of the checkout, by
         "READINGS_SHA256": "a second reading of the readings of T45 to T51, by `tools/check-readings.py`",
         "TACTICS_SHA256": "the tactic words of the sources, counted as text by `tools/lean-tactics/tactics.py`",
         "DEPTH_SHA256": "every declaration under the theorems by its distance from them, by "
-                        "`tools/lean-deps/depth.py`"}
+                        "`tools/lean-deps/depth.py`",
+        "RECORD_SHA256": "what the files Sutherland's page links say, by `tools/read-record.py`"}
 
 
 def main(tag, pins_path, manifest_path):

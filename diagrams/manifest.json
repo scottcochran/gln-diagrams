@@ -29,6 +29,16 @@
   "links_out": 0,
   "links_ext": 0
  },
+ "F4": {
+  "file": "F4-record-2026.12.30.svg",
+  "title": "The page's record: 51 files of the run, beside the page and beside this repository's own readings",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 0,
+  "links_ext": 0
+ },
  "R1": {
   "file": "R1-results-2026.12.30.svg",
   "title": "The 29 theorems of the challenge: what `Results` states, which theorems restate others, and what has been checked",

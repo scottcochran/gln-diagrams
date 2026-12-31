@@ -47,6 +47,7 @@ LEAN_COMMIT = "5045d0056413266e57c625dcd7c365b10e377c52"
 READINGS_SHA256 = "a20141e185a6f0919b25d328b920820afa59d34c9ac5aae9fd0d5fd7441a02a4"   # src/readings-checked.json, written by tools/check-readings.py from a second reading of T45 to T51
 TACTICS_SHA256 = "7019cfaaf888e8f712ab75e186f7aa9080736fcc40423c83709f90851691960f"    # src/lean-tactics.json, written by tools/lean-tactics/tactics.py
 DEPTH_SHA256 = "fe4fa09d0d55f8f7a955d5a26abf8bbbaeb0f8ba710bfef55818f9c07e1e7294"      # src/lean-depth.json, written by tools/lean-deps/depth.py
+RECORD_SHA256 = "7149425ac35f52b817f8bc8c3703ab0c46abc4379716653a03b6b1a92c4e3010"     # src/page-record.json, written by tools/read-record.py from the files the page links
 
 ROOT = pathlib.Path(os.environ.get("GLN_CHECKOUT") or HERE.parents[2] / "gln").resolve()
 BLOB = f"https://github.com/{REPO}/blob/{GLN_COMMIT}/"
@@ -479,6 +480,30 @@ def load_depth(g, traces):
         raise ValueError(f"src/lean-depth.json: sectors {sorted(extra)} are no directory of the tree, or its "
                          "sectors and rings do not add up")
     return a
+
+
+def load_record(g):
+    """src/page-record.json, checked: its hash, and that it was read from the page src/sutherland.json records.
+    Every file it read becomes a source a poster may link to (lib.SOURCES)."""
+    raw = (HERE / "page-record.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != RECORD_SHA256:
+        raise ValueError("src/page-record.json does not hash to RECORD_SHA256: read what tools/read-record.py "
+                         "changed, re-read F4 against the record, and update the pin")
+    r = json.loads(raw)
+    if r["about"]["page_sha256"] != g.page["page_sha256"] or r["about"]["url"] != g.page["url"]:
+        raise ValueError("src/page-record.json was read from another state of the page than src/sutherland.json: "
+                         "fetch the record again (tools/read-record.py --fetch) and re-read F4")
+    paths = [f["path"] for f in r["files"]]
+    if len(set(paths)) != len(paths) or r["about"]["files"] != len(paths):
+        raise ValueError("src/page-record.json lists a file twice, or miscounts its files")
+    lib.SOURCES.update({"record:" + p: g.page["url"] + p for p in paths + r["about"]["not_fetched"]})
+    return r
+
+
+def record_link(g, path, text=None):
+    """A code run naming a file of the page's record, linked to it on the page's server. The link is to a file
+    that can change; page-record.json holds the hash of the copy that was read."""
+    return f"[[@{g.page['url']}{path}|`{text or path.rsplit('/', 1)[-1]}`]]"
 
 
 def load_tactics(g):

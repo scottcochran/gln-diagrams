@@ -24,7 +24,8 @@ PINS = ROOT / "diagrams" / "src" / "gln.py"
 DERIVED = {"TREE_SHA256": "gln-tree.json", "PAGE_SHA256": "sutherland.json", "USES_SHA256": "lean-uses.json",
            "TRACE_SHA256": "lean-traces.json", "GATES_SHA256": "lean-gates.json",
            "LIBRARY_SHA256": "lean-library.json", "READINGS_SHA256": "readings-checked.json",
-           "TACTICS_SHA256": "lean-tactics.json", "DEPTH_SHA256": "lean-depth.json"}
+           "TACTICS_SHA256": "lean-tactics.json", "DEPTH_SHA256": "lean-depth.json",
+           "RECORD_SHA256": "page-record.json"}
 LIBRARY = {"MATHLIB_COMMIT": "leanprover-community/mathlib4", "BATTERIES_COMMIT": "leanprover-community/batteries",
            "LEAN_COMMIT": "leanprover/lean4"}
 

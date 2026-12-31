@@ -29,7 +29,8 @@ expected_names = ["EXPECTED", "CITES", "COUNTS", "VERDICTS", "AGREEMENT", "ABSEN
                   "N_UNREACHED", "THEOREM", "UNDER", "DIRECT", "ROUTE", "CHAIN", "GATES", "LEVELS", "DIRECTORIES", "PLACED", "CITED", "MIDDLE",
                   "FIRST_GATE", "CHAINS", "ENTRIES", "ROUTES", "DEPTHS", "TOP_DIRECTORY", "STATEMENTS", "CALLS", "N_SHARED", "GATE", "READ_IN", "RUNS",
                   "RULE", "FAMILIES", "AREAS", "ORIGINS", "SORRY", "LEFT_IN", "WITH_BY", "BY_EYE",
-                  "DEPTH", "PEAK", "SECTORS", "FARTHEST", "N_MARKS", "NEAREST"]
+                  "DEPTH", "PEAK", "SECTORS", "FARTHEST", "N_MARKS", "NEAREST",
+                  "LOGS", "OURS", "DIFFERS"]
 # A change to these makes a release MINOR: the arrows of R1, and the verdicts of the checks.
 minor_names = ["EXPECTED", "CITES", "VERDICTS", "REACHES", "SHARED", "ROUTE", "CHAIN"]
 
@@ -122,6 +123,12 @@ name = "DEPTH_SHA256"
 file = "diagrams/src/lean-depth.json"
 meta = "diagrams/src/lean-depth.json"  # as lean-uses.json
 refresh = "uv run --no-project --python 3.12 --with numpy python tools/lean-deps/depth.py DATA_DIR/index DATA_DIR/declared.txt DATA_DIR/where.tsv ../gln DATA_DIR/meta.json diagrams/src/lean-traces.json > diagrams/src/lean-depth.json   # after lean-traces.json; then re-read T55"
+
+[[pins.derived]]
+name = "RECORD_SHA256"
+file = "diagrams/src/page-record.json"
+meta = "diagrams/src/page-record.json"  # it records the hash of the page it was fetched from, the rule's number, and the size and hash of every file read
+refresh = "python3 tools/read-record.py --fetch DIR (a new folder outside the tree; after tools/read-page.py); python3 tools/read-record.py --dir DIR --update; then re-read F4"
 
 [release]
 classification = "PLAN.md, Releases: the MAJOR / MINOR / PATCH table"

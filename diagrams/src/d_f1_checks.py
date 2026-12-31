@@ -150,7 +150,7 @@ def build():
                "this checkout can be asked for, side by side. Bands 1 and 2 restate the page; nothing in them was "
                "run or verified for this poster. Band 3 is computed here. The page is updated as its checks end: "
                "this poster is its state at the time above, and the build stops when `tools/read-page.py` records "
-               "a later one.",
+               "a later one. The files the page links (its logs and timelines) are read in `F4`.",
                W, f"[[@{p['url']}|{p['url']}]] as updated {p['updated']}, read by `tools/read-page.py` into "
                f"`diagrams/src/sutherland.json`; `{gln.REPO}` at {gln.short(g.commit)} and "
                "`diagrams/src/gln-tree.json` for band 3. The sentences on what a check establishes are the "
