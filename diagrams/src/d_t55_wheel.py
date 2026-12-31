@@ -45,6 +45,11 @@ N_MARKS = 145             # names on a route or a chain of lean-traces.json, the
 NEAREST = ("cusp_forms_equiv_irreducible_representations", 1090167)   # the theorem nearest to the most
 
 LAST = ["library", "not placed"]
+
+
+def sector_id(s):
+    """The id of a sector's row in the table of sectors, which the sector's name on the rim opens."""
+    return "s-" + s.replace(" ", "-")
 ACCENT = {"library": "grey", "not placed": "brown"}
 
 
@@ -206,9 +211,11 @@ def build():
                    'stroke-width="1.2"/>')
         mid = start[s] + width[s] / 2
         up = math.sin(mid) < 0
+        out.append(f'<a href="#{sector_id(s)}">')        # the rim's two lines open the sector's row at the right
         out.append(tangent(ROUT + (38 if up else 20), mid, s, 14, "ink", bold=True))
         out.append(tangent(ROUT + (20 if up else 38), mid, f"{num(totals[s])} · to ring {far[s]}", 12, "muted",
                            family=lib.SANS))
+        out.append('</a>')
     (xa, ya), (xb, yb) = pt(R0, start[order[0]] + 2 * math.pi - GAP), pt(ROUT + 8, start[order[0]] + 2 * math.pi - GAP)
     out.append(f'<line x1="{xa:.1f}" y1="{ya:.1f}" x2="{xb:.1f}" y2="{yb:.1f}" {lib.sonly("muted")} '
                'stroke-width="1.2"/>')
@@ -257,8 +264,9 @@ def build():
         c.add(f'<g id="d{k}">')
         c.add(lib.halo(x - 5, yy - 5, 10, 10, acc, pad=6, rx=11))
         c.anchors.append(f"d{k}")
-        c.add(f'<circle cx="{x:.1f}" cy="{yy:.1f}" r="{4.4 if name in chain else 3.6}" {lib.fs(acc, "bg")} '
-              f'stroke-width="1.2"><title>{k}. {escape(name)} · ring {M[name]["distance"]}</title></circle>')
+        c.add(f'<a href="#r{k}"><circle cx="{x:.1f}" cy="{yy:.1f}" r="{4.4 if name in chain else 3.6}" '
+              f'{lib.fs(acc, "bg")} stroke-width="1.2"><title>{k}. {escape(name)} · ring {M[name]["distance"]}'
+              '</title></circle></a>')
         c.add('</g>')
     c.text(cx, cy + 5, f"{len(ths)} theorems", 13, "blue", anchor="middle", bold=True)
     c.blocks.append((cx - RL, cy - RL, cx + RL, cy + RL, "wheel"))
@@ -276,8 +284,9 @@ def build():
         "The sectors are ordered by how far out their declarations lie on average, clockwise from the top; "
         "their widths are equal unless dots need room.",
         f"A dot is violet if it is a gate of some theorem's chain, teal if it is only on a route, blue for a "
-        "theorem (in the centre disc, towards where its path goes). Its number is in the table below, which "
-        "links to it; the dot's own tooltip names it.",
+        "theorem (in the centre disc, towards where its path goes). A dot opens its row in the table below, "
+        "and the row's number opens the dot; the dot's own tooltip names it. A sector's name on the rim opens "
+        "its row in the table of sectors.",
         "A ring here is the distance from the **nearest** theorem, so it can be less than the distance `T2` to "
         "`T30` give from one theorem.",
         f"{num(a['under']['not_under'])} declarations of the export are under no theorem of `{gln.NS}`: the "
@@ -300,13 +309,15 @@ def build():
     for s in order:
         full = max(range(D + 1), key=lambda d: (cells[d].get(s, 0), -d))
         label = f"[[@{gln.TREE}{s}|`{s}`]]" if s in g.tree["areas"] else s
-        rows.append({"cells": [label, num(totals[s]), str(full), str(far[s])], "accent": ACCENT.get(s, "blue")})
+        rows.append({"cells": [label, num(totals[s]), str(full), str(far[s])], "accent": ACCENT.get(s, "blue"),
+                     "anchor": sector_id(s)})
     yr += c.table(XR, yr, cols, rows) + G
 
     # ---- below: the dots, and the theorems
     y = max(cy + RL, yr) + 30
     y += c.heading(X0, y, f"2. The {len(number)} dots: the theorems, their routes and their chains of gates")
-    y += c.para(X0, y, WW, "A row is a dot, by ring and then by sector. The number opens the dot on the wheel. "
+    y += c.para(X0, y, WW, "A row is a dot, by ring and then by sector. The number opens the dot on the wheel, and "
+                "the dot opens its row. "
                 "**On** counts the theorems whose route or chain passes through it. A gate is a declaration every "
                 "chain of references from a theorem to what it gates must pass through (`T2`).", 13.5, "muted") + 14
     on = collections.Counter()
@@ -327,7 +338,7 @@ def build():
             where = m["where"] if m["where"] and "/" in m["where"] else None
             label = (f"[[@{gln.url(where)}|`{shown}`]]" if where and m["distance"] else f"`{shown}`")
             rows.append({"cells": [f"[[@#d{k}|{k}]]", label, str(m["distance"]), sec(name), str(on[name])],
-                         "accent": acc})
+                         "accent": acc, "anchor": f"r{k}"})
         hmax = max(hmax, c.table(X0 + j * (tw + G), y, cols, rows, size=13))
     y += hmax + 40
     y += c.heading(X0, y, "3. Which theorem is nearest")

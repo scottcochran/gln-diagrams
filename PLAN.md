@@ -130,6 +130,9 @@ most 48 references from the nearest, the most at 12; a cell is a ring and a dire
 145 names on the traces' routes and chains are dots, and the 29 paths are traced. `lean-traces.json` was not
 rebuilt. 60 posters.
 
+Later (2026-12-31): a dot opens its row in the table of dots and a sector's name on the rim opens its row in the
+table of sectors, each row framed when opened (`Canvas.table` takes a row's `anchor`).
+
 ## Done (2026-12-30, v0.2.1)
 
 **v0.2.1**: signed tag on `5dbc14dd4c04`, release run 52899147988 (tag, regenerate, release, pages build and deploy

@@ -560,11 +560,13 @@ class Canvas:
               accent="grey"):
         """cols: list of (title, width[, opts]) where opts may hold mono/bold/accent/align.
         rows: list of lists of rich strings; or {'group': label, 'accent': a}; or
-        {'cells': [...], 'accent': a, 'dash': bool} to tint a row. Returns height."""
+        {'cells': [...], 'accent': a, 'dash': bool} to tint a row; with 'anchor': name the row is a link's target,
+        framed when it is opened. Returns height."""
         lead = round(size * 1.38, 1)
         tw = sum(c[1] for c in cols)
         cy = y
         parts = []
+        framed = []    # (anchor, y, height, accent) of the rows a link may open
 
         def cell_lines(s, cw, opt):
             s = s if s is not None else ""
@@ -600,9 +602,9 @@ class Canvas:
                         parts.append(render_line(x + pad, cy + pad + size - 2 + i * lead, ln, size, gacc, bold=True))
                 cy += gh
                 continue
-            racc, rdash = None, False
+            racc, rdash, ranchor = None, False, None
             if isinstance(r, dict):
-                racc, rdash, r = r.get("accent"), r.get("dash", False), r["cells"]
+                racc, rdash, ranchor, r = r.get("accent"), r.get("dash", False), r.get("anchor"), r["cells"]
             ls = [cell_lines(s, c[1], c[2] if len(c) > 2 else {}) for s, c in zip(r, cols)]
             rh = max(max(len(l), 1) for l in ls) * lead + 2 * pad - 4
             if draw:
@@ -619,6 +621,8 @@ class Canvas:
                         parts.append(render_line(cx + pad, cy + pad + size - 2 + i * lead, ln, size, col,
                                                  bold=opt.get("bold", False)))
                     cx += c[1]
+                if ranchor:
+                    framed.append((ranchor, cy, rh, racc or accent))
             cy += rh
         if draw:
             self.blocks.append((x, y, x + tw, cy, "table " + cols[0][0][:30]))
@@ -629,6 +633,12 @@ class Canvas:
                 parts.append(f'<line x1="{cx}" y1="{y}" x2="{cx}" y2="{cy:.1f}" {sonly("line")} stroke-width="1"/>')
             parts.append(f'<rect x="{x}" y="{y}" width="{tw}" height="{cy - y:.1f}" {sonly(accent)} '
                          f'stroke-width="1.4"/>')
+            # A row's frame is drawn over the row, so it has no fill: the row's text stays readable in it.
+            for name, ry, rh, racc in framed:
+                parts.append(f'<g id="{name}"><rect x="{x - 3:.1f}" y="{ry - 3:.1f}" width="{tw + 6:.1f}" '
+                             f'height="{rh + 6:.1f}" rx="6" fill="none" stroke="{light(racc)}" '
+                             f'class="rd-target s-{racc}" stroke-width="3.5" opacity="0"/></g>')
+                self.anchors.append(name)
             self.add("\n".join(parts), cy)
         return cy - y
 
