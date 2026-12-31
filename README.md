@@ -9,6 +9,8 @@ longer says what a poster draws.
 **No Lean was built or elaborated.** A poster says what a statement is, as text, and what the page reports; it
 does not say that anything is proved.
 
+[![T31: the traces of the 29 theorems side by side, and the six chains of gates](https://scottcochran.github.io/gln-diagrams/diagrams/T31-traces-2026.12.30.svg)](https://scottcochran.github.io/gln-diagrams/diagrams/T31-traces-2026.12.30.svg)
+
 ## The posters
 
 | Poster | Shows |
