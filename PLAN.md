@@ -152,6 +152,12 @@ repository's own readings, among them the export's hashes, its 2,314,919 declara
 challenge. Inside the record: two scripts do not hash to the operator's list, `run.conf` and the operator's log
 give one machine two types, and a second check machine has no file linked. 61 posters.
 
+## Done (2026-12-31, v0.3.0)
+
+**v0.3.0**: signed tag on `0643f2e18216`, release run 52917728751 (tag, regenerate, release, pages build and deploy
+all passed), 61 posters with `SHA256SUMS` and `pins.json`. `verify-release.py v0.3.0`: the 61 assets match the tree
+at the tag, `pins.json` names the tag, and the site serves it.
+
 ## Releases
 
 A release is an annotated, signed `vMAJOR.MINOR.PATCH` tag on `main`, pushed by the custodian and never moved.
