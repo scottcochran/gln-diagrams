@@ -2,6 +2,10 @@
 """Write the notes of a release from the tag, the pins and the manifest.
 
     python3 tools/release-notes.py TAG pins.json diagrams/manifest.json > notes.md
+    python3 tools/release-notes.py --check pins.json diagrams/manifest.json > /dev/null
+
+With --check in place of TAG no tag is read: the notes are written with a placeholder for its message, so that the
+posters workflow can run this tool on every push and a derived file with no line in WHAT fails there, not at a tag.
 
 The notes carry what a reader needs to check a citation of a poster (PLAN.md, "Releases"): the tag message, which
 opens with the kind of move; the commits the posters read, with links; the derived files with their hashes; one
@@ -18,15 +22,24 @@ WHAT = {"TREE_SHA256": "sizes and imports of every Lean file of the checkout, by
         "TRACE_SHA256": "each theorem followed down the export's references, by `tools/lean-deps/trace.py`",
         "GATES_SHA256": "what each gate's statement is written in, by `tools/lean-deps/gates.py`",
         "LIBRARY_SHA256": "where the library's part is in the library's sources, by `tools/lean-deps/library.py`",
-        "READINGS_SHA256": "a second reading of the readings of T45 to T51, by `tools/check-readings.py`"}
+        "READINGS_SHA256": "a second reading of the readings of T45 to T51, by `tools/check-readings.py`",
+        "TACTICS_SHA256": "the tactic words of the sources, counted as text by `tools/lean-tactics/tactics.py`",
+        "DEPTH_SHA256": "every declaration under the theorems by its distance from them, by "
+                        "`tools/lean-deps/depth.py`"}
 
 
 def main(tag, pins_path, manifest_path):
     pins = json.load(open(pins_path, encoding="utf-8"))
-    message = subprocess.run(["git", "tag", "-l", "--format=%(contents)", tag], capture_output=True,
-                             text=True, check=True).stdout.strip()
-    if not message:
-        sys.exit(f"release-notes: the tag {tag} has no message here")
+    missing = sorted(set(pins["derived"]) - set(WHAT))
+    if missing:
+        sys.exit(f"release-notes: no line in WHAT for {missing}: say what each derived file is")
+    if tag == "--check":
+        message = "(the tag's message)"
+    else:
+        message = subprocess.run(["git", "tag", "-l", "--format=%(contents)", tag], capture_output=True,
+                                 text=True, check=True).stdout.strip()
+        if not message:
+            sys.exit(f"release-notes: the tag {tag} has no message here")
     out = [message, ""]
     src, chk = pins["source"], pins["checked"]
     out += ["## The sources", "", "| Pin | Value |", "|---|---|"]
