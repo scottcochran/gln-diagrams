@@ -25,6 +25,9 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T1 | the export and the sources agree on which theorem reaches which | `REACHES` compared with R1's reading |
 | T1 | every theorem reached is mentioned by the proof itself, by no statement | a direct check |
 | T1 | the axioms are the three `comparator.json` permits, under every theorem, none the project's | `AXIOMS` |
+| T1, band 5 | the two readings hold the same names and the same references | a direct check on `lean-crosscheck.json`: nothing in one and not the other, the same order and kinds; `SECOND` |
+| T1, band 5 | counted their way from this poster's references, every theorem gives the figure their graph gives and their report prints; neither count is wrong | `WHOLE`, and a direct check that the three figures are one; `N_ONLY_WHOLE` |
+| T1, band 5 | the agreement is of two programs written with the same language model, not of unrelated authors; the gates are not compared | what their package says of its scripts, read by pattern and checked; the rest is a caveat |
 | F1, band 3 | the export read for T1 is the one the page describes | `gln.load_uses` |
 | T2 to T30 | a gate is where a part of the proof is concentrated; marked as the poster's reading | `CHAIN`, `GATES`, `LEVELS` |
 | T2 to T30 | the first gate 22 theorems share, with `ramanujan`, marks the theorems on T1's common body | `FIRST_GATE`, compared with T1's closures |

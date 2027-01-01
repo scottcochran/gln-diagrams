@@ -33,7 +33,8 @@ shared rules are in `CLAUDE.md`.
 - Expose `ID`, `SLUG`, `build() -> Canvas`. The generator finds it.
 - Get everything from `gln.load()`: `g.theorems` (name, file, lines, statement, clauses, heads, parts, cites),
   `g.challenge`, `g.names`, `g.comparator`, `g.tree`, `g.page`; and `gln.load_uses(g)` for what the export says
-  (closures, reach, shared citations, axioms).
+  (closures, reach, shared citations, axioms), with `gln.load_crosscheck(g, u)` for the other program's reading of the export laid
+  beside it (T1's band 5).
 - A new way of reading Lean text is a rule: write it in `gln.py` with its limits, add it to
   `diagrams/README.md`, and say on the poster that it is text, not Lean.
 - Record expectations as module-level literals under a name in `[build].expected_names` of

@@ -158,6 +158,18 @@ give one machine two types, and a second check machine has no file linked. 61 po
 all passed), 61 posters with `SHA256SUMS` and `pins.json`. `verify-release.py v0.3.0`: the 61 assets match the tree
 at the tag, `pins.json` names the tag, and the site serves it.
 
+## Done (2026-12-31, T1's band 5)
+
+A second reading of the export, recorded (`tools/lean-deps/crosscheck.py`, `lean-crosscheck.json`,
+`CROSSCHECK_SHA256`): the dependency graph that leenathomas01/gln-proof-forensics publishes with its release v0.1.0,
+made by a program of its own from the same export at the same commit of gln, laid beside the index T1 reads. The
+same 2,375,809 names in the same 2,314,919 nodes (a node is a declaration line: an inductive type with its
+constructors and recursors), and the same 176,094,163 references as pairs of nodes; the same statement references
+and axioms. Their rule for what lies under a theorem takes a node whole, ours goes declaration by declaration: by
+theirs, 25 theorems have up to 45 more nodes under them, 61 nodes in all, and counted their way from our references
+all 29 figures are the ones their graph gives and their report prints. T1 gained band 5; its bands 1 to 4 and
+`lean-uses.json` are unchanged. 61 posters still.
+
 ## Releases
 
 A release is an annotated, signed `vMAJOR.MINOR.PATCH` tag on `main`, pushed by the custodian and never moved.
@@ -233,9 +245,13 @@ and a scheduled check that gln or the page has moved past the pins (`tools/read-
 - **Lean built.** T44 reads the export a second way and stops there: that a line is an instance, and which
   words of an owner's text a `_proof_n` comes from, only Lean elaborating the sources can say. Rule 5 keeps that
   out of this repository.
-- **A second reading of the export.** gln publishes no build cache, so T1 has nothing to be cross-checked
-  against, as `proof-posters:extracting-lean-deps` asks. The export's declaration records are counted as the
-  page counts them; the references are this repository's reading alone.
+- **The export read by Lean.** T1's band 5 lays our reading of the export beside another program's, and they
+  agree; gln publishes no build cache, so neither is set beside what Lean itself says, as
+  `proof-posters:extracting-lean-deps` asks. gln-proof-forensics reports comparing 828 declarations of its graph
+  with Lean's own answer on modules it compiled; that is its report, not redone or drawn here, and rule 5 keeps
+  Lean out of this repository. Both programs were written with the same language model. The gates (T2 to T30, by
+  declaration) were not compared with that repository's bottlenecks (by node), and its questions of reach to a
+  named declaration (`GaussianFoundations.Seed.claim`) and of where the text came from are not asked here.
 - **Tactics, further.** T54 counts words. The words in no family were read only from the top; no count was joined
   to the traces, whose gates are mostly term proofs; and which lemmas a tactic left in a proof term (a footprint in
   the export) was not read.

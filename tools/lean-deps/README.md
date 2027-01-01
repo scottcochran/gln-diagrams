@@ -28,6 +28,7 @@ bash tools/lean-deps/run.sh $D ../gln
 | 7 | `gates.py` | for each gate of the chains: what its statement mentions, and what it takes to state it; for the first gates, every declaration of the project that takes, and the library's part by name; writes `diagrams/src/lean-gates.json` (under a minute) |
 | 8 | `library.py` | not run by `run.sh`: for the first gates, where each declaration of the library is in the library's sources, and the doc comments of those the project refers to directly; writes `diagrams/src/lean-library.json` (under a minute, once the sources are fetched) |
 | 9 | `depth.py` | not run by `run.sh`: every declaration under the theorems of `Results` by its distance from the nearest of them and by directory, and the same for the names on the traces' routes and chains; writes `diagrams/src/lean-depth.json` (a minute and a half) |
+| 10 | `crosscheck.py` | not run by `run.sh`: the index beside the dependency graph that leenathomas01/gln-proof-forensics publishes with its release v0.1.0, a second program's reading of the same export: the names, the references as pairs of nodes, and what lies under each theorem by our rule and by theirs; writes `diagrams/src/lean-crosscheck.json` (about nine minutes, 12 GB of memory) |
 
 Then set `USES_SHA256`, `TRACE_SHA256` and `GATES_SHA256` in `diagrams/src/gln.py` to the hashes `run.sh` prints and regenerate.
 
@@ -51,6 +52,20 @@ uv run --no-project --python 3.12 --with numpy python tools/lean-deps/depth.py \
 
 Set `DEPTH_SHA256` and re-read T55.
 
+`crosscheck.py` needs the index and the other graph's archive, downloaded once into a folder outside the tree
+(154 MB; the tool stops unless it hashes to the value that repository's `SHA256SUMS.txt` gives, and unless its
+`PROVENANCE.txt` names our commit of gln and our export). It reads the archive's files itself, through `zstd`, and
+runs nothing from it:
+
+```sh
+curl -fL -o ARCHIVE_DIR/gln-dependency-graph.tar \
+    https://github.com/leenathomas01/gln-proof-forensics/releases/download/v0.1.0/gln-dependency-graph.tar
+uv run --no-project --python 3.12 --with numpy python tools/lean-deps/crosscheck.py \
+    DATA_DIR/index ../gln DATA_DIR/meta.json ARCHIVE_DIR/gln-dependency-graph.tar > diagrams/src/lean-crosscheck.json
+```
+
+Set `CROSSCHECK_SHA256` and re-read T1's band 5. The words of its output (node, pair, whole) are in its docstring.
+
 `library.py` stops if a checkout is at another revision than the manifest's. Set `LIBRARY_SHA256` (and `MATHLIB_COMMIT`,
 `BATTERIES_COMMIT`, `LEAN_COMMIT` if the revisions moved) and re-read T53; a new character in a quoted doc comment
 is a WARNING until the fonts have it.
@@ -69,8 +84,9 @@ rest on: changing one changes what is checked.
 ## What this is not
 
 - Not a check of the proofs. A kernel checks an export; this reads it.
-- Not a cross-check. The riemann-diagrams method reads a second source, the project's build cache; gln publishes
-  none, so there is one reading.
+- Not a cross-check against Lean. The riemann-diagrams method reads a second source, the project's build cache; gln
+  publishes none. `crosscheck.py` lays our reading beside another program's reading of the same export, and the two
+  hold the same references; both were written with the same language model, and neither asks Lean.
 - The split between the project's and the library's declarations is by rule, from names read as text. `uses.py`
   stops if the rule marks a declaration private to a library module as the project's, which is the failure it can
   see.

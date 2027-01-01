@@ -26,7 +26,9 @@ WHAT = {"TREE_SHA256": "sizes and imports of every Lean file of the checkout, by
         "TACTICS_SHA256": "the tactic words of the sources, counted as text by `tools/lean-tactics/tactics.py`",
         "DEPTH_SHA256": "every declaration under the theorems by its distance from them, by "
                         "`tools/lean-deps/depth.py`",
-        "RECORD_SHA256": "what the files Sutherland's page links say, by `tools/read-record.py`"}
+        "RECORD_SHA256": "what the files Sutherland's page links say, by `tools/read-record.py`",
+        "CROSSCHECK_SHA256": "the export's references beside the graph gln-proof-forensics publishes, by "
+                             "`tools/lean-deps/crosscheck.py`"}
 
 
 def main(tag, pins_path, manifest_path):

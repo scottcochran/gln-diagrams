@@ -5,7 +5,12 @@ for every declaration, the constants its statement and its proof mention. This p
 theorems of `Results`, how many declarations lie under it, how much of that lies under each other theorem, which
 theorems are reached from which, and the project's theorems that several proofs cite directly. The build fails if
 a closure, a reach, a shared citation, the axioms, the counts or the common body differ from what is recorded
-here, or if the export's reach differs from what R1 reads in the sources."""
+here, or if the export's reach differs from what R1 reads in the sources.
+
+Band 5 lays this reading beside another: the graph of the same export that leenathomas01/gln-proof-forensics
+publishes, compared by `tools/lean-deps/crosscheck.py`. The build fails if the two stop naming the same
+declarations or holding the same references, if a count differs from SECOND, or if what lies under a theorem by
+their rule differs from WHOLE, from their graph or from their report."""
 import gln
 import lib
 from gln import num
@@ -98,6 +103,46 @@ CORE = {"theorems": 18, "declarations": 1410345, "least_shared": 98}
 SMALL = ["p_curvature_theorem", "points_are_zeros_definition", "shtukas_definition", "periodRings", "arthurForm",
          "genericTempered"]             # the theorems outside it: under each, fewer than a million of the project's
 N_UNREACHED = 24419                     # the project's declarations in the export under none of the theorems
+# The other reading (band 5), as tools/lean-deps/crosscheck.py laid it beside ours. `nodes`: their nodes, one per
+# declaration line of the export; `one`: those that hold one declaration; `largest`: the most declarations in one;
+# `pairs`: the references as distinct pairs of nodes, the same set in both; `written`: the entries of their file;
+# `within`: pairs from a node to itself; `statement`: the pairs a statement gives, over the nodes of one declaration.
+SECOND = {"names": 2375809, "nodes": 2314919, "one": 2285281, "largest": 29, "pairs": 176094163,
+          "written": 179314745, "within": 29638, "statement": 71240924}
+# Under each theorem, in their nodes: by our rule (the nodes its declarations are in), and by theirs (a node
+# reached is reached whole), which is also what their graph gives and their report prints.
+WHOLE = {
+    "words": (1765536, 1765581),
+    "cusp_forms_are_covers": (1741583, 1741625),
+    "ramanujan_selberg": (1767749, 1767791),
+    "riemann_hypothesis_standard_and_pairs": (1763601, 1763643),
+    "base_change_induction_strong_artin": (1763601, 1763643),
+    "purity_and_riemann_hypothesis": (1750235, 1750277),
+    "eigenvalue_one_quarter_implies_artin": (1768464, 1768506),
+    "cusp_forms_equiv_irreducible_representations": (1752623, 1752665),
+    "functoriality_all_representations": (1754634, 1754676),
+    "galois_to_automorphic": (1752988, 1753030),
+    "riemann_hypothesis_automorphic_and_sato_tate": (1753715, 1753757),
+    "automorphic_to_galois": (1761615, 1761657),
+    "arithmetic_representations_de_rham": (1764514, 1764556),
+    "weight_monodromy_theorem": (1764337, 1764379),
+    "artin_type_implies_artin": (1763190, 1763232),
+    "weights_zero_one_iff_abelian_varieties": (1844283, 1844325),
+    "hasse_weil_smooth_proper": (1765963, 1766005),
+    "section_conjecture_theorem": (2211634, 2211676),
+    "p_curvature_theorem": (214106, 214116),
+    "ramanujan": (1767750, 1767792),
+    "riemannForMotives": (1772404, 1772446),
+    "automorphyOfMotives": (1770582, 1770624),
+    "grandRiemann": (1767204, 1767246),
+    "eigenvalueOneQuarter": (1768825, 1768867),
+    "points_are_zeros_definition": (163270, 163270),
+    "shtukas_definition": (221893, 221906),
+    "periodRings": (67206, 67206),
+    "arthurForm": (197008, 197008),
+    "genericTempered": (196844, 196844),
+}
+N_ONLY_WHOLE = 61                       # the nodes under some theorem by their rule and not by ours
 
 
 def read(g, u):
@@ -157,11 +202,53 @@ def check(g, u, pr, big, core):
         raise ValueError("T1: the project now declares an axiom; re-read the card on axioms")
 
 
+def check_second(u, x):
+    """Band 5: the other reading against what is recorded, and the sentences of its cards against the file."""
+    nm, nd, rf, st = x["names"], x["nodes"], x["references"], x["statement_references"]
+    second = {"names": nm["theirs"], "nodes": nd["theirs"], "one": nd["of_one_declaration"], "largest": nd["largest"],
+              "pairs": rf["theirs_distinct"], "written": rf["theirs_written"], "within": rf["within_a_node"],
+              "statement": st["theirs"]}
+    if second != SECOND:
+        raise ValueError(f"T1: the other reading gives {second}, SECOND says {SECOND}: re-read band 5")
+    if (nm["ours"], nd["theirs"]) != (COUNTS["declarations"], COUNTS["records"]):
+        raise ValueError(f"T1: the other reading is laid beside {nm['ours']} declarations in {nd['theirs']} nodes, "
+                         f"COUNTS says {COUNTS['declarations']} declarations in {COUNTS['records']} records")
+    if (nm["only_ours"] or nm["only_theirs"] or nm["ours"] != nm["theirs"] or not nm["same_order"]
+            or nm["kinds_differing"] or nd["without_a_declaration"]):
+        raise ValueError(f"T1: the two readings no longer name the same declarations ({nm}, {nd}): re-read the "
+                         "first card of band 5, which says they do")
+    if (rf["only_ours"] or rf["only_theirs"] or rf["ours_by_node"] != rf["theirs_distinct"]
+            or st["only_ours"] or st["only_theirs"] or st["ours"] != st["theirs"]):
+        raise ValueError(f"T1: the two readings no longer hold the same references ({rf}; statements {st}): "
+                         "re-read the first card of band 5, which says they do")
+    if x["axioms"]["ours"] != AXIOMS or x["axioms"]["theirs"] != AXIOMS:
+        raise ValueError(f"T1: the axioms of the two readings are {x['axioms']}, AXIOMS says {AXIOMS}")
+    whole = {t["name"]: (t["nodes"], t["whole"]) for t in x["theorems"]}
+    if whole != WHOLE:
+        diff = sorted(k for k in set(whole) | set(WHOLE) if whole.get(k) != WHOLE.get(k))
+        raise ValueError(f"T1: in nodes, by our rule and by theirs, under {diff} lie {[whole.get(k) for k in diff]}, "
+                         f"WHOLE says {[WHOLE.get(k) for k in diff]}: re-read band 5")
+    off = [t["name"] for t in x["theorems"] if not t["whole"] == t["theirs"] == t["report"]]
+    if off:
+        raise ValueError(f"T1: under {off}, our references with a node reached whole, their graph and their report "
+                         "no longer give one figure: re-read the second card of band 5, which says they do")
+    more = {t["name"]: t["whole"] - t["nodes"] for t in x["theorems"]}
+    listed = {k: sum(k in v for v in x["only_whole"].values()) for k in more}
+    if len(x["only_whole"]) != N_ONLY_WHOLE or listed != more or min(more.values()) < 0:
+        raise ValueError(f"T1: {len(x['only_whole'])} nodes are under a theorem by their rule alone, N_ONLY_WHOLE "
+                         f"says {N_ONLY_WHOLE}; or the list does not add up to the theorems' differences {more}")
+    if x["theirs"]["tools_written_with"] != "Claude":
+        raise ValueError("T1: the other package no longer says its scripts were written with Claude: re-read the "
+                         "third card of band 5")
+
+
 def build():
     g = gln.load()
     u = gln.load_uses(g)
+    xc = gln.load_crosscheck(g, u)
     pr, big, core = read(g, u)
     check(g, u, pr, big, core)
+    check_second(u, xc)
     ts = u["theorems"]
     d, ex = u["declarations"], u["export"]
     names = [t["name"] for t in ts]
@@ -172,13 +259,17 @@ def build():
                "and proofs. A declaration **refers** to each constant its statement or its proof mentions; what "
                "**lies under** a theorem is everything reached from it by references. **Rows**: each theorem, with "
                "how many declarations lie under it. **Matrix**: how much of what lies under the row's theorem also "
-               "lies under the column's. **Below**: the theorems reached from others, and the project's theorems "
-               "that several proofs cite. **This reads which constants the terms mention; it is not a kernel and "
+               "lies under the column's. **Below**: the theorems reached from others, the project's theorems "
+               "that several proofs cite, and (band 5) this reading beside another program's reading of the same "
+               "export. **This reads which constants the terms mention; it is not a kernel and "
                "checks no proof.** " + gln.NOT_BUILT,
                W, f"`diagrams/src/lean-uses.json`, written by `tools/lean-deps` from the export (sha256 "
                f"`{ex['sha256']['compressed'][:16]}…` compressed, `{ex['sha256']['uncompressed'][:16]}…` unpacked, "
                f"both as the page states) of `{gln.REPO}` at {gln.short(ex['library_commit'])}; the names the "
-               f"sources declare, {gln.LEXICAL}, at {gln.short(u['declared_at'])}.",
+               f"sources declare, {gln.LEXICAL}, at {gln.short(u['declared_at'])}. Band 5: "
+               "`diagrams/src/lean-crosscheck.json`, written by `tools/lean-deps/crosscheck.py` from the same "
+               f"index of the export and `{xc['theirs']['archive']['name']}` of `{xc['theirs']['repository']}` "
+               f"{xc['theirs']['release']} (sha256 `{xc['theirs']['archive']['sha256'][:16]}…`).",
                state=f"State drawn: the export of {gln.REPO} at {gln.short(ex['library_commit'])}")
     X0, WW = c.x0, c.x1 - c.x0
     y = c.y
@@ -315,4 +406,91 @@ def build():
     h = max(c.card(0, 0, q, tt, b, acc, draw=False, size=13.5) for tt, acc, b in cards)
     for i, (tt, acc, b) in enumerate(cards):
         c.card(X0 + i * (q + G), y, q, tt, b, acc, h=h, size=13.5)
+    y += h + 30
+
+    # ---- band 5: the other reading
+    th_, nm, nd, rf, st = xc["theirs"], xc["names"], xc["nodes"], xc["references"], xc["statement_references"]
+    y += c.heading(X0, y, "5. A second reading of the export, laid beside this one")
+    y += c.para(X0, y, WW, f"[[@{th_['url']}|`{th_['repository']}`]] publishes, with its release {th_['release']}, "
+                "a graph of the same export made by a program of its own. `tools/lean-deps/crosscheck.py` lays "
+                "that graph beside this poster's index; no part of their program is used. Their **node** is a "
+                "declaration line of the export: an inductive type is one node with its constructors and "
+                "recursors, where this poster counts each as a declaration.", 13.5, "muted") + 14
+    LW5 = 1180
+    RW5 = WW - LW5 - G
+    same = "the same"
+    rows = [
+        {"cells": ["Names of declarations", num(nm["ours"]), num(nm["theirs"]),
+                   "the same names, in the same order, of the same kinds"], "accent": "green"},
+        {"cells": ["Declaration lines of the export (their nodes)", num(COUNTS["records"]), num(nd["theirs"]),
+                   f"{same}; {num(nd['of_one_declaration'])} hold one declaration, the largest {nd['largest']}"],
+         "accent": "green"},
+        {"cells": ["References, as pairs of nodes", num(rf["ours_by_node"]), num(rf["theirs_distinct"]),
+                   f"the same set; {num(rf['within_a_node'])} are from a node to itself"], "accent": "green"},
+        {"cells": ["References of a statement, over the nodes of one declaration", num(st["ours"]), num(st["theirs"]),
+                   "the same set"], "accent": "green"},
+        {"cells": ["Axioms", str(len(xc["axioms"]["ours"])), str(len(xc["axioms"]["theirs"])), "the same three"],
+         "accent": "green"},
+    ]
+    yl = y + c.table(X0, y, [("Laid side by side", 400), ("This poster", 170), ("Their graph", 170),
+                             ("", LW5 - 740)], rows, size=13) + 18
+    n_more = sum(1 for t in xc["theorems"] if t["whole"] > t["nodes"])
+    top_more = max(t["whole"] - t["nodes"] for t in xc["theorems"])
+    yl += c.card(X0, yl, LW5, "Two programs, one graph", [
+        f"Their package names gln at {gln.short(th_['gln_commit'])} and the export by the compressed sha256 the "
+        "page gives: the same file this poster reads.",
+        "**The two readings hold the same names and the same references.** No name and no pair of nodes is in "
+        "one and not in the other, and the build fails if that stops being so.",
+        f"This poster's {num(rf['ours'])} references count a reference from a statement and from a proof "
+        f"separately, and to each name of a node; their file writes {num(rf['theirs_written'])}, one for each "
+        f"name of the target a node mentions. As pairs of nodes both are {num(rf['theirs_distinct'])}.",
+    ], accent="green", size=13.5) + 16
+    yl += c.card(X0, yl, LW5, "Two rules for what lies under a theorem", [
+        "This poster follows references declaration by declaration. Their rule takes a node whole: what reaches "
+        "a type also reaches what its constructors and recursors mention.",
+        f"By their rule {n_more} of the {len(ts)} theorems have more nodes under them, at most {top_more} more: "
+        f"{N_ONLY_WHOLE} nodes in all, each mentioned only by a constructor or a recursor that nothing under the "
+        "theorem refers to. They are listed below.",
+        f"**Counted their way from this poster's references, each of the {len(ts)} theorems gives the figure "
+        "their graph gives and their report prints.** The rows of band 1 keep this poster's rule; neither count "
+        "is wrong, they answer two questions.",
+    ], accent="amber", size=13.5) + 16
+    yl += c.card(X0, yl, LW5, "What the agreement is not", [
+        "Not a check of a proof, and not a check of the export: two readers of one file agree on which constants "
+        "its terms mention. F1 says what the kernels found.",
+        f"Not two unrelated authors: their package says its scripts were written with {th_['tools_written_with']}, "
+        "a language model, and this repository's tools were written with the same model. The programs are "
+        "separate; a misreading of the export's format that both share would not show here.",
+        "Not a comparison of gates: T2 to T30 find them by declaration, their report by node, and the two were "
+        "not laid side by side.",
+    ], accent="grey", size=13.5)
+
+    XR5 = X0 + LW5 + G
+    rows = []
+    for t in xc["theorems"]:
+        more = t["whole"] - t["nodes"]
+        cells = [f"`{t['name']}`", num(t["declarations"]), num(t["nodes"]), num(t["whole"]), num(t["theirs"]),
+                 num(t["report"]), f"+{more}" if more else "0"]
+        rows.append({"cells": cells, "accent": "amber"} if more else cells)
+    cw = (RW5 - 410) // 6
+    yr = y + c.table(XR5, y, [("Theorem", RW5 - 6 * cw), ("Declarations under it (band 1)", cw),
+                              ("The nodes they are in", cw), ("Nodes, a node reached whole", cw),
+                              ("Under it in their graph", cw), ("Their report prints", cw),
+                              ("More by their rule", cw)], rows, size=12.5)
+    y = max(yl, yr) + 26
+
+    y += c.heading(X0, y, f"The {N_ONLY_WHOLE} nodes under a theorem by their rule and not by this poster's", size=16)
+    items = sorted(xc["only_whole"].items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    ncol = 3
+    cw3 = (WW - (ncol - 1) * G) / ncol
+    per = -(-len(items) // ncol)
+    hmax = 0
+    for k in range(ncol):
+        rows = [[gln.fit(name, cw3 - 250, 12.5), f"{len(v)} of the {len(ts)}"] for name, v in items[k * per:(k + 1) * per]]
+        hmax = max(hmax, c.table(X0 + k * (cw3 + G), y, [("Node, by its first name", cw3 - 220, {"mono": True}),
+                                                       ("Under how many theorems", 220)], rows, size=12.5))
+    y += hmax + 10
+    c.para(X0, y, WW, "A name ending `_proof_1` or `_autoParam` is one Lean made. Each node here is in the export "
+           "and under no declaration this poster's rule reaches from the theorem: it is mentioned by a constructor "
+           "or a recursor of a type the theorem uses, and by nothing else under it.", 12.5, "muted")
     return c

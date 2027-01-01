@@ -30,7 +30,7 @@ expected_names = ["EXPECTED", "CITES", "COUNTS", "VERDICTS", "AGREEMENT", "ABSEN
                   "FIRST_GATE", "CHAINS", "ENTRIES", "ROUTES", "DEPTHS", "TOP_DIRECTORY", "STATEMENTS", "CALLS", "N_SHARED", "GATE", "READ_IN", "RUNS",
                   "RULE", "FAMILIES", "AREAS", "ORIGINS", "SORRY", "LEFT_IN", "WITH_BY", "BY_EYE",
                   "DEPTH", "PEAK", "SECTORS", "FARTHEST", "N_MARKS", "NEAREST",
-                  "LOGS", "OURS", "DIFFERS"]
+                  "LOGS", "OURS", "DIFFERS", "SECOND", "WHOLE", "N_ONLY_WHOLE"]
 # A change to these makes a release MINOR: the arrows of R1, and the verdicts of the checks.
 minor_names = ["EXPECTED", "CITES", "VERDICTS", "REACHES", "SHARED", "ROUTE", "CHAIN"]
 
@@ -130,6 +130,12 @@ file = "diagrams/src/page-record.json"
 meta = "diagrams/src/page-record.json"  # it records the hash of the page it was fetched from, the rule's number, and the size and hash of every file read
 refresh = "python3 tools/read-record.py --fetch DIR (a new folder outside the tree; after tools/read-page.py); python3 tools/read-record.py --dir DIR --update; then re-read F4"
 
+[[pins.derived]]
+name = "CROSSCHECK_SHA256"
+file = "diagrams/src/lean-crosscheck.json"
+meta = "diagrams/src/lean-crosscheck.json"  # it records the export as lean-uses.json does, and the other graph's archive: its release, size, sha256, the hash of each file read from it, and the commit and export it names
+refresh = "uv run --no-project --python 3.12 --with numpy python tools/lean-deps/crosscheck.py DATA_DIR/index ../gln DATA_DIR/meta.json ARCHIVE > diagrams/src/lean-crosscheck.json   # ARCHIVE: gln-dependency-graph.tar of leenathomas01/gln-proof-forensics v0.1.0, kept outside the tree; then re-read T1's band 5"
+
 [release]
 classification = "PLAN.md, Releases: the MAJOR / MINOR / PATCH table"
 tag = "vMAJOR.MINOR.PATCH, annotated and signed (git tag -s), on main, pushed by the custodian"
@@ -148,5 +154,7 @@ done_note = "a Done paragraph in PLAN.md: tag, commit, run id, asset count, chec
 require_targets = true
 frame_classes = ["rd-target"]
 unrendered = ["[[@"]
-# Every link out that is not at the pinned commit is one of the two pages F1 rests on.
-allow = ["https://math.mit.edu/~drew/gln/", "https://math.mit.edu/~drew/abc-lean/procedure/index.html"]
+# Every link out that is not at the pinned commit is one of the two pages F1 rests on, or the release whose graph
+# band 5 of T1 is laid beside (lean-crosscheck.json records its address and the hash of the archive).
+allow = ["https://math.mit.edu/~drew/gln/", "https://math.mit.edu/~drew/abc-lean/procedure/index.html",
+         "https://github.com/leenathomas01/gln-proof-forensics/releases/tag/v0.1.0"]

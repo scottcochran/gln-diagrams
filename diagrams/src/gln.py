@@ -47,6 +47,7 @@ LEAN_COMMIT = "5045d0056413266e57c625dcd7c365b10e377c52"
 READINGS_SHA256 = "a20141e185a6f0919b25d328b920820afa59d34c9ac5aae9fd0d5fd7441a02a4"   # src/readings-checked.json, written by tools/check-readings.py from a second reading of T45 to T51
 TACTICS_SHA256 = "7019cfaaf888e8f712ab75e186f7aa9080736fcc40423c83709f90851691960f"    # src/lean-tactics.json, written by tools/lean-tactics/tactics.py
 DEPTH_SHA256 = "fe4fa09d0d55f8f7a955d5a26abf8bbbaeb0f8ba710bfef55818f9c07e1e7294"      # src/lean-depth.json, written by tools/lean-deps/depth.py
+CROSSCHECK_SHA256 = "6bdc75eaf167e237dfbe3860e149fcde530f27c0b1f676ad4dc6df318f91cff8" # src/lean-crosscheck.json, written by tools/lean-deps/crosscheck.py from the graph gln-proof-forensics publishes
 RECORD_SHA256 = "7149425ac35f52b817f8bc8c3703ab0c46abc4379716653a03b6b1a92c4e3010"     # src/page-record.json, written by tools/read-record.py from the files the page links
 
 ROOT = pathlib.Path(os.environ.get("GLN_CHECKOUT") or HERE.parents[2] / "gln").resolve()
@@ -399,6 +400,34 @@ def load_uses(g):
     if [t["name"] for t in u["theorems"]] != [t.name for t in g.theorems]:
         raise ValueError("src/lean-uses.json lists other theorems than comparator.json")
     return u
+
+
+def load_crosscheck(g, u):
+    """src/lean-crosscheck.json, checked: its hash; that it was made from the export and the index lean-uses.json
+    was (the export's record, the count of declarations and of references); that the other graph names the commit
+    of gln and the export the pins name; its theorems against the checkout's, and what lies under each, by our
+    rule, against lean-uses.json. Allows the one link out to the release the other graph is an asset of."""
+    raw = (HERE / "lean-crosscheck.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != CROSSCHECK_SHA256:
+        raise ValueError("src/lean-crosscheck.json does not hash to CROSSCHECK_SHA256: read what "
+                         "tools/lean-deps/crosscheck.py changed, re-read T1's band 5, and update the pin")
+    a = json.loads(raw)
+    d = u["declarations"]
+    if a["export"] != u["export"] or (a["names"]["ours"], a["references"]["ours"]) != (d["all"], d["references"]):
+        raise ValueError("src/lean-crosscheck.json was made from another export or another index of it than "
+                         "src/lean-uses.json: rebuild it (tools/lean-deps/README.md)")
+    t = a["theirs"]
+    if (t["gln_commit"] != GLN_COMMIT or t["export_sha256_compressed"] != g.page["export"]["sha256"]["compressed"]
+            or t["export_lines"] != g.page["export"]["lines"]):
+        raise ValueError("src/lean-crosscheck.json: the other graph is of another commit of gln or another export "
+                         "than the pins name")
+    under = {x["name"]: x["closure"]["all"] for x in u["theorems"]}
+    if {x["name"]: x["declarations"] for x in a["theorems"]} != under or \
+            [x["name"] for x in a["theorems"]] != [x.name for x in g.theorems]:
+        raise ValueError("src/lean-crosscheck.json and src/lean-uses.json list other theorems, or count what lies "
+                         "under one differently: rebuild it")
+    lib.SOURCES["the other reading's release"] = t["url"]
+    return a
 
 
 def load_gates(g, traces):
