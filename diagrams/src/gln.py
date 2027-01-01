@@ -48,6 +48,7 @@ READINGS_SHA256 = "a20141e185a6f0919b25d328b920820afa59d34c9ac5aae9fd0d5fd7441a0
 TACTICS_SHA256 = "7019cfaaf888e8f712ab75e186f7aa9080736fcc40423c83709f90851691960f"    # src/lean-tactics.json, written by tools/lean-tactics/tactics.py
 DEPTH_SHA256 = "fe4fa09d0d55f8f7a955d5a26abf8bbbaeb0f8ba710bfef55818f9c07e1e7294"      # src/lean-depth.json, written by tools/lean-deps/depth.py
 CROSSCHECK_SHA256 = "6bdc75eaf167e237dfbe3860e149fcde530f27c0b1f676ad4dc6df318f91cff8" # src/lean-crosscheck.json, written by tools/lean-deps/crosscheck.py from the graph gln-proof-forensics publishes
+REACH_SHA256 = "4cf5c38118b5c396dae85e04661c824680ed610a339ce00074644f76fd894c08"      # src/lean-reach.json, written by tools/lean-deps/reach.py
 RECORD_SHA256 = "7149425ac35f52b817f8bc8c3703ab0c46abc4379716653a03b6b1a92c4e3010"     # src/page-record.json, written by tools/read-record.py from the files the page links
 
 ROOT = pathlib.Path(os.environ.get("GLN_CHECKOUT") or HERE.parents[2] / "gln").resolve()
@@ -427,6 +428,34 @@ def load_crosscheck(g, u):
         raise ValueError("src/lean-crosscheck.json and src/lean-uses.json list other theorems, or count what lies "
                          "under one differently: rebuild it")
     lib.SOURCES["the other reading's release"] = t["url"]
+    return a
+
+
+def load_reach(g, u):
+    """src/lean-reach.json, checked: its hash; its export and commit against lean-uses.json; its roots against the
+    checkout's theorems followed by its own targets; what lies under each theorem against lean-uses.json; and
+    that every root answers for every target but itself."""
+    raw = (HERE / "lean-reach.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != REACH_SHA256:
+        raise ValueError("src/lean-reach.json does not hash to REACH_SHA256: read what tools/lean-deps/reach.py "
+                         "changed, re-read T56, and update the pin")
+    a = json.loads(raw)
+    if a["export"] != u["export"] or a["declared_at"] != GLN_COMMIT:
+        raise ValueError("src/lean-reach.json was read from another export or commit than src/lean-uses.json: "
+                         "rebuild it (tools/lean-deps/README.md)")
+    targets = [t["name"] for t in a["targets"]]
+    roots = [(r["name"], r["theorem"]) for r in a["from"]]
+    if roots != [(t.name, True) for t in g.theorems] + [(t, False) for t in targets]:
+        raise ValueError("src/lean-reach.json asks from other roots than the theorems of comparator.json and its "
+                         "own targets")
+    under = {x["name"]: x["closure"]["all"] for x in u["theorems"]}
+    off = {r["name"]: (r["under"], under[r["name"]]) for r in a["from"] if r["theorem"] and r["under"] != under[r["name"]]}
+    if off:
+        raise ValueError(f"src/lean-reach.json and src/lean-uses.json count what lies under a theorem "
+                         f"differently: {off}")
+    for r in a["from"]:
+        if sorted(r["to"]) != sorted(t for t in targets if t != r["name"]):
+            raise ValueError(f"src/lean-reach.json: {r['name']} does not answer for every target but itself")
     return a
 
 

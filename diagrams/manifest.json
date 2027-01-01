@@ -169,7 +169,7 @@
    "T5"
   ],
   "links": 2,
-  "links_out": 37,
+  "links_out": 38,
   "links_ext": 0
  },
  "T6": {
@@ -1459,6 +1459,20 @@
   ],
   "links": 0,
   "links_out": 34,
+  "links_ext": 0
+ },
+ "T56": {
+  "file": "T56-reach-2026.12.30.svg",
+  "title": "Reach: which of the 29 theorems of `Results` reach `Seed.claim`, `Join.weilBound` and `Main.riemann`, and how",
+  "cards": 3,
+  "arrows": 3,
+  "anchors": [
+   "GaussianFoundations.Join.weilBound",
+   "GaussianFoundations.Main.riemann",
+   "GaussianFoundations.Seed.claim"
+  ],
+  "links": 7,
+  "links_out": 62,
   "links_ext": 0
  }
 }

@@ -29,6 +29,7 @@ bash tools/lean-deps/run.sh $D ../gln
 | 8 | `library.py` | not run by `run.sh`: for the first gates, where each declaration of the library is in the library's sources, and the doc comments of those the project refers to directly; writes `diagrams/src/lean-library.json` (under a minute, once the sources are fetched) |
 | 9 | `depth.py` | not run by `run.sh`: every declaration under the theorems of `Results` by its distance from the nearest of them and by directory, and the same for the names on the traces' routes and chains; writes `diagrams/src/lean-depth.json` (a minute and a half) |
 | 10 | `crosscheck.py` | not run by `run.sh`: the index beside the dependency graph that leenathomas01/gln-proof-forensics publishes with its release v0.1.0, a second program's reading of the same export: the names, the references as pairs of nodes, and what lies under each theorem by our rule and by theirs; writes `diagrams/src/lean-crosscheck.json` (about nine minutes, 12 GB of memory) |
+| 11 | `reach.py` | not run by `run.sh`: for three named declarations (`GaussianFoundations.Seed.claim`, `Join.weilBound`, `Main.riemann`; its `TARGETS`), which theorems of `Results` reach each, how far away, how many declarations under a theorem use it, the gates on every way to it, whether it is still reached with the other two taken out, and what it takes to state it; writes `diagrams/src/lean-reach.json` (about fifteen minutes) |
 
 Then set `USES_SHA256`, `TRACE_SHA256` and `GATES_SHA256` in `diagrams/src/gln.py` to the hashes `run.sh` prints and regenerate.
 
@@ -63,6 +64,16 @@ curl -fL -o ARCHIVE_DIR/gln-dependency-graph.tar \
 uv run --no-project --python 3.12 --with numpy python tools/lean-deps/crosscheck.py \
     DATA_DIR/index ../gln DATA_DIR/meta.json ARCHIVE_DIR/gln-dependency-graph.tar > diagrams/src/lean-crosscheck.json
 ```
+
+`reach.py` takes trace.py's arguments:
+
+```sh
+uv run --no-project --python 3.12 --with numpy python tools/lean-deps/reach.py \
+    DATA_DIR/index DATA_DIR/declared.txt DATA_DIR/where.tsv ../gln DATA_DIR/meta.json DATA_DIR/dom \
+    > diagrams/src/lean-reach.json
+```
+
+Set `REACH_SHA256` and re-read T56. Its words (uses, chain, apart, to state) are in its docstring.
 
 Set `CROSSCHECK_SHA256` and re-read T1's band 5. The words of its output (node, pair, whole) are in its docstring.
 

@@ -16,7 +16,7 @@ shared rules are in `CLAUDE.md`.
   `diagrams/src/d_<id lowercase>_<slug>.py`; the output is `<ID>-<slug>-<date>.svg`.
 - Start from the nearest module: cards and arrows `d_r1_results.py`; a column layout of quoted rows
   `d_r2_clauses.py`; stages, check cards and a comparison table `d_f1_checks.py`; bars and tables
-  `d_f2_challenge.py`; a matrix `d_f3_library.py`; rows with bars beside a matrix, from the export, `d_t1_uses.py`; a chain of boxes and a bar chart,
+  `d_f2_challenge.py`; a matrix `d_f3_library.py`; rows with bars beside a matrix, from the export, `d_t1_uses.py`; declarations quoted whole beside a chain of boxes and a table of the theorems, `d_t56_reach.py`; a chain of boxes and a bar chart,
   `tracing.py` (shared by the 29 trace posters; change it there, not in their modules); aligned rows with strips and a matrix, then columns of
   boxes, `d_t31_traces.py`; statements quoted from library files (`gln.read_decl`), `d_t32_gates.py`; declarations opened and what a
   statement mentions (`gln.load_gates`, `gln.read_block`, `gating.py`), `d_t33_written.py`, `d_t34_chains.py`; an outline in columns, `d_t35_stated.py`; whole declarations quoted in two columns,
@@ -34,7 +34,7 @@ shared rules are in `CLAUDE.md`.
 - Get everything from `gln.load()`: `g.theorems` (name, file, lines, statement, clauses, heads, parts, cites),
   `g.challenge`, `g.names`, `g.comparator`, `g.tree`, `g.page`; and `gln.load_uses(g)` for what the export says
   (closures, reach, shared citations, axioms), with `gln.load_crosscheck(g, u)` for the other program's reading of the export laid
-  beside it (T1's band 5).
+  beside it (T1's band 5), and `gln.load_reach(g, u)` for reach to the three named declarations (T56).
 - A new way of reading Lean text is a rule: write it in `gln.py` with its limits, add it to
   `diagrams/README.md`, and say on the poster that it is text, not Lean.
 - Record expectations as module-level literals under a name in `[build].expected_names` of

@@ -1,0 +1,3414 @@
+{
+ "declared_at": "9924a353b78b2920c20fdf585ae0e302d6206451",
+ "export": {
+  "counts": {
+   "declarations": 2375809,
+   "expressions": 1691763039,
+   "expressions_walked": 4391810808,
+   "lines": 1714615667,
+   "names": 20514150,
+   "records": 2314919,
+   "references": 247990667,
+   "summaries": 26321504
+  },
+  "library_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "page_updated": "2026-12-29 15:31 UTC",
+  "sha256": {
+   "compressed": "257599ce1ff67123c6f83d8e811325f8a4a8e78fc0b979e37ea6f631adcb9594",
+   "uncompressed": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7"
+  },
+  "url": "https://math.mit.edu/~drew/gln/exports/Results-solution.ndjson.zst"
+ },
+ "from": [
+  {
+   "name": "words",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 8,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14513,
+     "using_project": 14513
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 9,
+     "only_through": 1,
+     "to_state": false,
+     "using": 3947,
+     "using_project": 3947
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 8,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41513,
+     "using_project": 41513
+    }
+   },
+   "under": 1794039
+  },
+  {
+   "name": "cusp_forms_are_covers",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 7,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14469,
+     "using_project": 14469
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 7,
+     "only_through": 1,
+     "to_state": false,
+     "using": 3903,
+     "using_project": 3903
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 6,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41469,
+     "using_project": 41469
+    }
+   },
+   "under": 1769771
+  },
+  {
+   "name": "ramanujan_selberg",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 9,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14610,
+     "using_project": 14610
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 9,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4044,
+     "using_project": 4044
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 9,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41610,
+     "using_project": 41610
+    }
+   },
+   "under": 1796313
+  },
+  {
+   "name": "riemann_hypothesis_standard_and_pairs",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 2,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14667,
+     "using_project": 14667
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 42,
+     "distance": 1,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4101,
+     "using_project": 4101
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 4,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41667,
+     "using_project": 41667
+    }
+   },
+   "under": 1792136
+  },
+  {
+   "name": "base_change_induction_strong_artin",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 9,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14667,
+     "using_project": 14667
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 9,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4101,
+     "using_project": 4101
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 8,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41667,
+     "using_project": 41667
+    }
+   },
+   "under": 1792136
+  },
+  {
+   "name": "purity_and_riemann_hypothesis",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 7,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14529,
+     "using_project": 14529
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 8,
+     "only_through": 1,
+     "to_state": false,
+     "using": 3963,
+     "using_project": 3963
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 7,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41529,
+     "using_project": 41529
+    }
+   },
+   "under": 1778592
+  },
+  {
+   "name": "eigenvalue_one_quarter_implies_artin",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 7,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14622,
+     "using_project": 14622
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 8,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4056,
+     "using_project": 4056
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 7,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41622,
+     "using_project": 41622
+    }
+   },
+   "under": 1797044
+  },
+  {
+   "name": "cusp_forms_equiv_irreducible_representations",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 7,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14587,
+     "using_project": 14587
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 7,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4021,
+     "using_project": 4021
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 7,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41587,
+     "using_project": 41587
+    }
+   },
+   "under": 1781017
+  },
+  {
+   "name": "functoriality_all_representations",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 9,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14847,
+     "using_project": 14847
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 9,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4281,
+     "using_project": 4281
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 8,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41847,
+     "using_project": 41847
+    }
+   },
+   "under": 1783069
+  },
+  {
+   "name": "galois_to_automorphic",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 12,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14493,
+     "using_project": 14493
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 11,
+     "only_through": 1,
+     "to_state": false,
+     "using": 3927,
+     "using_project": 3927
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 10,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41493,
+     "using_project": 41493
+    }
+   },
+   "under": 1781347
+  },
+  {
+   "name": "riemann_hypothesis_automorphic_and_sato_tate",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 8,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14717,
+     "using_project": 14717
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 8,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4151,
+     "using_project": 4151
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 8,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41717,
+     "using_project": 41717
+    }
+   },
+   "under": 1782125
+  },
+  {
+   "name": "automorphic_to_galois",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 9,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14758,
+     "using_project": 14758
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 9,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4192,
+     "using_project": 4192
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 9,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41758,
+     "using_project": 41758
+    }
+   },
+   "under": 1790104
+  },
+  {
+   "name": "arithmetic_representations_de_rham",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 8,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14611,
+     "using_project": 14611
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 9,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4045,
+     "using_project": 4045
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 8,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41611,
+     "using_project": 41611
+    }
+   },
+   "under": 1793072
+  },
+  {
+   "name": "weight_monodromy_theorem",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 11,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14566,
+     "using_project": 14566
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 10,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4000,
+     "using_project": 4000
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 9,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41566,
+     "using_project": 41566
+    }
+   },
+   "under": 1792859
+  },
+  {
+   "name": "artin_type_implies_artin",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 10,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14566,
+     "using_project": 14566
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 9,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4000,
+     "using_project": 4000
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 8,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41566,
+     "using_project": 41566
+    }
+   },
+   "under": 1791703
+  },
+  {
+   "name": "weights_zero_one_iff_abelian_varieties",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 16,
+     "distance": 10,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14768,
+     "using_project": 14768
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 44,
+     "distance": 10,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4166,
+     "using_project": 4166
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 9,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41777,
+     "using_project": 41777
+    }
+   },
+   "under": 1873972
+  },
+  {
+   "name": "hasse_weil_smooth_proper",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 10,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14557,
+     "using_project": 14557
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 9,
+     "only_through": 1,
+     "to_state": false,
+     "using": 3991,
+     "using_project": 3991
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 8,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41557,
+     "using_project": 41557
+    }
+   },
+   "under": 1794503
+  },
+  {
+   "name": "section_conjecture_theorem",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 16,
+     "distance": 9,
+     "only_through": 140,
+     "to_state": false,
+     "using": 14822,
+     "using_project": 14822
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 44,
+     "distance": 10,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4220,
+     "using_project": 4220
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 9,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41831,
+     "using_project": 41831
+    }
+   },
+   "under": 2244514
+  },
+  {
+   "name": "p_curvature_theorem",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [
+      {
+       "gates": 148155,
+       "name": "PCurvatureTheory.grothendieck"
+      },
+      {
+       "gates": 135256,
+       "name": "PCurvatureTheory.Units.grothendieck"
+      },
+      {
+       "gates": 86033,
+       "name": "PCurvatureTheory.Hull.theoremK"
+      }
+     ],
+     "direct_users": 5,
+     "distance": 6,
+     "only_through": 166,
+     "to_state": false,
+     "using": 193,
+     "using_project": 193
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [
+      {
+       "gates": 148155,
+       "name": "PCurvatureTheory.grothendieck"
+      },
+      {
+       "gates": 135256,
+       "name": "PCurvatureTheory.Units.grothendieck"
+      },
+      {
+       "gates": 86033,
+       "name": "PCurvatureTheory.Hull.theoremK"
+      },
+      {
+       "gates": 23102,
+       "name": "PCurvatureTheory.Hull.wordsOne"
+      },
+      {
+       "gates": 23019,
+       "name": "PCurvatureTheory.Hull.Infinity.Graded.near"
+      },
+      {
+       "gates": 22429,
+       "name": "PCurvatureTheory.Hull.Infinity.Graded.of_descends"
+      },
+      {
+       "gates": 22391,
+       "name": "PCurvatureTheory.Hull.Infinity.Graded.deep"
+      },
+      {
+       "gates": 22338,
+       "name": "PCurvatureTheory.Hull.Infinity.exists_typical"
+      }
+     ],
+     "direct_users": 3,
+     "distance": 13,
+     "only_through": 1,
+     "to_state": false,
+     "using": 61,
+     "using_project": 61
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [
+      {
+       "gates": 148155,
+       "name": "PCurvatureTheory.grothendieck"
+      },
+      {
+       "gates": 135256,
+       "name": "PCurvatureTheory.Units.grothendieck"
+      },
+      {
+       "gates": 86033,
+       "name": "PCurvatureTheory.Hull.theoremK"
+      }
+     ],
+     "direct_users": 3,
+     "distance": 7,
+     "only_through": 3710,
+     "to_state": false,
+     "using": 360,
+     "using_project": 360
+    }
+   },
+   "under": 218462
+  },
+  {
+   "name": "ramanujan",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [
+      {
+       "gates": 1749020,
+       "name": "Results.ramanujan_selberg"
+      }
+     ],
+     "direct_users": 15,
+     "distance": 10,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14611,
+     "using_project": 14611
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [
+      {
+       "gates": 1749020,
+       "name": "Results.ramanujan_selberg"
+      }
+     ],
+     "direct_users": 41,
+     "distance": 10,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4045,
+     "using_project": 4045
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [
+      {
+       "gates": 1749020,
+       "name": "Results.ramanujan_selberg"
+      }
+     ],
+     "direct_users": 3,
+     "distance": 10,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41611,
+     "using_project": 41611
+    }
+   },
+   "under": 1796314
+  },
+  {
+   "name": "riemannForMotives",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 8,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14621,
+     "using_project": 14621
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 9,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4055,
+     "using_project": 4055
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 8,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41621,
+     "using_project": 41621
+    }
+   },
+   "under": 1801041
+  },
+  {
+   "name": "automorphyOfMotives",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 11,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14572,
+     "using_project": 14572
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 10,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4006,
+     "using_project": 4006
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 9,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41572,
+     "using_project": 41572
+    }
+   },
+   "under": 1799173
+  },
+  {
+   "name": "grandRiemann",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 3,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14840,
+     "using_project": 14840
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 42,
+     "distance": 2,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4274,
+     "using_project": 4274
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 5,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41840,
+     "using_project": 41840
+    }
+   },
+   "under": 1795809
+  },
+  {
+   "name": "eigenvalueOneQuarter",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 15,
+     "distance": 8,
+     "only_through": 141,
+     "to_state": false,
+     "using": 14626,
+     "using_project": 14626
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 41,
+     "distance": 9,
+     "only_through": 1,
+     "to_state": false,
+     "using": 4060,
+     "using_project": 4060
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 3,
+     "distance": 8,
+     "only_through": 326,
+     "to_state": false,
+     "using": 41626,
+     "using_project": 41626
+    }
+   },
+   "under": 1797407
+  },
+  {
+   "name": "points_are_zeros_definition",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [
+      {
+       "gates": 125981,
+       "name": "GaussianFoundations.Points.main"
+      }
+     ],
+     "direct_users": 4,
+     "distance": 6,
+     "only_through": 178,
+     "to_state": false,
+     "using": 24,
+     "using_project": 24
+    },
+    "GaussianFoundations.Main.riemann": null,
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [
+      {
+       "gates": 125981,
+       "name": "GaussianFoundations.Points.main"
+      }
+     ],
+     "direct_users": 3,
+     "distance": 5,
+     "only_through": 3806,
+     "to_state": false,
+     "using": 31,
+     "using_project": 31
+    }
+   },
+   "under": 166683
+  },
+  {
+   "name": "shtukas_definition",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [
+      {
+       "gates": 147430,
+       "name": "AbelianMotives.shtukas"
+      }
+     ],
+     "direct_users": 6,
+     "distance": 5,
+     "only_through": 147,
+     "to_state": false,
+     "using": 500,
+     "using_project": 500
+    },
+    "GaussianFoundations.Main.riemann": {
+     "apart": true,
+     "chain": [
+      {
+       "gates": 147430,
+       "name": "AbelianMotives.shtukas"
+      }
+     ],
+     "direct_users": 16,
+     "distance": 5,
+     "only_through": 1,
+     "to_state": false,
+     "using": 181,
+     "using_project": 181
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [
+      {
+       "gates": 147430,
+       "name": "AbelianMotives.shtukas"
+      }
+     ],
+     "direct_users": 3,
+     "distance": 5,
+     "only_through": 3744,
+     "to_state": false,
+     "using": 793,
+     "using_project": 793
+    }
+   },
+   "under": 226619
+  },
+  {
+   "name": "periodRings",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": null,
+    "GaussianFoundations.Main.riemann": null,
+    "GaussianFoundations.Seed.claim": null
+   },
+   "under": 68723
+  },
+  {
+   "name": "arthurForm",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": null,
+    "GaussianFoundations.Main.riemann": null,
+    "GaussianFoundations.Seed.claim": null
+   },
+   "under": 201001
+  },
+  {
+   "name": "genericTempered",
+   "theorem": true,
+   "to": {
+    "GaussianFoundations.Join.weilBound": null,
+    "GaussianFoundations.Main.riemann": null,
+    "GaussianFoundations.Seed.claim": null
+   },
+   "under": 200818
+  },
+  {
+   "name": "GaussianFoundations.Seed.claim",
+   "theorem": false,
+   "to": {
+    "GaussianFoundations.Join.weilBound": null,
+    "GaussianFoundations.Main.riemann": null
+   },
+   "under": 32816
+  },
+  {
+   "name": "GaussianFoundations.Join.weilBound",
+   "theorem": false,
+   "to": {
+    "GaussianFoundations.Main.riemann": null,
+    "GaussianFoundations.Seed.claim": {
+     "apart": true,
+     "chain": [
+      {
+       "gates": 7753,
+       "name": "GaussianFoundations.instFirstChargedBitModelsExist"
+      }
+     ],
+     "direct_users": 1,
+     "distance": 2,
+     "only_through": 4201,
+     "to_state": false,
+     "using": 3,
+     "using_project": 3
+    }
+   },
+   "under": 110748
+  },
+  {
+   "name": "GaussianFoundations.Main.riemann",
+   "theorem": false,
+   "to": {
+    "GaussianFoundations.Join.weilBound": {
+     "apart": true,
+     "chain": [],
+     "direct_users": 1,
+     "distance": 1,
+     "only_through": 29120,
+     "to_state": false,
+     "using": 2,
+     "using_project": 2
+    },
+    "GaussianFoundations.Seed.claim": {
+     "apart": false,
+     "chain": [
+      {
+       "gates": 29120,
+       "name": "GaussianFoundations.Join.weilBound"
+      },
+      {
+       "gates": 7737,
+       "name": "GaussianFoundations.instFirstChargedBitModelsExist"
+      }
+     ],
+     "direct_users": 1,
+     "distance": 3,
+     "only_through": 4199,
+     "to_state": false,
+     "using": 4,
+     "using_project": 4
+    }
+   },
+   "under": 111692
+  }
+ ],
+ "targets": [
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "direct": [
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.instFirstChargedBitModelsExist",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "p_curvature_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "points_are_zeros_definition",
+      "shtukas_definition"
+     ],
+     "where": "unplaced"
+    },
+    {
+     "kind": "thm",
+     "name": "Maass.HardSubspace₂.MatrixWeightRulesCost.exists_mul_sq_mul_bits_le_one",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "p_curvature_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "points_are_zeros_definition",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/MaassForms/HardSubspace/Cost/Main.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "Maass.HardSubspace₂.MatrixWeightRulesCost.instHasCostBitMergeColengthBound",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "p_curvature_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "points_are_zeros_definition",
+      "shtukas_definition"
+     ],
+     "where": "unplaced"
+    }
+   ],
+   "kind": "thm",
+   "name": "GaussianFoundations.Seed.claim",
+   "stated_in": {
+    "library": 1875,
+    "project": [
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Seed.crossing._proof_1",
+      "where": "GaussianModel/Foundations/PlanarCrossing/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Seed.IsSquare",
+      "where": "GaussianModel/Foundations/PlanarCrossing/Defs.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Seed.IsThin._proof_1",
+      "where": "GaussianModel/Foundations/PlanarCrossing/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Seed.IsThin",
+      "where": "GaussianModel/Foundations/PlanarCrossing/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Seed.ofInt",
+      "where": "GaussianModel/Foundations/PlanarCrossing/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Seed.crossing",
+      "where": "GaussianModel/Foundations/PlanarCrossing/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Seed.Near",
+      "where": "GaussianModel/Foundations/PlanarCrossing/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Seed.nearSpan",
+      "where": "GaussianModel/Foundations/PlanarCrossing/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Seed.CrossingBuilt",
+      "where": "GaussianModel/Foundations/PlanarCrossing/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Seed.Claim",
+      "where": "GaussianModel/Foundations/PlanarCrossing/Defs.lean"
+     }
+    ]
+   },
+   "under": {
+    "all": 32816,
+    "project": 3011
+   },
+   "users": {
+    "all": 44037,
+    "project": 44037
+   },
+   "where": "GaussianModel/Foundations/PlanarCrossing/Main.lean"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "direct": [
+    {
+     "kind": "thm",
+     "name": "AbelianMotives.BaseExistence₄.exists_curve",
+     "project": true,
+     "theorems": [
+      "weights_zero_one_iff_abelian_varieties",
+      "section_conjecture_theorem",
+      "shtukas_definition"
+     ],
+     "where": "Motives/AbelianVarieties/BaseExistence/ExtensionWithZones.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Curve.Arithmetic.spectral",
+     "project": true,
+     "theorems": [
+      "points_are_zeros_definition"
+     ],
+     "where": "GaussianModel/RationalPoints/Curves/LFunctionOrders.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Integers.Realisation.orders",
+     "project": true,
+     "theorems": [
+      "points_are_zeros_definition"
+     ],
+     "where": "GaussianModel/RationalPoints/Curves/LFunctionOrders.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Integers.instCurveTheory",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "p_curvature_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "points_are_zeros_definition",
+      "shtukas_definition"
+     ],
+     "where": "unplaced"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Main.hecke",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/Foundations/RiemannHypothesisAndCodes.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Main.hecke_ideles",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/Foundations/RiemannHypothesisAndCodes.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Main.riemann",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "p_curvature_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/Foundations/RiemannHypothesisAndCodes.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Moduli.SpecZ.zeros",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/Foundations/Moduli/Integers/Smooth.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Motives.GaloisCurveConstruction.likely_hasLength",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "p_curvature_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/Foundations/Motives/GaloisCurves/ArithmeticCurve.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Points.order_completedZeta_eq_zero",
+     "project": true,
+     "theorems": [
+      "points_are_zeros_definition"
+     ],
+     "where": "GaussianModel/RationalPoints/Curves/LFunctionOrders.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianVarieties.nonempty_ground",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/Varieties/Pascal/Existence.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "LanglandsGroupTheory.Motivic.decomposes_periods",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/LanglandsGroup/AutomorphicForms/Motives/PrimeLabelsAgree.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "LanglandsGroupTheory.Primes.arith",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/LanglandsGroup/PrimeDivisors/DivisorsOnCover.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "PCurvatureTheory.Hull.exists_ground_of_arith",
+     "project": true,
+     "theorems": [
+      "p_curvature_theorem"
+     ],
+     "where": "PCurvature/Hull/Unit/Main.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "QuaternionForms.Global.Export.Triangle.fits",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "p_curvature_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/QuaternionForms/GlobalCurve/Cover/Triangle/TriangleRule.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "RankTwoForms.Integers.Pascal.nonempty_tangents",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/RankTwo/SecondReduction/PascalLine/TangentLine/Main.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "RankTwoForms.Square.Closure.square._proof_8",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/RankTwo/Square/NormalClosure/Graphs.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "SteinbergRankThree.Decomposition.ae_periods",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/SteinbergRankThree/Shimura/DecompositionGroups/InducedEulerFactors.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "SteinbergRankThree.Decomposition.integral_ind",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/SteinbergRankThree/Shimura/DecompositionGroups/InducedEulerFactors.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "SteinbergRankThree.Decomposition.mem_support",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/SteinbergRankThree/Shimura/DecompositionGroups/InducedEulerFactors.lean"
+    }
+   ],
+   "kind": "thm",
+   "name": "GaussianFoundations.Join.weilBound",
+   "stated_in": {
+    "library": 7346,
+    "project": [
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.Class",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.pos._proof_1",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.Idele",
+      "where": "GaussianModel/Foundations/Ideles/Basic.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.inf._proof_1",
+      "where": "GaussianModel/Foundations/Ideles/Basic.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.inf._proof_2",
+      "where": "GaussianModel/Foundations/Ideles/Basic.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.inf",
+      "where": "GaussianModel/Foundations/Ideles/Basic.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.Place",
+      "where": "GaussianModel/Foundations/Ideles/Basic.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.inorm._proof_1",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.fin._proof_1",
+      "where": "GaussianModel/Foundations/Ideles/Basic.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.fin._proof_2",
+      "where": "GaussianModel/Foundations/Ideles/Basic.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.fin",
+      "where": "GaussianModel/Foundations/Ideles/Basic.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.instCommGroupClass",
+      "where": "unplaced"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.pnorm",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.atFin",
+      "where": "GaussianModel/Foundations/Ideles/Basic.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.uniformiser._proof_1",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.uniformiser._proof_2",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.uniformiser",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.primeIdele._proof_1",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.primeIdele",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.primeClass",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.inorm._proof_2",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.inorm._proof_3",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.inorm",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.pos._proof_2",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.pos",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.instMeasurableSpaceClass",
+      "where": "unplaced"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.Ideles.instMeasureSpaceClass._proof_1",
+      "where": "unplaced"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.instMeasureSpaceClass",
+      "where": "unplaced"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.Ideles.DegOne",
+      "where": "GaussianModel/Foundations/Ideles/Defs.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.HeckeEquidistribution._proof_1",
+      "where": "GaussianModel/Foundations/Hecke/Defs.lean"
+     },
+     {
+      "kind": "thm",
+      "name": "GaussianFoundations.WeilBound._proof_1",
+      "where": "GaussianModel/Foundations/Hecke/Defs.lean"
+     },
+     {
+      "kind": "def",
+      "name": "GaussianFoundations.WeilBound",
+      "where": "GaussianModel/Foundations/Hecke/Defs.lean"
+     }
+    ]
+   },
+   "under": {
+    "all": 110748,
+    "project": 18221
+   },
+   "users": {
+    "all": 16270,
+    "project": 16270
+   },
+   "where": "GaussianModel/Foundations/Assembly/RiemannHypothesis.lean"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "direct": [
+    {
+     "kind": "thm",
+     "name": "AbelianMotives.BaseExistence₄.ord_eq_base",
+     "project": true,
+     "theorems": [
+      "weights_zero_one_iff_abelian_varieties",
+      "section_conjecture_theorem",
+      "shtukas_definition"
+     ],
+     "where": "Motives/AbelianVarieties/BaseExistence/ClosedOrbits.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "Automorphic.Tower.exists_frobenius",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/RankTwo/Automorphic/Covers/WeilGroup/LieQuotients.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "Automorphic.Tower.exists_weil",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/RankTwo/Automorphic/Covers/WeilGroup/OpenSubgroup.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FiniteCoverTheory.Converse.Build.crossings_le",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FiniteCovers/Converse/TowerConstruction/GenusBound.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FiniteCoverTheory.FrobeniusIntegralMatrices.Ramified.exists_branched",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FiniteCovers/Companions/RamifiedPlaces/ArithmeticCurve.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FiniteCoverTheory.FrobeniusIntegralMatrices.Ramified.inertia_le_of_stab",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FiniteCovers/Companions/RamifiedPlaces/NumberFields.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FiniteCoverTheory.Plane.instRiemann",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FiniteCovers/Square/Defs.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FormsAsCovers.Cover.Link.exists_spectrum",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FormsAsCovers/Cover/RankOneComparison/NoCentralZero.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FormsAsCovers.Cover.Link.main_of_follows",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FormsAsCovers/MainTheorem/Model/CoverTower/EquationOrders.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FormsAsCovers.Cover.exists_ready",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FormsAsCovers/Cover/Base/Main.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FormsAsCovers.Cover.exists_shared",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FormsAsCovers/MainTheorem/Model/CoverTower/CompatibleEquations.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FormsAsCovers.Graph.Base.eventually_ord_le",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FormsAsCovers/ShtukaGraph/RankOneUnits/OrdinaryPrimesClosedOrbits.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FormsAsCovers.Graph.Base.instArithCurve",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/FormsAsCovers/ShtukaGraph/RankOneUnits/OrdinaryPrimesClosedOrbits.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FormsAsCovers.Powers.Cover.exists_solved",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FormsAsCovers/FibrePowers/Cover/Kernels.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FormsAsCovers.Summit.Cover.Sharp.degree_near_one",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FormsAsCovers/MainTheorem/Fibres/Base/CrossingWeights.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FormsAsCovers.Summit.Cover.ae_cross",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FormsAsCovers/MainTheorem/Fibres/Base/CrossingWeights.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FormsAsCovers.Summit.Cover.exists_early",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FormsAsCovers/MainTheorem/Fibres/Base/ProfileEquations.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FormsAsCovers.Summit.Cover.exists_peak",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FormsAsCovers/MainTheorem/PiecesTheorem/TestFunctionals/NarrowThetaCombination.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "FormsAsCovers.Summit.Cover.exists_profileDivisor_mem_span_theta",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/FormsAsCovers/MainTheorem/PiecesTheorem/TestFunctionals/TotalSpaceUnits.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Curve.Arithmetic.moderate",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/LanglandsGroup/Profiles/Main.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Curve.Arithmetic.primeCrossings",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/Foundations/Zeros/Defs.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Motives.Conductors.Matches.setting",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/Foundations/Motives/Conductors/Main.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Motives.Conductors.instAllPrimesOfLocalCrossings",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "unplaced"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Motives.Conductors.instStrips",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "unplaced"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Motives.GaloisCurveConstruction.Spread.energy_eq",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/Foundations/Motives/GaloisCurves/Energy.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.Motives.GaloisCurveConstruction.exists_spectrum",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/Foundations/Motives/GaloisCurves/Energy.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.SlidingFunctions.Consequences.haveFormulas_of_cover",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/Foundations/SlidingFunctions/Consequences/ExplicitFormulas.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.SlidingFunctions.Consequences.instRiemann",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "p_curvature_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "unplaced"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.SlidingFunctions.Curves.exists_lFunctions",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/Foundations/SlidingFunctions/Curves/Covers.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "GaussianFoundations.SlidingFunctions.Curves.exists_sharp",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/Foundations/SlidingFunctions/Curves/Covers.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "LanglandsGroupTheory.Countable.Crossings.tame_comp",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/LanglandsGroup/CountableCovers/PullbackEnergy.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "LanglandsGroupTheory.Countable.instNonemptyCrossings",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "unplaced"
+    },
+    {
+     "kind": "thm",
+     "name": "Maass.Legs.Frozen.instRiemann_gaussianModel",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/MaassForms/TwoLegs/FixedLeg/ConstantOnOrbits.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "ModelCorollaries.Primes.haveFormulas",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/Corollaries/Primes/ExplicitFormula.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "QuaternionForms.Cone.riemann",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "p_curvature_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/QuaternionForms/Cone/ExplicitFormula/Formula.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "QuaternionForms.Global.Export.Crossing.Pair.excAt_eq_zero",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "p_curvature_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter",
+      "shtukas_definition"
+     ],
+     "where": "GaussianModel/QuaternionForms/GlobalCurve/Cover/Crossing/Length.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "RankTwoForms.Square.arith",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/RankTwo/Square/Crossings/ArithmeticNormalClosure.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "RankTwoForms.Square.eventually_hasReference",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/RankTwo/Square/Crossings/ValuesPerPeriod.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "RankTwoForms.Square.exists_zeros",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/RankTwo/Square/Zeros/Main.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "RankTwoForms.Square.marginsBoundedOnTests_square",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/RankTwo/Square/Margins/MarginBound.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "Results.riemann_hypothesis_standard_and_pairs",
+     "project": true,
+     "theorems": [
+      "riemann_hypothesis_standard_and_pairs",
+      "grandRiemann"
+     ],
+     "where": "Results/Main.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "ShtukaTheory.ModelOverPrimes.Tied.arith",
+     "project": true,
+     "theorems": [
+      "weights_zero_one_iff_abelian_varieties",
+      "section_conjecture_theorem",
+      "shtukas_definition"
+     ],
+     "where": "Motives/AbelianVarieties/Model/Tables/Basic.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "ShtukaTheory.Positive.Cover.Tied.arith",
+     "project": true,
+     "theorems": [
+      "weights_zero_one_iff_abelian_varieties",
+      "section_conjecture_theorem",
+      "shtukas_definition"
+     ],
+     "where": "Motives/AbelianVarieties/Shtukas/Positivity/Cover/ColoursFromCover.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "SteinbergRankThree.Full.Carries.exists_terms",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/SteinbergRankThree/Automorphic/GL3/Motives/Main.lean"
+    },
+    {
+     "kind": "thm",
+     "name": "SteinbergRankThree.Full.spread_frobenius",
+     "project": true,
+     "theorems": [
+      "words",
+      "cusp_forms_are_covers",
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs",
+      "base_change_induction_strong_artin",
+      "purity_and_riemann_hypothesis",
+      "eigenvalue_one_quarter_implies_artin",
+      "cusp_forms_equiv_irreducible_representations",
+      "functoriality_all_representations",
+      "galois_to_automorphic",
+      "riemann_hypothesis_automorphic_and_sato_tate",
+      "automorphic_to_galois",
+      "arithmetic_representations_de_rham",
+      "weight_monodromy_theorem",
+      "artin_type_implies_artin",
+      "weights_zero_one_iff_abelian_varieties",
+      "hasse_weil_smooth_proper",
+      "section_conjecture_theorem",
+      "ramanujan",
+      "riemannForMotives",
+      "automorphyOfMotives",
+      "grandRiemann",
+      "eigenvalueOneQuarter"
+     ],
+     "where": "GaussianModel/SteinbergRankThree/Automorphic/GL3/Motives/MotivicExtension.lean"
+    }
+   ],
+   "kind": "thm",
+   "name": "GaussianFoundations.Main.riemann",
+   "stated_in": {
+    "library": 4819,
+    "project": []
+   },
+   "under": {
+    "all": 111692,
+    "project": 18284
+   },
+   "users": {
+    "all": 5302,
+    "project": 5302
+   },
+   "where": "GaussianModel/Foundations/RiemannHypothesisAndCodes.lean"
+  }
+ ]
+}

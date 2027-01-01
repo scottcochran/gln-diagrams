@@ -176,6 +176,23 @@ all 29 figures are the ones their graph gives and their report prints. T1 gained
 all passed), 61 posters with `SHA256SUMS` and `pins.json`. `verify-release.py v0.4.0`: the 61 assets match the tree
 at the tag, `pins.json` names the tag and `CROSSCHECK_SHA256`, and the site serves it.
 
+## Done (2027-01-01, T56)
+
+T56, reach (`tools/lean-deps/reach.py`, `lean-reach.json`, `REACH_SHA256`): from each theorem of `Results` to three
+declarations the poster names, by our own index. `GaussianFoundations.Seed.claim` lies under 26 of the 29 theorems
+and so does `Join.weilBound`; `Main.riemann`, whose statement takes no declaration of the project, under 25; three
+theorems reach none. Under a theorem that reaches it, at most 2.33% of the declarations use the seed; for 22 of the
+26 no declaration but the theorem is on every way to it, and for all 26 it is still reached with the other two taken
+out. From `Main.riemann` there is one way: `Join.weilBound`, then `instFirstChargedBitModelsExist`, then the seed.
+None of the three is needed to state a theorem. The three declarations and the eight definitions the seed is stated
+in are quoted; nothing is read for meaning. T5 changes by one link (its `Main.riemann` opens T56). 62 posters.
+
+The names come from gln-proof-forensics' report, which asks the same of its graph by node. Run by hand and not
+drawn: counted by whole node from our references, 53,353 nodes use the seed and 19,781 the bound, the figures that
+report prints, where by declaration 44,037 and 16,270 do; and the seed lies under the references of
+`shtukas_definition`'s statement by whole node and not by declaration, which is how that report comes to say the
+statement uses it. The two rules of T1's band 5 account for the differences seen.
+
 ## Releases
 
 A release is an annotated, signed `vMAJOR.MINOR.PATCH` tag on `main`, pushed by the custodian and never moved.
@@ -256,8 +273,11 @@ and a scheduled check that gln or the page has moved past the pins (`tools/read-
   `proof-posters:extracting-lean-deps` asks. gln-proof-forensics reports comparing 828 declarations of its graph
   with Lean's own answer on modules it compiled; that is its report, not redone or drawn here, and rule 5 keeps
   Lean out of this repository. Both programs were written with the same language model. The gates (T2 to T30, by
-  declaration) were not compared with that repository's bottlenecks (by node), and its questions of reach to a
-  named declaration (`GaussianFoundations.Seed.claim`) and of where the text came from are not asked here.
+  declaration) were not compared with that repository's bottlenecks (by node), and its question of where the
+  text came from is not asked here.
+- **Reach, further.** T56 asks about three declarations chosen by hand. Which declarations the most theorems
+  reach, or which a theorem reaches by one way only, is not computed over the whole export; the seed's statement is
+  quoted and not read, as the gates were before T45.
 - **Tactics, further.** T54 counts words. The words in no family were read only from the top; no count was joined
   to the traces, whose gates are mostly term proofs; and which lemmas a tactic left in a proof term (a footprint in
   the export) was not read.

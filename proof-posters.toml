@@ -30,7 +30,8 @@ expected_names = ["EXPECTED", "CITES", "COUNTS", "VERDICTS", "AGREEMENT", "ABSEN
                   "FIRST_GATE", "CHAINS", "ENTRIES", "ROUTES", "DEPTHS", "TOP_DIRECTORY", "STATEMENTS", "CALLS", "N_SHARED", "GATE", "READ_IN", "RUNS",
                   "RULE", "FAMILIES", "AREAS", "ORIGINS", "SORRY", "LEFT_IN", "WITH_BY", "BY_EYE",
                   "DEPTH", "PEAK", "SECTORS", "FARTHEST", "N_MARKS", "NEAREST",
-                  "LOGS", "OURS", "DIFFERS", "SECOND", "WHOLE", "N_ONLY_WHOLE"]
+                  "LOGS", "OURS", "DIFFERS", "SECOND", "WHOLE", "N_ONLY_WHOLE",
+                  "TARGETS", "QUOTED", "USERS", "REACH", "USING", "WAYS", "ONLY", "FROM_RIEMANN"]
 # A change to these makes a release MINOR: the arrows of R1, and the verdicts of the checks.
 minor_names = ["EXPECTED", "CITES", "VERDICTS", "REACHES", "SHARED", "ROUTE", "CHAIN"]
 
@@ -135,6 +136,12 @@ name = "CROSSCHECK_SHA256"
 file = "diagrams/src/lean-crosscheck.json"
 meta = "diagrams/src/lean-crosscheck.json"  # it records the export as lean-uses.json does, and the other graph's archive: its release, size, sha256, the hash of each file read from it, and the commit and export it names
 refresh = "uv run --no-project --python 3.12 --with numpy python tools/lean-deps/crosscheck.py DATA_DIR/index ../gln DATA_DIR/meta.json ARCHIVE > diagrams/src/lean-crosscheck.json   # ARCHIVE: gln-dependency-graph.tar of leenathomas01/gln-proof-forensics v0.1.0, kept outside the tree; then re-read T1's band 5"
+
+[[pins.derived]]
+name = "REACH_SHA256"
+file = "diagrams/src/lean-reach.json"
+meta = "diagrams/src/lean-reach.json"  # as lean-uses.json
+refresh = "uv run --no-project --python 3.12 --with numpy python tools/lean-deps/reach.py DATA_DIR/index DATA_DIR/declared.txt DATA_DIR/where.tsv ../gln DATA_DIR/meta.json DATA_DIR/dom > diagrams/src/lean-reach.json   # then re-read T56"
 
 [release]
 classification = "PLAN.md, Releases: the MAJOR / MINOR / PATCH table"

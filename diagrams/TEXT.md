@@ -28,6 +28,10 @@ Every sentence is one of four kinds (proof-posters:recording-expectations, secti
 | T1, band 5 | the two readings hold the same names and the same references | a direct check on `lean-crosscheck.json`: nothing in one and not the other, the same order and kinds; `SECOND` |
 | T1, band 5 | counted their way from this poster's references, every theorem gives the figure their graph gives and their report prints; neither count is wrong | `WHOLE`, and a direct check that the three figures are one; `N_ONLY_WHOLE` |
 | T1, band 5 | the agreement is of two programs written with the same language model, not of unrelated authors; the gates are not compared | what their package says of its scripts, read by pattern and checked; the rest is a caveat |
+| T56 | `Main.riemann` is stated in the library alone; its proof is one line citing `Join.weilBound`; the bound is stated for every number field and used at `ℚ`; the seed's statement is one name | the export's count of what it takes to state each (`USERS`, and a direct check that none is the project's); the digests of the three declarations (`TARGETS`); the bound one reference away (`FROM_RIEMANN`) |
+| T56 | from `Main.riemann` every way to the seed passes through the two declarations between, and without `Join.weilBound` the seed is not reached | `FROM_RIEMANN` |
+| T56 | the seed is shared by the wider proofs through several ways and is a gate only for `Main.riemann`; marked as the poster's reading | `WAYS`, `ONLY`, `USING`, and direct checks that it is still reached with the other two taken out and that all its direct users lie under each theorem that reaches it |
+| T56 | none of the three is needed to state any theorem | a direct check on `lean-reach.json` |
 | F1, band 3 | the export read for T1 is the one the page describes | `gln.load_uses` |
 | T2 to T30 | a gate is where a part of the proof is concentrated; marked as the poster's reading | `CHAIN`, `GATES`, `LEVELS` |
 | T2 to T30 | the first gate 22 theorems share, with `ramanujan`, marks the theorems on T1's common body | `FIRST_GATE`, compared with T1's closures |

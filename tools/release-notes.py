@@ -28,7 +28,8 @@ WHAT = {"TREE_SHA256": "sizes and imports of every Lean file of the checkout, by
                         "`tools/lean-deps/depth.py`",
         "RECORD_SHA256": "what the files Sutherland's page links say, by `tools/read-record.py`",
         "CROSSCHECK_SHA256": "the export's references beside the graph gln-proof-forensics publishes, by "
-                             "`tools/lean-deps/crosscheck.py`"}
+                             "`tools/lean-deps/crosscheck.py`",
+        "REACH_SHA256": "which theorems reach three named declarations, and how, by `tools/lean-deps/reach.py`"}
 
 
 def main(tag, pins_path, manifest_path):
