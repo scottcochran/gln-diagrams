@@ -170,6 +170,12 @@ theirs, 25 theorems have up to 45 more nodes under them, 61 nodes in all, and co
 all 29 figures are the ones their graph gives and their report prints. T1 gained band 5; its bands 1 to 4 and
 `lean-uses.json` are unchanged. 61 posters still.
 
+## Done (2026-12-31, v0.4.0)
+
+**v0.4.0**: signed tag on `61435418e64c`, release run 53085306743 (tag, regenerate, release, pages build and deploy
+all passed), 61 posters with `SHA256SUMS` and `pins.json`. `verify-release.py v0.4.0`: the 61 assets match the tree
+at the tag, `pins.json` names the tag and `CROSSCHECK_SHA256`, and the site serves it.
+
 ## Releases
 
 A release is an annotated, signed `vMAJOR.MINOR.PATCH` tag on `main`, pushed by the custodian and never moved.
