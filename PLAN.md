@@ -193,6 +193,12 @@ report prints, where by declaration 44,037 and 16,270 do; and the seed lies unde
 `shtukas_definition`'s statement by whole node and not by declaration, which is how that report comes to say the
 statement uses it. The two rules of T1's band 5 account for the differences seen.
 
+## Done (2027-01-01, v0.5.0)
+
+**v0.5.0**: signed tag on `897346e18c1b`, release run 53212708089 (tag, regenerate, release, pages build and deploy
+all passed), 62 posters with `SHA256SUMS` and `pins.json`. `verify-release.py v0.5.0`: the 62 assets match the tree
+at the tag, `pins.json` names the tag and `REACH_SHA256`, and the site serves it.
+
 ## Releases
 
 A release is an annotated, signed `vMAJOR.MINOR.PATCH` tag on `main`, pushed by the custodian and never moved.
